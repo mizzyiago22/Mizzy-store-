@@ -1,4 +1,4 @@
-/* Mizzy Sales bottom dock - fixed in the same place on every page */
+/* Nexa Suite bottom dock - fixed in the same place on every page */
 /* ══ ONE BOTTOM DOCK FOR EVERY PAGE (same as the dashboard) ═══════════════════ */
 .ms-dock {
   position: fixed; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%);

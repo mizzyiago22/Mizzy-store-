@@ -1,4 +1,4 @@
-/* Mizzy Sales bottom dock: one fixed bar (Home / Boost / Orders / Wallet / Services) on every logged-in page. */
+/* Nexa Suite bottom dock: one fixed bar (Home / Boost / Orders / Wallet / Services) on every logged-in page. */
 (function () {
   'use strict';
   if (window.__mysDock) return; window.__mysDock = true;

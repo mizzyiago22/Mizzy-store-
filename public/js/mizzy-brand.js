@@ -21,12 +21,12 @@ try{if(location.pathname==='/'&&localStorage.getItem('ksl_token'))location.repla
     if(!url)return;
     document.querySelectorAll('.kb-logo').forEach(function(el){
       el.style.backgroundImage='none';
-      var img=document.createElement('img');img.src=url;img.alt='Mizzy Sales';img.decoding='async';
+      var img=document.createElement('img');img.src=url;img.alt='Nexa Suite';img.decoding='async';
       img.style.cssText='width:100%;height:100%;object-fit:contain;border-radius:inherit;position:relative;z-index:1';
       el.replaceChildren(img);
     });
     document.querySelectorAll('.footer-crown,.tb-logo,.dbfl-crown-svg').forEach(function(el){
-      var img=document.createElement('img');img.src=url;img.alt='Mizzy Sales';img.decoding='async';
+      var img=document.createElement('img');img.src=url;img.alt='Nexa Suite';img.decoding='async';
       img.style.cssText='width:100%;height:100%;object-fit:contain;border-radius:inherit';
       el.replaceChildren(img);
     });
@@ -57,7 +57,7 @@ try{if(location.pathname==='/'&&localStorage.getItem('ksl_token'))location.repla
     if(r.status===401||r.status===403){try{localStorage.removeItem('ksl_token');localStorage.removeItem('ksl_user');}catch(e){}location.replace('/login?next='+encodeURIComponent(p));}
   }).catch(function(){});
 })();
-/* MIZZY SALES background selection and light-touch brand consistency. */
+/* NEXA SUITE background selection and light-touch brand consistency. */
 (function(){
   function pick(){
     var p=(location.pathname||'/').toLowerCase();
@@ -85,7 +85,7 @@ try{if(location.pathname==='/'&&localStorage.getItem('ksl_token'))location.repla
           } catch(e) {}
 })();
 
-/* Moving "Mizzy Sales" name behind the whole site + appear animation for feature cards. */
+/* Moving "Nexa Suite" name behind the whole site + appear animation for feature cards. */
 (function(){
   'use strict';
   function buildDrift(){
@@ -102,12 +102,12 @@ try{if(location.pathname==='/'&&localStorage.getItem('ksl_token'))location.repla
         row.style.setProperty('--kb-dur',(46+(i*7)%34)+'s');
         row.style.setProperty('--kb-dir',i%2?'reverse':'normal');
         var html='';
-        for(var k=0;k<24;k++) html+='<span>Mizzy Sales</span>';   // list is longer than 2 screens; it slides by half its width
+        for(var k=0;k<24;k++) html+='<span>Nexa Suite</span>';   // list is longer than 2 screens; it slides by half its width
         row.innerHTML=html; wrap.appendChild(row);
       }
       var spots=small?3:5;
       for(var j=0;j<spots;j++){
-        var f=document.createElement('div'); f.className='kb-float'; f.textContent='Mizzy Sales';
+        var f=document.createElement('div'); f.className='kb-float'; f.textContent='Nexa Suite';
         f.style.left=(6+(j*83)%80)+'%'; f.style.top=(10+(j*37)%75)+'%';
         f.style.fontSize=(small?20:30)+(j%3)*6+'px';
         f.style.setProperty('--kb-dur',(12+j*3)+'s'); f.style.setProperty('--kb-del',(-j*2.3)+'s');
@@ -341,7 +341,7 @@ document.addEventListener('click',function(ev){
 })();
 
 
-/* MYS-BROKEN-IMG-GUARD: a broken logo image must never show (broken icon + "Mizzy Sales" alt text) */
+/* MYS-BROKEN-IMG-GUARD: a broken logo image must never show (broken icon + "Nexa Suite" alt text) */
 document.addEventListener('error',function(e){
   var t=e.target;
   if(t&&t.tagName==='IMG'&&t.closest&&t.closest('#kb-loader,.dbfl-overlay,.kb-logo,.dbfl-crown-svg')){ try{ t.remove(); }catch(_){ t.style.display='none'; } }

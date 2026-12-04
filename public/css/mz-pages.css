@@ -1,4 +1,4 @@
-/* Mizzy Sales: shared styles for Temp Mail, Rentals and Airtime & Data. Uses the site's own colour tokens. */
+/* Nexa Suite: shared styles for Temp Mail, Rentals and Airtime & Data. Uses the site's own colour tokens. */
 body{background:var(--bg,#0b0f19);color:var(--t1,#f0f6fc);margin:0;font-family:var(--kls-font-body,system-ui,sans-serif)}
 .mzp{max-width:640px;margin:0 auto;padding:14px 14px 120px;box-sizing:border-box}
 .mzp h1{font-size:26px;font-weight:800;margin:12px 0 6px;color:var(--t1,#f0f6fc)}

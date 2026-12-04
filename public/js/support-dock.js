@@ -69,7 +69,7 @@
     var waChat = l.whatsappChatLink || (phone ? 'https://wa.me/' + phone : '');
     var tgUser = String(l.telegramUsername || '').replace(/^@/, '');
     var tgChat = l.telegramLink || (tgUser ? 'https://t.me/' + tgUser : '');
-    h += '<a href="/support" class="msd-item">' + BOT + ' Mizzy Sales Assistant</a>';
+    h += '<a href="/support" class="msd-item">' + BOT + ' Nexa Suite Assistant</a>';
     if (wa && l.whatsappGroupLink) h += item(l.whatsappGroupLink, WA, 'Join Community');
     if (wa && l.whatsappChannelLink) h += item(l.whatsappChannelLink, WA, 'Join Channel');
     if (tg && tgChat) h += wa ? item(tgChat, TG, 'Telegram') : '<a href="' + esc(tgChat) + '" target="_blank" rel="noopener noreferrer" class="msd-item msd-tgp">' + TG + ' Contact on Telegram</a>';

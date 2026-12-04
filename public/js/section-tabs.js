@@ -1,4 +1,4 @@
-/* Mizzy Sales service shortcuts: active service + the matching history pages. */
+/* Nexa Suite service shortcuts: active service + the matching history pages. */
 (function () {
   'use strict';
   var path = location.pathname.replace(/\/$/, '') || '/';

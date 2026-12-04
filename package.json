@@ -1,7 +1,7 @@
 {
-  "name": "mizzysales",
+  "name": "nexasuite",
   "version": "1.0.0",
-  "description": "Mizzy Sales - Social Media Marketplace",
+  "description": "Nexa Suite - Social Media Marketplace",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

@@ -1,4 +1,4 @@
-/* Mizzy Sales | shared customer-page design. Dashboard palette is the source of truth.
+/* Nexa Suite | shared customer-page design. Dashboard palette is the source of truth.
    This is deliberately loaded after older page styles; original page logic is unchanged. */
 :root {
   --gold: #00b4f8;
@@ -95,9 +95,9 @@ html[data-theme="light"] .navbar, html[data-theme="off"] .navbar { background: c
   :where(.nav-link,.prod-card,.product-card,.app-tiles a,.dep-method-card,.card) { transition: none; }
 }
 
-/* ── Mizzy Sales logo image everywhere (replaces the old crown icon) ───── */
+/* ── Nexa Suite logo image everywhere (replaces the old crown icon) ───── */
 .brand-icon, .dbfl-crown-svg, .mp-w-logo {
-  background: #000 url("/img/mizzy-logo.jpg") center/cover no-repeat !important;
+  background: #000 url("/img/mizzy-logo.png") center/cover no-repeat !important;
   border-radius: 50% !important;
   border: 0 !important;
 }
@@ -105,7 +105,7 @@ html[data-theme="light"] .navbar, html[data-theme="off"] .navbar { background: c
 .ms-mobile-brand > svg { display: none !important; }
 .ms-mobile-brand::before {
   content: ""; width: 26px; height: 26px; border-radius: 50%;
-  background: #000 url("/img/mizzy-logo.jpg") center/cover no-repeat;
+  background: #000 url("/img/mizzy-logo.png") center/cover no-repeat;
 }
 
 /* ── Homepage top bar: centred brand only, no Login / Get Started / flag / theme ── */

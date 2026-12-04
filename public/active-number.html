@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head>
-<link rel="icon" type="image/png" href="/favicon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Active Number | Mizzy Sales</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/theme.css"><script src="/js/mizzy-ui.js?v=1"></script><link rel="stylesheet" href="/brand.css"><style>
+<link rel="icon" type="image/png" href="/favicon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Active Number | Nexa Suite</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/theme.css"><script src="/js/mizzy-ui.js?v=1"></script><link rel="stylesheet" href="/brand.css"><style>
 body{background:#ffffff;color:#0b1b3a;padding:18px}.wrap{max-width:560px;margin:24px auto}a.back{color:#9fb3c8;text-decoration:none;font-weight:700}
 .badge{display:inline-block;margin:14px 0 4px;padding:5px 12px;border-radius:999px;background:#dbe6f6;color:#7db8e0;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 h1{margin:6px 0 14px;font-size:24px}
@@ -67,7 +67,7 @@ var RENT_MS=20*60*1000;
 var money=function(n){return '\u20a6'+Number(n||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})};
 var token=function(){return localStorage.getItem('ksl_token')||localStorage.getItem('token')||''};
 $('badge').textContent=NAMES[S];$('backLink').href=BACK[S];
-document.title='Active Number \u2022 '+NAMES[S]+' | Mizzy Sales';
+document.title='Active Number \u2022 '+NAMES[S]+' | Nexa Suite';
 
 function api(url,opt){opt=opt||{};
   return fetch(url,{method:opt.method||'GET',body:opt.body,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()}}).then(function(r){

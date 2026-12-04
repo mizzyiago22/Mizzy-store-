@@ -1,4 +1,4 @@
-/* ═══ MIZZY SALES — theme: blue accent on navy (dark default) + light option ═══
+/* ═══ NEXA SUITE — theme: blue accent on navy (dark default) + light option ═══
    Palette ported from the Mizzlesale site. Loaded last on every page.          */
 :root,html[data-theme="dark"]{
   --ms-accent:#00b4f8; --ms-accent2:#0084d6; --ms-accent3:#a9eaff; --ms-soft:rgba(0,180,248,.14);

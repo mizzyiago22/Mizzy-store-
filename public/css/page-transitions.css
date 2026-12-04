@@ -1,4 +1,4 @@
-/* Mizzy Sales — lightweight page-to-page transitions */
+/* Nexa Suite — lightweight page-to-page transitions */
 :root { --mys-transition-accent: var(--brand-primary, #0b7cf5); }
 html.mys-transition-ready body > :not(#mys-page-transition):not(#dbfl-overlay):not(#kb-loader):not(script):not(style):not(.mys-drawer):not(.mys-menu-backdrop):not(.std-drawer):not(.std-overlay):not(.std-burger):not(.ms-dock):not(#msDock):not(.dsh-support-fab) {
   animation: mysPageEnter .34s ease-out backwards;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Mizzy Sales Admin Panel</title>
+<title>Nexa Suite Admin Panel</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/css/marketplace-standard.css?v=1"/>
 <style>
@@ -309,7 +309,7 @@ tr:hover td{background:rgba(255,255,255,.035)}
 <div id="lockScreen">
   <div class="lock-box">
  <span class="lock-crown"><svg class="icon i-crown" aria-hidden="true"><use href="#i-crown"/></svg></span>
-    <h2>Mizzy Sales Admin</h2>
+    <h2>Nexa Suite Admin</h2>
     <div class="lock-role-tabs">
  <button class="lock-role-tab active" id="roleTabSuper" onclick="setLockRole('super')"><svg class="icon i-crown" aria-hidden="true"><use href="#i-crown"/></svg> Owner</button>
  <button class="lock-role-tab" id="roleTabStaff" onclick="setLockRole('staff')"><svg class="icon i-headphones" aria-hidden="true"><use href="#i-headphones"/></svg> Support Staff</button>
@@ -332,7 +332,7 @@ tr:hover td{background:rgba(255,255,255,.035)}
   <div class="tb-left">
  <button class="adm-hamburger" onclick="openAdminDrawer()" aria-label="Open admin menu"><svg class="icon i-menu" aria-hidden="true"><use href="#i-menu"/></svg> Menu</button>
  <div class="tb-logo"><svg class="icon i-crown" aria-hidden="true"><use href="#i-crown"/></svg></div>
-    <span class="tb-name">Mizzy Sales Admin</span>
+    <span class="tb-name">Nexa Suite Admin</span>
     <span id="adminBuildBadge" data-build="2026-08-14-admin-v14" style="font-size:10px;color:var(--t3);margin-left:4px" title="If this doesn't match the build you just uploaded, your server is still running an older file">build 2026-08-14-admin-v14</span>
     <span class="tb-badge" id="tbRoleBadge">ADMIN</span>
   </div>
@@ -353,7 +353,7 @@ tr:hover td{background:rgba(255,255,255,.035)}
 <aside class="adm-drawer" id="admDrawer" aria-label="Admin sections">
   <div class="adm-drawer-head">
     <div class="tb-logo"><svg class="icon i-crown" aria-hidden="true"><use href="#i-crown"/></svg></div>
-    <span class="tb-name">Mizzy Sales Admin</span>
+    <span class="tb-name">Nexa Suite Admin</span>
     <button class="adm-drawer-close" onclick="closeAdminDrawer()" aria-label="Close menu">&times;</button>
   </div>
   <div class="adm-drawer-body">
@@ -1356,7 +1356,7 @@ tr:hover td{background:rgba(255,255,255,.035)}
       <div class="sec" style="border-left:3px solid #2f7bf6">
  <div class="sec-title"><svg class="icon i-book-open" aria-hidden="true"><use href="#i-book-open"/></svg> Virtual Account Setup Tutorial</div>
         <div class="info-box" style="margin-bottom:12px">
-          <b>How this works:</b> Each user can be assigned a permanent Nigerian virtual bank account number (powered by Flutterwave). When anyone sends money to that account number, the user's Mizzy Sales wallet is credited automatically — no screenshot needed, no manual approval.
+          <b>How this works:</b> Each user can be assigned a permanent Nigerian virtual bank account number (powered by Flutterwave). When anyone sends money to that account number, the user's Nexa Suite wallet is credited automatically — no screenshot needed, no manual approval.
         </div>
         <div style="font-size:13px;color:var(--t2);line-height:1.8">
           <b style="color:var(--t1)">Step 1 — Environment Variables (set once in Render/Railway):</b><br>
@@ -2808,7 +2808,7 @@ async function finExport(kind){
     const blob = await r.blob();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'mizzy-sales-deposits-'+Date.now()+'.'+kind;
+    a.download = 'nexa-suite-deposits-'+Date.now()+'.'+kind;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
   } catch(e){ alert(e.message); }
@@ -6210,7 +6210,7 @@ async function toggleVAUser(userId) {
  } catch(e) { showToast(' ' + e.message, 'err'); }
 }
 async function deleteVAUser(userId, name) {
-  if (!await mzAsk(`Remove the virtual account record for "${name}"? This only removes it from Mizzy Sales — the Flutterwave static account itself cannot be deleted.`)) return;
+  if (!await mzAsk(`Remove the virtual account record for "${name}"? This only removes it from Nexa Suite — the Flutterwave static account itself cannot be deleted.`)) return;
   try {
     await aFetch(`/api/admin/virtual-accounts/${userId}`, 'DELETE');
     showToast('Virtual account removed from user', 'ok');

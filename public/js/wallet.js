@@ -199,7 +199,7 @@
       '<div class="mys-gate-box" role="dialog" aria-modal="true" aria-labelledby="mysGateTitle">' +
         '<h2 id="mysGateTitle">Update your phone number</h2>' +
         '<p class="mys-gate-lead">Before you continue, add your phone number and select your country. ' +
-          'Your country decides which payment methods and currency you use on Mizzy Sales.</p>' +
+          'Your country decides which payment methods and currency you use on Nexa Suite.</p>' +
         '<label class="mys-gate-label" for="mysGateCountry">Country</label>' +
         '<select id="mysGateCountry" class="mys-gate-input">' + countryOptions(preset) + '</select>' +
         '<label class="mys-gate-label" for="mysGatePhone">Phone Number</label>' +

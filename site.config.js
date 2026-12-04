@@ -19,8 +19,8 @@ const env = process.env;
 
 const BRAND = {
   // Names shown across the site, emails and browser tab
-  name:      env.BRAND_NAME      || 'Mizzy Sales',                       // short name, e.g. "Mizzy Sales"
-  fullName:  env.BRAND_FULL_NAME || 'Mizzy Sales', // long name for the homepage title
+  name:      env.BRAND_NAME      || 'Nexa Suite',                       // short name, e.g. "Nexa Suite"
+  fullName:  env.BRAND_FULL_NAME || 'Nexa Suite', // long name for the homepage title
   tagline:   env.BRAND_TAGLINE   ||
     "Nigeria's marketplace for verified social media accounts and digital tools — secure wallet, instant delivery, real reviews.",
 

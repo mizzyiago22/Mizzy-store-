@@ -1,12 +1,12 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   MIZZY SALES — contrast / readability fixes
+   NEXA SUITE — contrast / readability fixes
    Load this LAST on every customer page (after all other stylesheets).
    Fixes text that was the same (or nearly the same) colour as its background.
    ═══════════════════════════════════════════════════════════════════════ */
 
 /* 1. TOP HEADER (.std-header) ───────────────────────────────────────────
    It used an undefined colour variable, so it was always dark even in light
-   mode, while the text turned dark too → "Mizzy Sales" and the menu icon
+   mode, while the text turned dark too → "Nexa Suite" and the menu icon
    disappeared. Now it follows the theme. */
 html body .std-header {
   background: var(--ms-nav, rgba(11, 15, 25, .94)) !important;

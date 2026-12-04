@@ -115,8 +115,8 @@
       header.className = 'std-header';
       header.innerHTML =
         '<a class="std-brand" href="/buy-number">' +
-          '<img src="/img/mizzy-logo.jpg" alt="" width="36" height="36"/>' +
-          '<span>Mizzy Sales</span>' +
+          '<img src="/img/mizzy-logo.png" alt="" width="36" height="36"/>' +
+          '<span>Nexa Suite</span>' +
         '</a>' +
         '<button type="button" class="std-burger" aria-label="Open menu" aria-expanded="false" aria-controls="stdDrawer">' +
           '<span></span><span></span><span></span>' +
@@ -169,8 +169,8 @@
     drawer.hidden = true;
     drawer.innerHTML =
       '<div class="std-drawer-head">' +
-        '<img src="/img/mizzy-logo.jpg" alt="" width="40" height="40"/>' +
-        '<div><b>Mizzy Sales</b><small>Menu</small></div>' +
+        '<img src="/img/mizzy-logo.png" alt="" width="40" height="40"/>' +
+        '<div><b>Nexa Suite</b><small>Menu</small></div>' +
         '<button type="button" class="std-close" aria-label="Close menu">' + svg('close') + '</button>' +
       '</div>' +
       '<div class="std-drawer-body">' +

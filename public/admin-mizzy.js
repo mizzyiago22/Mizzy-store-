@@ -1,4 +1,4 @@
-/* Mizzy Sales admin additions: Product logos + Buy Number 3 manager. */
+/* Nexa Suite admin additions: Product logos + Buy Number 3 manager. */
 const kEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const kN = n => '₦' + Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: 2 });
 const kMsg = (id, t, bad) => { const el = document.getElementById(id); if (el) { el.textContent = t || ''; el.style.color = bad ? 'var(--red,#ef4444)' : 'var(--green,#18a0fb)'; } };

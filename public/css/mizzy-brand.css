@@ -1,5 +1,5 @@
 
-/* MIZZY SALES global visual layer — presentation only; preserves page structure and functionality. */
+/* NEXA SUITE global visual layer — presentation only; preserves page structure and functionality. */
 :root{
  --kb-cyan:#18a0fb; --kb-blue:#0b7cf5; --kb-pink:#18a0fb; --kb-ink:#08080f;
  --kb-glass:rgba(14,14,24,.78); --kb-edge:rgba(24,160,251,.28);
@@ -70,7 +70,7 @@ html[data-theme="light"] .brand-ksl,html[data-theme="light"] .brand-name,html[da
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
-/* Mizzy Sales is dark-only: hide the light/dark toggles */
+/* Nexa Suite is dark-only: hide the light/dark toggles */
 /* theme toggle buttons are visible again */
 
 /* Phones: keep logo + name + Login + Get Started on one row (no cut-off) */
@@ -119,7 +119,7 @@ html[data-theme] body.kb-bg-speed{--kb-ov:linear-gradient(180deg,rgba(8,8,15,.46
 html[data-theme] body.kb-bg-phone{--kb-ov:linear-gradient(180deg,rgba(8,8,15,.36),rgba(8,8,15,.66))}
 .page-hero h1,.page-hero p,.ph-sub,.hub-back,.boost-hub .lead,.boost-hub h1{text-shadow:0 1px 10px rgba(8,8,15,.9)}
 
-/* ══ Moving "Mizzy Sales" name across the whole background ═════════════════ */
+/* ══ Moving "Nexa Suite" name across the whole background ═════════════════ */
 #kb-drift{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;user-select:none;-webkit-user-select:none}
 #kb-drift .kb-row{position:absolute;left:0;white-space:nowrap;display:flex;width:max-content;
  font-family:"Sora","Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;

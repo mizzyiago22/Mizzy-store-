@@ -1,4 +1,4 @@
-// Mizzy Sales: one dropdown style for every page. Each <select> inside .mzp becomes a themed button
+// Nexa Suite: one dropdown style for every page. Each <select> inside .mzp becomes a themed button
 // that opens a bottom sheet. The real <select> stays in the page (hidden), so the page's own code keeps working.
 (function () {
   if (window.__mzSelect) return; window.__mzSelect = true;

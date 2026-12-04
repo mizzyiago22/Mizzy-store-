@@ -1,4 +1,4 @@
-/* Mizzy Sales dashboard - modern app-style layout (header, wallet card, banners, service cards).
+/* Nexa Suite dashboard - modern app-style layout (header, wallet card, banners, service cards).
    Loaded last on /dashboard only. Colours follow the site's blue brand and the light/dark theme. */
 body.dx-page{--dx-card:var(--card-bg,#131b2e);--dx-line:rgba(148,163,184,.16);--dx-text:var(--text,#f0f6fc);--dx-mute:var(--text-muted,#8b9bb4)}
 body.dx-page .mz-container{max-width:560px;padding:0 16px}

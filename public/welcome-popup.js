@@ -1,4 +1,4 @@
-/* Mizzy Sales - welcome popup (WhatsApp channel promo)
+/* Nexa Suite - welcome popup (WhatsApp channel promo)
  *
  * Settings come from GET /api/welcome-popup and are edited in Admin -> Welcome Popup.
  * Styled only with the site's own CSS variables (--gold, --card, --border, --t1 ...), so it
@@ -124,12 +124,12 @@
     return n;
   }
 
-  // "Mizzy Sales" inside the heading is shown in the brand colour; everything is plain text.
+  // "Nexa Suite" inside the heading is shown in the brand colour; everything is plain text.
   function fillHeading(h, text) {
-    var parts = String(text).split(/(Mizzy Sales)/i);
+    var parts = String(text).split(/(Nexa Suite)/i);
     parts.forEach(function (part) {
       if (!part) return;
-      if (/^Mizzy Sales$/i.test(part)) h.appendChild(el('span', 'kshwp-brand', part));
+      if (/^Nexa Suite$/i.test(part)) h.appendChild(el('span', 'kshwp-brand', part));
       else h.appendChild(document.createTextNode(part));
     });
   }

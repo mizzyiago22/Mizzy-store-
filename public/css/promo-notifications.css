@@ -1,4 +1,4 @@
-/* Mizzy Sales — premium featured promo banner and notification polish */
+/* Nexa Suite — premium featured promo banner and notification polish */
 #adBanner.mys-featured-banner{position:relative;isolation:isolate;overflow:hidden;margin:12px auto 18px;width:min(1180px,calc(100% - 28px));border-radius:22px;border:1px solid rgba(92,200,255,.34);background:radial-gradient(ellipse at 8% 0%,rgba(24,160,251,.23),transparent 48%),linear-gradient(115deg,#ffffff 0%,#ffffff 48%,#ffffff 100%);box-shadow:0 16px 42px rgba(0,0,0,.18);color:#f8fafc;animation:mysPromoIn .45s ease both}
 #adBanner.mys-featured-banner[style*="display: none"]{display:none!important}
 .mys-promo-glow{position:absolute;inset:auto -40px -80px auto;width:220px;height:220px;border-radius:50%;background:rgba(24,160,251,.16);filter:blur(18px);pointer-events:none;z-index:-1}

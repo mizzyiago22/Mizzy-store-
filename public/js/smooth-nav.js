@@ -1,4 +1,4 @@
-/* Mizzysales | smooth-nav.js
+/* Nexa Suite | smooth-nav.js
    1. Warms up the next page the moment a finger/mouse is on a link, so the switch feels instant.
    2. Where the browser can't cross-fade pages itself, fades the old page out for a moment first.
    Pure enhancement: if anything here fails, links behave exactly as before. */

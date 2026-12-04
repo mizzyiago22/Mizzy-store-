@@ -1,6 +1,6 @@
-# Mizzy Sales
+# Nexa Suite
 
-Mizzy Sales is a Node.js, Express, and MongoDB application. This guide describes the providers actually mounted by `server.js` and the provider modules it loads. It does not change the existing site design or purchase/payment business logic.
+Nexa Suite is a Node.js, Express, and MongoDB application. This guide describes the providers actually mounted by `server.js` and the provider modules it loads. It does not change the existing site design or purchase/payment business logic.
 
 ## Repository layout
 

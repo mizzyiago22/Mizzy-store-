@@ -1,4 +1,4 @@
-/* Mizzy Sales — buy-number page: minimal header, number cards, confirm popup */
+/* Nexa Suite — buy-number page: minimal header, number cards, confirm popup */
 :root{--nf-a:#00b4f8;--nf-a2:#0084d6;--nf-ok:#18c277}
 /* remove the long explanatory text — only the controls and a few links remain */
 #numHowToCard,#numRulesCard,#numServerIntro,#srvNote,.number-overline,.pool-guide,#numHero .chip,#numHero p{display:none!important}

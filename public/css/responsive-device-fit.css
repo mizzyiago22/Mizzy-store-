@@ -1,4 +1,4 @@
-/* Mizzy Sales — device-fit layer
+/* Nexa Suite — device-fit layer
    Shared responsive rules for Android, iPhone, tablets and laptops.
    Intentionally additive: preserves each page's existing layout and behavior. */
 :root { --mys-safe-bottom: env(safe-area-inset-bottom, 0px); --mys-safe-top: env(safe-area-inset-top, 0px); }

@@ -1,4 +1,4 @@
-/* Mizzy Sales — in-page banners & confirmation cards.
+/* Nexa Suite — in-page banners & confirmation cards.
  * Replaces the browser's plain "website says…" pop-ups.
  *   alert(msg)              -> slides in a banner (non-blocking)
  *   showToast(msg, type)    -> same banner style

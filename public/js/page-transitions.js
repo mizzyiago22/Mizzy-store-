@@ -1,4 +1,4 @@
-/* Mizzy Sales page switching animation. Same-origin navigation only. */
+/* Nexa Suite page switching animation. Same-origin navigation only. */
 (function () {
   'use strict';
   if (window.__mysPageTransitions) return;
@@ -14,7 +14,7 @@
       overlay = document.createElement('div');
       overlay.id = 'mys-page-transition';
       overlay.setAttribute('aria-hidden', 'true');
-      overlay.innerHTML = '<div class="mys-transition-card"><span class="mys-transition-crown">♛</span><span class="mys-transition-copy"><span>Mizzy Sales</span><small>Switching page</small></span><span class="mys-transition-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>';
+      overlay.innerHTML = '<div class="mys-transition-card"><span class="mys-transition-crown">♛</span><span class="mys-transition-copy"><span>Nexa Suite</span><small>Switching page</small></span><span class="mys-transition-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>';
       document.body.appendChild(overlay);
     }
     document.documentElement.classList.add('mys-transition-ready');

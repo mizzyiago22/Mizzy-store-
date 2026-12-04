@@ -4,8 +4,8 @@
 <script src="/js/auth-keeper.js?v=1"></script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-  <title>Number History — Mizzy Sales</title>
-  <meta name="description" content="Your rented number history and OTP records on Mizzy Sales."/>
+  <title>Number History — Nexa Suite</title>
+  <meta name="description" content="Your rented number history and OTP records on Nexa Suite."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css?v=20260910a"/>
@@ -161,7 +161,7 @@ function AMT(n)   { return window.MYSMoney ? window.MYSMoney.amount(n) : '₦' +
     <a href="/dashboard" class="nav-brand" style="text-decoration:none">
  <div class="brand-icon"><svg class="icon i-crown" aria-hidden="true"><use href="#i-crown"/></svg></div>
       <div class="brand-words">
-        <span class="brand-ksl">Mizzy Sales</span>
+        <span class="brand-ksl">Nexa Suite</span>
         <span class="brand-full">Number History</span>
       </div>
     </a>
@@ -469,7 +469,7 @@ async function loadNhList() {
       pager.style.display = 'none';
     }
   } catch (e) {
-    console.error('[Mizzy Sales] loadNhList failed:', e);
+    console.error('[Nexa Suite] loadNhList failed:', e);
     listEl.innerHTML = '<div style="padding:20px 0;text-align:center;color:var(--t2)">Could not load history — pull to refresh or try again</div>';
     metaEl.textContent = '';
     pager.style.display = 'none';
@@ -514,7 +514,7 @@ async function loadNhDetail(orderId, server) {
       window.__nhPoll = setTimeout(() => loadNhDetail(orderId, server), 5000);
     }
   } catch (e) {
-    console.error('[Mizzy Sales] loadNhDetail failed:', e);
+    console.error('[Nexa Suite] loadNhDetail failed:', e);
     document.getElementById('nhDetailTitle').textContent = 'Order not found';
     document.getElementById('nhStatusNote').textContent = e.message || 'Could not load this order.';
   }

@@ -1,4 +1,4 @@
-/* Mizzy Sales — floating banner, confirm banner, loading screen and product-logo helper.
+/* Nexa Suite — floating banner, confirm banner, loading screen and product-logo helper.
    Loaded on every customer page (via app-shell.js) and directly by the Boost 2 / Buy Number 3 pages. */
 (function () {
   'use strict';

@@ -1,4 +1,4 @@
-/* Mizzy Sales — three moving dots while a list is loading */
+/* Nexa Suite — three moving dots while a list is loading */
 (function () {
   'use strict';
   if (window.__mysDots) return;

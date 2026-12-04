@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Mizzy Sales — refined design layer  (theme.css)
+   Nexa Suite — refined design layer  (theme.css)
    Loaded AFTER style.css. Adds a disciplined type scale, calmer surfaces,
    real elevation, and the components introduced by the global-payments work
    (language switcher, country picker, deposit screens).
@@ -231,7 +231,7 @@ body{background:radial-gradient(ellipse at 95% 8%,rgba(54,112,157,.10),transpare
 /* Games are removed from customer-facing navigation and feature tiles. */
 a[href="/games"],a[href="/games/"],.dsh-svc-item[href="/games"]{display:none!important}
 
-/* Mizzy Sales expandable hamburger navigation */
+/* Nexa Suite expandable hamburger navigation */
 .mys-menu-trigger{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:42px;height:42px;padding:0 12px;border:1px solid var(--border2);border-radius:12px;background:var(--card);color:var(--t1);cursor:pointer;font:700 14px inherit;flex-shrink:0;z-index:401}
 .mys-menu-trigger .mys-burger{display:flex;flex-direction:column;gap:4px;width:19px}
 .mys-menu-trigger .mys-burger i{display:block;height:2px;width:19px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}

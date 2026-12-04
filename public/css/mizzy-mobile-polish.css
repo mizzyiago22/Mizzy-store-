@@ -1,4 +1,4 @@
-/* Mizzy Sales: shared responsive polish across ALL pages and controls. */
+/* Nexa Suite: shared responsive polish across ALL pages and controls. */
 :root{--kb-cyan:#18a0fb;--kb-blue:#0b7cf5;--kb-pink:#18a0fb;--kb-radius:24px;--kb-edge:rgba(24,160,251,.18);--kb-surface:rgba(19,19,32,.94);--kb-control:rgba(14,14,24,.92)}
 *,*::before,*::after{box-sizing:border-box}
 html{width:100%;max-width:100%;min-height:100%;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#ffffff;scroll-padding-bottom:100px}

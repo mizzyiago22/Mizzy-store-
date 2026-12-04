@@ -1,4 +1,4 @@
-/* Mizzy Sales — menu guard: the hamburger drawer must never be open while a page loads/leaves */
+/* Nexa Suite — menu guard: the hamburger drawer must never be open while a page loads/leaves */
 (function () {
   'use strict';
   var de = document.documentElement;

@@ -1,4 +1,4 @@
-/* Mizzy Sales — menu above the Back bar + normal-size close (X) buttons */
+/* Nexa Suite — menu above the Back bar + normal-size close (X) buttons */
 
 /* 1. Hamburger menu + dim backdrop always cover the Back bar (z-index 9990) */
 .mys-menu-backdrop { z-index: 10005 !important; }
