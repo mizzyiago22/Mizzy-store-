@@ -49,7 +49,7 @@ textarea{width:100%;min-height:70px}
 <script src="/admin-embed.js?v=2"></script>
 </head>
 <body>
-<div class="top"><h1>Marketplace 5 — ExpressLogs</h1><button class="ghost" id="lockBtn">Lock</button></div>
+<div class="top"><h1>Marketplace 5 — Spencer Store</h1><button class="ghost" id="lockBtn">Lock</button></div>
 
 <div id="gate" class="gate card">
   <h2>Admin passcode</h2>
@@ -66,12 +66,14 @@ textarea{width:100%;min-height:70px}
     <h2>Status <span id="stPill" class="pill on">…</span></h2>
     <p class="hint">When off, customers see the maintenance message and cannot buy from Marketplace 5.</p>
     <div class="row"><button id="toggleBtn">…</button></div>
+    <p class="hint" style="margin-top:12px">Hide sold-out products from customers. Tap once to hide, tap again to show them.</p>
+    <div class="row"><button id="hoBtn">…</button></div>
     <div class="row"><input id="maintMsg" style="flex:1;min-width:220px" maxlength="300" placeholder="Maintenance message"/><button class="ghost" id="saveMsg">Save message</button><span class="msg" id="msgMsg"></span></div>
   </div>
 
   <div class="card">
-    <h2>Connection (ExpressLogs API key)</h2>
-    <p class="hint">Paste your ExpressLogs API key from your buyer profile. It is stored encrypted and never shown again. Address: <b id="baseUrl">…</b></p>
+    <h2>Connection (Spencer Store API key)</h2>
+    <p class="hint">Paste your Spencer Store API key from your buyer profile. It is stored encrypted and never shown again. Address: <b id="baseUrl">…</b></p>
     <div class="row"><span id="keyState" class="pill off">…</span>
       <input type="password" id="apiKey" style="flex:1;min-width:220px" placeholder="Paste new API key" autocomplete="off"/>
       <button id="saveKey">Save key</button><span class="msg" id="keyMsg"></span></div>
@@ -80,7 +82,7 @@ textarea{width:100%;min-height:70px}
 
   <div class="card">
     <h2>Pricing and alerts</h2>
-    <p class="hint">Default markup = what you add to ExpressLogs' price when you have not set an exact price for an item. Use the Prices page to add or subtract on every Marketplace 5 price at once.</p>
+    <p class="hint">Default markup = what you add to Spencer Store's price when you have not set an exact price for an item. Use the Prices page to add or subtract on every Marketplace 5 price at once.</p>
     <div class="row">Default markup ₦ <input type="number" id="markup" min="0" step="1"/>
       Low-balance alert below ₦ <input type="number" id="lowBal" min="0" step="1"/></div>
     <div class="row">Alert email <input id="alertEmail" type="email" style="flex:1;min-width:220px" placeholder="you@example.com"/>
@@ -96,9 +98,9 @@ textarea{width:100%;min-height:70px}
 
   <div class="card">
     <h2>Products <span class="hint" id="prodCount" style="display:inline"></span></h2>
-    <p class="hint">Cost is what ExpressLogs charges you. Your price is what customers pay. Hide an item with the tick box.</p>
+    <p class="hint">Cost is what Spencer Store charges you. Your price is what customers pay. Hide an item with the tick box.</p>
     <div class="row"><input id="q" placeholder="Search…" style="flex:1;min-width:160px"/><select id="cat"><option value="">All groups</option></select>
-      <button class="ghost" id="refreshBtn">Refresh from ExpressLogs</button><span class="msg" id="prodMsg"></span></div>
+      <button class="ghost" id="refreshBtn">Refresh from Spencer Store</button><span class="msg" id="prodMsg"></span></div>
     <div class="scroll"><table><thead><tr><th>Item</th><th>Group</th><th>Cost</th><th>Your price</th><th>Profit</th><th>Stock</th><th>Show</th><th></th></tr></thead><tbody id="prodBody"></tbody></table></div>
     <div class="row"><button class="ghost" id="moreBtn" style="display:none">Show more</button></div>
   </div>
@@ -139,12 +141,12 @@ textarea{width:100%;min-height:70px}
       });
   }
   function say(id, text, bad) { var e = $(id); e.className = 'msg ' + (bad ? 'bad' : 'ok'); e.textContent = text || ''; }
-  function showApp() { $('gate').style.display = 'none'; $('app').style.display = 'block'; loadAll(); }
+  function showApp() { $('gate').style.display = 'none'; $('app').style.display = 'block'; loadAll(); setTimeout(function () { if (typeof loadHo === 'function') loadHo(); }, 0); }
   // This page never shows a "session ended" screen: problems appear as a normal message and the page stays open.
   function showGate(m) { $('app').style.display = 'block'; $('loadErrTxt').textContent = m || 'Something went wrong.'; $('loadErr').style.display = 'block'; }
 
   function drawCfg() {
-    var on = CFG.market5Enabled !== false;
+    var on = CFG.enabled !== false;
     $('stPill').className = 'pill ' + (on ? 'on' : 'off'); $('stPill').textContent = on ? 'ON' : 'OFF';
     $('toggleBtn').textContent = on ? 'Turn Marketplace 5 OFF (maintenance)' : 'Turn Marketplace 5 ON';
     $('maintMsg').value = CFG.maintenanceMessage || '';
@@ -162,7 +164,15 @@ textarea{width:100%;min-height:70px}
       .then(function (c) { CFG = c; drawCfg(); })
       .catch(function (e) { say(msgId, e.message, true); });
   }
-  $('toggleBtn').onclick = function () { putCfg({ market5Enabled: !(CFG.market5Enabled !== false) }, 'msgMsg', 'Updated'); };
+  var HO = false;
+  function drawHo() { $('hoBtn').textContent = HO ? 'Out-of-stock products are HIDDEN — tap to show them' : 'Out-of-stock products are SHOWING — tap to hide them'; }
+  function loadHo() { api('/api/admin/hide-oos').then(function (d) { HO = !!d.market5; drawHo(); }).catch(function () { drawHo(); }); }
+  $('hoBtn').onclick = function () {
+    api('/api/admin/hide-oos', { method: 'PUT', body: { market5: !HO } })
+      .then(function (d) { HO = !!(d.hideOos && d.hideOos.market5); drawHo(); say('msgMsg', HO ? 'Out-of-stock products are now hidden' : 'Out-of-stock products are now showing'); })
+      .catch(function (e) { say('msgMsg', e.message, true); });
+  };
+  $('toggleBtn').onclick = function () { putCfg({ enabled: !(CFG.enabled !== false) }, 'msgMsg', 'Updated'); };
   $('saveMsg').onclick = function () { putCfg({ maintenanceMessage: $('maintMsg').value }, 'msgMsg'); };
   $('saveKey').onclick = function () { var k = $('apiKey').value.trim(); if (!k) return say('keyMsg', 'Paste the key first.', true); putCfg({ apiKey: k }, 'keyMsg', 'Key saved').then(function () { $('apiKey').value = ''; loadProducts(true); }); };
   $('saveCfg').onclick = function () {
@@ -172,7 +182,7 @@ textarea{width:100%;min-height:70px}
   };
   $('balBtn').onclick = function () {
     say('balMsg', 'Checking…');
-    api('/api/admin/market5/balance').then(function (b) { say('balMsg', 'ExpressLogs balance: ' + n(b.balance) + ' (alert below ' + n(b.threshold) + ')'); })
+    api('/api/admin/market5/balance').then(function (b) { say('balMsg', 'Spencer Store balance: ' + n(b.balance) + ' (alert below ' + n(b.threshold) + ')'); })
       .catch(function (e) { say('balMsg', 'Failed: ' + e.message, true); });
   };
 
@@ -190,12 +200,18 @@ textarea{width:100%;min-height:70px}
     return LIST.filter(function (p) { return (!c || p.category === c) && (!q || (p.name + ' ' + (p.customTitle || '')).toLowerCase().indexOf(q) > -1); })
       .sort(function (a, b) { return a.category.localeCompare(b.category) || a.sellPrice - b.sellPrice; });
   }
+  function profitHtml(cost, price) {
+    price = Number(price) || 0;
+    if (!price) return '<span class="hint">—</span>';
+    var pr = price - (Number(cost) || 0);
+    return '<b style="color:' + (pr < 0 ? '#ff6b6b' : '#34d399') + '">' + (pr < 0 ? '-' : '') + n(Math.abs(pr)) + '</b>';
+  }
   function drawProducts() {
     var rows = filtered(); $('prodCount').textContent = '(' + rows.length + ' items)';
     $('prodBody').innerHTML = rows.slice(0, SHOWN).map(function (p) {
-      return '<tr data-id="' + p.id + '"><td>' + esc(p.customTitle || p.name) + '</td><td>' + esc(p.category) + '</td><td>' + n(p.cost) + '</td>' +
+      return '<tr data-id="' + p.id + '" data-cost="' + (Number(p.cost) || 0) + '"><td>' + esc(p.customTitle || p.name) + '</td><td>' + esc(p.category) + '</td><td>' + n(p.cost) + '</td>' +
         '<td><input type="number" class="sp" min="0" step="1" value="' + (p.sellPrice || '') + '"/></td>' +
-        '<td>' + n(p.profit) + '</td><td>' + (p.stock || 0) + '</td>' +
+        '<td class="pf">' + profitHtml(p.cost, p.sellPrice) + '</td><td>' + (p.stock || 0) + '</td>' +
         '<td><input type="checkbox" class="en"' + (p.enabled ? ' checked' : '') + '/></td>' +
         '<td><button class="small save">Save</button> <span class="msg"></span></td></tr>';
     }).join('');
@@ -204,6 +220,11 @@ textarea{width:100%;min-height:70px}
   $('moreBtn').onclick = function () { SHOWN += 80; drawProducts(); };
   $('q').oninput = function () { SHOWN = 80; drawProducts(); }; $('cat').onchange = function () { SHOWN = 80; drawProducts(); };
   $('refreshBtn').onclick = function () { loadProducts(true); };
+  $('prodBody').addEventListener('input', function (ev) {
+    var inp = ev.target.closest('input.sp'); if (!inp) return;
+    var tr = inp.closest('tr');
+    tr.querySelector('.pf').innerHTML = profitHtml(tr.dataset.cost, inp.value);
+  });
   $('prodBody').addEventListener('click', function (ev) {
     var b = ev.target.closest('button.save'); if (!b) return;
     var tr = b.closest('tr'), id = tr.dataset.id, msg = tr.querySelector('.msg');
@@ -235,7 +256,7 @@ textarea{width:100%;min-height:70px}
     if (b.classList.contains('keys')) return api('/api/admin/market5/orders/' + id + '/keys').then(function (r) { alert((r.userEmail || '') + '\n\n' + ((r.keys || []).join('\n') || '(no keys stored)')); }).catch(function (e) { alert(e.message); });
     if (b.classList.contains('resync')) return api('/api/admin/market5/orders/' + id + '/resync', { method: 'POST', body: {} }).then(function (r) { alert(r.ok ? 'Sent to the customer’s purchases' : 'Nothing to send'); loadOrders(); }).catch(function (e) { alert(e.message); });
     if (b.classList.contains('refund')) { if (!confirm('Refund this customer?')) return; return api('/api/admin/market5/orders/' + id + '/refund', { method: 'POST', body: {} }).then(function () { alert('Customer refunded'); loadOrders(); }).catch(function (e) { alert(e.message); }); }
-    if (b.classList.contains('deliver')) { var k = prompt('Paste the details to deliver (one per line). Copy them from your ExpressLogs order history:'); if (!k) return; return api('/api/admin/market5/orders/' + id + '/deliver', { method: 'POST', body: { keys: k } }).then(function () { alert('Delivered to the customer'); loadOrders(); }).catch(function (e) { alert(e.message); }); }
+    if (b.classList.contains('deliver')) { var k = prompt('Paste the details to deliver (one per line). Copy them from your Spencer Store order history:'); if (!k) return; return api('/api/admin/market5/orders/' + id + '/deliver', { method: 'POST', body: { keys: k } }).then(function () { alert('Delivered to the customer'); loadOrders(); }).catch(function (e) { alert(e.message); }); }
   }
   $('attn').addEventListener('click', orderAction); $('ordBody').addEventListener('click', orderAction);
 

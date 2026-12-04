@@ -430,6 +430,10 @@ tr:hover td{background:rgba(255,255,255,.035)}
       </div>
     </div>
     <div id="tab-logs" class="tab-panel">
+      <div class="sec"><div class="sec-title"><svg class="icon i-settings" aria-hidden="true"><use href="#i-settings"/></svg> Marketplace 1 — out-of-stock products</div>
+        <div class="info-box"><svg class="icon i-pin" aria-hidden="true"><use href="#i-pin"/></svg> Tap once to hide sold-out products from customers. Tap again to show them again.</div>
+        <div class="form-row"><div class="fg"><label>Marketplace 1: out-of-stock products</label>
+            <button class="btn-primary" type="button" data-ho="market1" onclick="hoToggle('market1')" style="width:100%">…</button></div></div></div>
       <div class="sec" id="restockDemandSec" style="display:none">
  <div class="sec-title"><svg class="icon i-bell" aria-hidden="true"><use href="#i-bell"/></svg> Restock Demand</div>
  <div class="info-box"><svg class="icon i-pin" aria-hidden="true"><use href="#i-pin"/></svg> Customers who tapped "Notify Me" on a sold-out listing — ranked by demand, so you know what to restock first.</div>
@@ -572,6 +576,12 @@ tr:hover td{background:rgba(255,255,255,.035)}
             <button class="btn-primary" type="button" id="m2Btn2" onclick="m2Toggle('market2Enabled')" style="width:100%">…</button></div>
         </div>
         <div class="form-row">
+          <div class="fg"><label>Marketplace 1: out-of-stock products</label>
+            <button class="btn-primary" type="button" data-ho="market1" onclick="hoToggle('market1')" style="width:100%">…</button></div>
+          <div class="fg"><label>Marketplace 2: out-of-stock products</label>
+            <button class="btn-primary" type="button" data-ho="market2" onclick="hoToggle('market2')" style="width:100%">…</button></div>
+        </div>
+        <div class="form-row">
           <div class="fg" style="flex:2"><label>Provider API URL</label><input type="url" id="m2BaseUrl" placeholder="https://sameehasocialhub.com/api/v1"/></div>
           <div class="fg" style="flex:2"><label>Provider API key (leave blank to keep current)</label><input type="password" id="m2ApiKey" autocomplete="new-password" placeholder="Enter API key securely"/></div>
         </div>
@@ -614,6 +624,10 @@ tr:hover td{background:rgba(255,255,255,.035)}
         <div class="form-row">
           <div class="fg"><label>Marketplace 3 (Benotp)</label>
             <button class="btn-primary" type="button" id="m3Btn2" onclick="m3Toggle('market3Enabled')" style="width:100%">…</button></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Marketplace 3: out-of-stock products</label>
+            <button class="btn-primary" type="button" data-ho="market3" onclick="hoToggle('market3')" style="width:100%">…</button></div>
         </div>
         <div class="form-row">
           <div class="fg" style="flex:2"><label>Maintenance message</label><input type="text" id="m3Msg"/></div>
@@ -664,6 +678,10 @@ tr:hover td{background:rgba(255,255,255,.035)}
         <div class="form-row">
           <div class="fg"><label>Marketplace 4</label>
             <button class="btn-primary" type="button" id="m4Btn" onclick="m4Toggle()" style="width:100%">…</button></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Marketplace 4 (customers see it as Marketplace 2): out-of-stock products</label>
+            <button class="btn-primary" type="button" data-ho="market4" onclick="hoToggle('market4')" style="width:100%">…</button></div>
         </div>
         <div class="form-row">
           <div class="fg" style="flex:2"><label>Maintenance message</label><input type="text" id="m4Msg"/></div>
@@ -726,7 +744,7 @@ tr:hover td{background:rgba(255,255,255,.035)}
     <div id="featCats">Loading…</div>
   </div>
 </div>
-<div id="tab-market5adm" class="tab-panel"><iframe class="adm-embed" src="/admin-market5.html?v=3" title="Marketplace 5"></iframe></div>
+<div id="tab-market5adm" class="tab-panel"><iframe class="adm-embed" src="/admin-market5.html?v=5" title="Marketplace 5"></iframe></div>
 <div id="tab-custsugg" class="tab-panel"><iframe class="adm-embed" src="/admin-suggestions.html" title="Recommended items"></iframe></div>
 <div id="tab-tools" class="tab-panel">
       <div class="sec">
@@ -2345,7 +2363,7 @@ const ADMIN_NAV = [
     { tab:'numbers2', icon:'i-smartphone', label:'Number pricing & stock', owner:true },
     { tab:'instantadm', icon:'i-smartphone', label:'Fast SMS: prices & markup', accent:'accent', keywords:'instant fast sms numbers tiger markup percent fixed price profit hide countries services' },
     { tab:'pricesadm', icon:'i-smartphone', label:'Prices: add / subtract on every service', owner:true, accent:'accent', keywords:'price prices adjust add minus subtract increase decrease marketplace rentals temp email buy number boosting percent naira' },
-    { tab:'market5adm', icon:'i-package', label:'Marketplace 5 (ExpressLogs): key, prices, orders', owner:true, accent:'accent', keywords:'marketplace five 5 expresslogs express logs api key price prices orders refund balance switch maintenance category' },
+    { tab:'market5adm', icon:'i-package', label:'Marketplace 5 (Spencer Store): key, prices, orders', owner:true, accent:'accent', keywords:'marketplace five 5 spencer store spencer expresslogs express logs api key price prices orders refund balance switch maintenance category' },
   ]},
   { group:'Boost', items:[
     { tab:'boost1adm', icon:'i-rocket', label:'Boosting 1 (Nova) services & prices', accent:'accent' },
@@ -2607,12 +2625,12 @@ function switchTab(name,el) {
   if(name==='dashboard')    loadDashboard();
   if(name==='emaildelivery'){ edLoad(); edLoadAlerts(); edLoadLogs(); }
   if(name==='campaigns')    cmpLoad();
-  if(name==='logs')         { loadLogs(); loadCategories(); loadCategoriesIntoSelects(); loadRestockDemand(); }
+  if(name==='logs')         { hoLoad(); loadLogs(); loadCategories(); loadCategoriesIntoSelects(); loadRestockDemand(); }
   if(name==='tools')        loadTools();
   if(name==='features')     loadFeatures();
-  if(name==='logs2')        { m2LoadConfig(); m2LoadProducts(false); m2LoadBalance(); m2LoadOrders(); }
-  if(name==='logs3')        { m3LoadConfig(); m3LoadProducts(false); m3LoadBalance(); m3LoadOrders(); }
-  if(name==='logs4')        { m4LoadConfig(); m4LoadCats(false); m4LoadBalance(); m4LoadOrders(); }
+  if(name==='logs2')        { hoLoad(); m2LoadConfig(); m2LoadProducts(false); m2LoadBalance(); m2LoadOrders(); }
+  if(name==='logs3')        { hoLoad(); m3LoadConfig(); m3LoadProducts(false); m3LoadBalance(); m3LoadOrders(); }
+  if(name==='logs4')        { hoLoad(); m4LoadConfig(); m4LoadCats(false); m4LoadBalance(); m4LoadOrders(); }
   if(name==='users')        { loadUsers(); loadActiveUsersAdmin(); }
   if(name==='credit')       { loadAllUsersFor('qcBody'); refreshCreditUsers(); }
   if(name==='transactions') loadTxns();
@@ -6820,6 +6838,22 @@ async function m4LoadConfig(){
     document.getElementById('m4Low').value=m4Cfg.lowBalanceNgn||0;
     document.getElementById('m4Email').value=m4Cfg.alertEmail||''; document.getElementById('m4DefPct').value=(m4Cfg.defaultMarkupNgn===null||m4Cfg.defaultMarkupNgn===undefined)?300:m4Cfg.defaultMarkupNgn; document.getElementById('m4SyncAll').checked=!!m4Cfg.syncAll; document.getElementById('m4KeyNote').textContent=m4Cfg.apiKeyConfigured?'(saved ••••'+(m4Cfg.keyLast4||'')+')':'(NOT set)';
   } catch(e){ document.getElementById('m4Balance').textContent='Could not load settings: '+e.message; }
+}
+// ── Hide out-of-stock products: one switch per marketplace (1-5) ──
+let hoCfg={};
+function hoPaint(){
+  document.querySelectorAll('[data-ho]').forEach(b=>{
+    const on=!!hoCfg[b.dataset.ho];
+    b.textContent = on ? 'Out-of-stock products are HIDDEN — tap to show them' : 'Out-of-stock products are SHOWING — tap to hide them';
+    b.style.background = on ? 'var(--red)' : '';
+  });
+}
+async function hoLoad(){ try{ hoCfg=await aFetch('/api/admin/hide-oos'); }catch(e){ hoCfg={}; } hoPaint(); }
+async function hoToggle(mk){
+  try{
+    const r=await aFetch('/api/admin/hide-oos','PUT',{[mk]:!hoCfg[mk]});
+    hoCfg=r.hideOos||hoCfg; hoPaint();
+  }catch(e){ alert(e.message); }
 }
 async function m4Toggle(){ try { await aFetch('/api/admin/market4/config','PUT',{market4Enabled: !m4Cfg.market4Enabled}); m4Cfg.market4Enabled=!m4Cfg.market4Enabled; m4Btn(); } catch(e){ alert(e.message); } }
 async function m4SaveConfig(){
