@@ -43,11 +43,8 @@
       { href: '/dashboard', label: 'Dashboard', icon: 'grid', color: '#6366f1' }
     ] },
     { title: 'Marketplace', items: [
-      { href: '/marketplace', label: 'Marketplace 1', icon: 'cart', color: '#10b981' },
+      { href: '/marketplace', label: 'Marketplace', icon: 'cart', color: '#10b981' },
       { href: '/marketplace2', label: 'Marketplace 2', icon: 'cart', color: '#10b981' },
-      { href: '/marketplace3', label: 'Marketplace 3', icon: 'cart', color: '#10b981' },
-      { href: '/marketplace4', label: 'Marketplace 4', icon: 'cart', color: '#10b981' },
-      { href: '/marketplace5', label: 'Marketplace 5', icon: 'cart', color: '#10b981' },
       { href: '/tools', label: 'Format & tools', icon: 'tool', color: '#10b981' },
       { href: '/working-pics', label: 'Working Pics', icon: 'image', color: '#10b981' }
     ] },
@@ -206,10 +203,10 @@
   // Marketplace order: the first market that has a listing wins; the next market fills the gap.
   var MARKETS = [
     { name: 'Marketplace One', url: '/api/logs?type=log', page: '/marketplace' },
-    { name: 'Marketplace Two', url: '/api/market2/products', page: '/marketplace2' },
-    { name: 'Marketplace Three', url: '/api/market3/products', page: '/marketplace3' },
-    { name: 'Marketplace Four', url: '/api/market4/products', page: '/marketplace4' },
-    { name: 'Marketplace Five', url: '/api/market5/products', page: '/marketplace5' }
+    { name: 'Marketplace Two', url: '/api/market2/products', page: '/marketplace' },
+    { name: 'Marketplace Three', url: '/api/market3/products', page: '/marketplace' },
+    { name: 'Marketplace Four', url: '/api/market4/products', page: '/marketplace2' },
+    { name: 'Marketplace Five', url: '/api/market5/products', page: '/marketplace' }
   ];
 
   function platformOf(text) {

@@ -126,10 +126,10 @@
     get('/api/working-pics', true).then(function (a) { addItems(a, '/working-pics', 'Working pic', function (w) { return w.title; }); });
     // Accounts & logs: all four marketplaces
     get('/api/logs').then(function (a) { addItems(a, '/marketplace', 'Marketplace', function (l) { return l.title; }); });
-    get('/api/market2/products').then(function (a) { addItems(a, '/marketplace2', 'Marketplace Two', function (l) { return l.title; }); });
-    get('/api/market3/products').then(function (a) { addItems(a, '/marketplace3', 'Marketplace Three', function (l) { return l.title; }); });
-    get('/api/market4/products').then(function (a) { addItems(a, '/marketplace4', 'Marketplace Four', function (l) { return l.title; }); });
-    get('/api/market5/products').then(function (a) { addItems(a, '/marketplace5', 'Marketplace Five', function (l) { return l.title; }); });
+    get('/api/market2/products').then(function (a) { addItems(a, '/marketplace', 'Marketplace Two', function (l) { return l.title; }); });
+    get('/api/market3/products').then(function (a) { addItems(a, '/marketplace', 'Marketplace Three', function (l) { return l.title; }); });
+    get('/api/market4/products').then(function (a) { addItems(a, '/marketplace2', 'Marketplace Four', function (l) { return l.title; }); });
+    get('/api/market5/products').then(function (a) { addItems(a, '/marketplace', 'Marketplace Five', function (l) { return l.title; }); });
     // Buy Number services (e.g. Facebook, WhatsApp...)
     get('/api/numbers/server2/services').then(function (a) { addItems(a, '/buy-number', 'Buy Number', function (n) { return n.name ? n.name + ' number' : ''; }); });
     // Boosting services (needs login)
