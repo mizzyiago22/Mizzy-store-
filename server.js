@@ -1712,7 +1712,7 @@ const anyAdminAuth = async (req, res, next) => {
 FF.routes(app, { anyAdminAuth });
 // Marketplace 2 (Sameeha Social Hub API) + marketplace on/off switches — see lib/market2.js
 require('./lib/market2').register(app, { mongoose, User, Transaction, auth, anyAdminAuth, sendAdminEmail });
-// Marketplace 5 (ExpressLogs API) — see lib/market5.js
+// Marketplace 5 (Spencer Store API) — see lib/market5.js
 try {
   require('./lib/market5').register(app, { mongoose, User, Transaction, auth, anyAdminAuth, sendAdminEmail });
 } catch (m5Err) { console.error('[market5] failed to load:', m5Err.message); }
@@ -2730,7 +2730,9 @@ app.get('/api/logs', optionalAuth, async (req, res) => {
  }
  return obj;
  });
- res.json(await applyLogoRules(visible, 'title', 'm1'));
+ // Admin switch "hide out-of-stock products" for Marketplace 1 (tools are unlimited-use, so they stay).
+ const listed = FF.hidesOos('market1') ? visible.filter(o => o.type === 'tool' || !o.soldOut) : visible;
+ res.json(await applyLogoRules(listed, 'title', 'm1'));
 });
 app.get('/api/logs/:id', optionalAuth, async (req, res) => {
  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
@@ -7682,10 +7684,11 @@ app.get('/instant-numbers', (req, res) => (res.set('Cache-Control', 'no-cache'),
 app.get(['/history/market-1', '/history/market-2', '/history/market-3', '/history/market-4', '/history/market-5', '/history/number-1', '/history/number-2'], (req, res) => (res.set('Cache-Control', 'no-cache'), res.sendFile(path.join(__dirname, 'public', 'history-page.html'))));
 app.get('/number-history', (req, res) => (res.set('Cache-Control', 'no-cache'), res.sendFile(path.join(__dirname, 'public', 'number-history.html'))));
 app.get('/order-status', (req, res) => (res.set('Cache-Control', 'no-cache'), res.sendFile(path.join(__dirname, 'public', 'order-status.html'))));
-app.get('/marketplace2', (req, res) => (res.set('Cache-Control', 'no-cache'), res.sendFile(path.join(__dirname, 'public', 'marketplace2.html'))));
-app.get('/marketplace3', (req, res) => (res.set('Cache-Control', 'no-cache'), res.sendFile(path.join(__dirname, 'public', 'marketplace3.html'))));
-app.get('/marketplace4', (req, res) => (res.set('Cache-Control', 'no-cache'), res.sendFile(path.join(__dirname, 'public', 'marketplace4.html'))));
-app.get('/marketplace5', (req, res) => (res.set('Cache-Control', 'no-cache'), res.sendFile(path.join(__dirname, 'public', 'marketplace5.html'))));
+app.get('/marketplace2', (req, res) => (res.set('Cache-Control', 'no-cache'), res.sendFile(path.join(__dirname, 'public', 'marketplace2.html'))));   // Nova (shown to customers as "Marketplace 2")
+// Old separate pages now live inside /marketplace (Marketplace 1, 2, 3 and 5 together); Nova is shown as "Marketplace 2" above.
+app.get('/marketplace3', (req, res) => res.redirect(301, '/marketplace'));
+app.get('/marketplace4', (req, res) => res.redirect(301, '/marketplace2'));
+app.get('/marketplace5', (req, res) => res.redirect(301, '/marketplace'));
 app.get('/marketplace', (req, res) => (res.set('Cache-Control', 'no-cache'), res.sendFile(path.join(__dirname, 'public', 'marketplace.html'))));
 app.get('/tools', (req, res) => (res.set('Cache-Control', 'no-cache'), res.sendFile(path.join(__dirname, 'public', 'tools.html'))));
 // Friendly category deep links — /logs/whatsapp, /marketplace/gmail, /tools/vpn.
