@@ -1,0 +1,51 @@
+/* Nexa Suite - black and red theme.
+   Loaded last (injected by /js/mys-dock.js and /js/site-header.js), so it wins over the older blue palettes. */
+
+/* ── Colour variables: every older palette (style.css, theme.css, mizzy-theme.css, mizzy-brand.css) reads these ── */
+:root, html[data-theme], html[data-theme="dark"], html[data-theme="light"], html[data-theme="off"] {
+  --ms-accent:#e11d2e !important; --ms-accent2:#b91c1c !important; --ms-accent3:#ff6b78 !important;
+  --ms-soft:rgba(225,29,46,.16) !important; --ms-on-accent:#ffffff !important;
+  --ms-bg:#000000 !important; --ms-bg2:#0a0a0a !important; --ms-bg3:#111111 !important; --ms-bg4:#181818 !important;
+  --ms-card:#101010 !important; --ms-card2:#171717 !important; --ms-border:#2a2a2a !important; --ms-border2:#3a3a3a !important;
+  --ms-t1:#f5f5f5 !important; --ms-t2:#b3b3b3 !important; --ms-t3:#8a8a8a !important;
+  --ms-nav:rgba(0,0,0,.94) !important; --ms-overlay:rgba(0,0,0,.7) !important;
+
+  --bg:#000000 !important; --bg2:#0a0a0a !important; --bg3:#111111 !important; --bg4:#181818 !important;
+  --card:#101010 !important; --card2:#171717 !important; --card-bg:#101010 !important; --bg-card:#101010 !important;
+  --border:#2a2a2a !important; --border2:#3a3a3a !important;
+  --t1:#f5f5f5 !important; --t2:#b3b3b3 !important; --t3:#8a8a8a !important;
+  --text:#f5f5f5 !important; --text2:#b3b3b3 !important; --text3:#8a8a8a !important; --text-muted:#9a9a9a !important;
+  --gold:#e11d2e !important; --gold2:#b91c1c !important; --gold3:#ff6b78 !important;
+  --blue:#e11d2e !important; --green:#e11d2e !important; --accent:#e11d2e !important; --primary:#e11d2e !important;
+  --app-blue:#e11d2e !important; --app-blue2:#b91c1c !important; --app-blue-soft:rgba(225,29,46,.16) !important;
+  --blue-light:rgba(225,29,46,.16) !important;
+  --kb-cyan:#e11d2e !important; --kb-blue:#e11d2e !important; --kb-pink:#ff4d5a !important;
+  --kb-edge:rgba(225,29,46,.3) !important; --kb-ink:#000000 !important;
+  color-scheme: dark;
+}
+html, body { background-color:#000 !important; color:#f5f5f5; }
+
+/* ── Buttons ── */
+.btn-gold, .btn-primary, .prod-select-btn, .btn-nav-reg, .btn-main, .btn-buy, .btn-pay,
+button.primary, a.primary, .primary-btn, .cta, .btn-cta {
+  background:linear-gradient(135deg,#e11d2e,#b91c1c) !important; color:#fff !important;
+  border-color:transparent !important; box-shadow:0 8px 20px -10px rgba(225,29,46,.7) !important;
+}
+.btn-outline, .btn-ghost { border-color:rgba(225,29,46,.55) !important; color:#ff6b78 !important; }
+
+/* ── Top bar, menu drawer ── */
+.std-header, .navbar { background:#000 !important; border-color:rgba(225,29,46,.35) !important; }
+.std-drawer { background:linear-gradient(180deg,#0a0a0a 0%,#000 100%) !important; }
+.std-link.active { background:rgba(225,29,46,.16) !important; }
+.std-link.active .std-link-txt { color:#ff6b78 !important; }
+
+/* ── Bottom dock ── */
+html body nav.ms-dock { background:rgba(8,8,8,.96) !important; border:1px solid rgba(225,29,46,.3) !important; }
+html body nav.ms-dock > a.ms-dock-link.active, html body nav.ms-dock > .ms-dock-link.active { color:#ff4d5a !important; background:rgba(225,29,46,.16) !important; }
+.ms-dock-link.active, .ms-dock-link:hover { color:#ff4d5a !important; }
+
+/* ── Inputs focus ── */
+input:focus, select:focus, textarea:focus { border-color:#e11d2e !important; box-shadow:0 0 0 3px rgba(225,29,46,.22) !important; outline:none; }
+
+/* ── Dashboard service cards: one red accent ── */
+body.dx-page .dx-card, body.dx-page .dx-promo { --c:#ef4444 !important; }
