@@ -212,6 +212,63 @@ tr:hover td{background:rgba(255,255,255,.035)}
 .cat-dd-item:last-child{border-bottom:none}
 .cat-dd-item:hover{background:var(--bg4)}
 .adm-embed{display:block;width:100%;height:calc(100vh - 150px);min-height:560px;border:0;border-radius:14px;background:transparent}
+
+/* ───────── PROFESSIONAL THEME (menu, drawer, cards, forms, tables) ───────── */
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:13px;-webkit-font-smoothing:antialiased}
+.topbar{background:var(--bg2);box-shadow:0 1px 0 var(--border)}
+.tb-name{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;letter-spacing:-.2px;color:var(--t1)}
+.tb-logo{border-radius:10px;box-shadow:0 2px 10px rgba(59,130,246,.35)}
+/* menu */
+.sidebar,.adm-drawer-body{scrollbar-width:thin;scrollbar-color:var(--border2) transparent}
+.sidebar{width:264px;padding:14px 12px 28px;background:var(--bg2)}
+.nav-search input{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:12.5px}
+.sb-group{margin:0 0 4px;border:0}
+.sb-label{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;cursor:pointer;font-family:inherit;font-size:10.5px;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1.1px;padding:10px 10px 6px;border-radius:7px}
+.sb-label:hover{color:var(--t2)}
+.sb-caret{font-size:10px;transition:transform .15s}
+.sb-group.collapsed .sb-caret{transform:rotate(-90deg)}
+.sb-group.collapsed .sb-items{display:none}
+.searching .sb-group.collapsed .sb-items{display:block}
+.sb-items{display:flex;flex-direction:column;gap:1px;padding-bottom:6px}
+.sb-item{gap:11px;padding:8px 10px;border-radius:8px;border-left:0;font-size:13px;font-weight:600;color:var(--t2);position:relative}
+.sb-item:hover{background:var(--bg3);color:var(--t1)}
+.sb-item.active{background:rgba(59,130,246,.14);color:#fff}
+.sb-item.active::before{content:"";position:absolute;left:-12px;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:var(--gold)}
+.sb-icon{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;color:var(--t3)}
+.sb-item:hover .sb-icon,.sb-item.active .sb-icon{color:var(--gold)}
+.sb-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-drawer{width:300px;background:var(--bg2);box-shadow:8px 0 30px rgba(0,0,0,.45)}
+.adm-drawer-head{padding:16px 14px;background:var(--bg2)}
+.adm-drawer-close{background:var(--bg3);border-radius:9px}
+.adm-drawer-body{padding:12px 12px 30px}
+.adm-current{background:var(--bg2);font-size:13px}
+.adm-hamburger{background:var(--bg3);border-radius:9px}
+/* cards, titles, notes */
+.main{padding:24px}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sec-title{color:var(--t1);font-size:14.5px;font-weight:800;letter-spacing:-.1px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px}
+.sec-title .icon{color:var(--gold)}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.18);color:var(--t2);border-radius:9px;font-size:12.5px;line-height:1.55}
+.info-box.green{color:var(--green)}.info-box.red{color:var(--red)}.info-box.purple{color:var(--purple)}
+.stat-card{background:var(--card);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sc-val{font-family:inherit;font-weight:800;color:var(--t1)}
+/* forms and buttons */
+label{font-size:12px;color:var(--t2);font-weight:700;letter-spacing:.1px}
+input,textarea,select{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:9px 12px;font-size:13px}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.btn-primary,.btn-gold{background:var(--gold);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer;transition:background .15s,transform .05s}
+.btn-primary:hover,.btn-gold:hover{background:var(--gold2)}
+.btn-primary:active{transform:translateY(1px)}
+.btn-sm{background:var(--bg3);border-radius:8px}
+.btn-edit,.btn-del,.btn-cred,.btn-copy{border-radius:7px}
+/* tables */
+.tbl-wrap{border-radius:10px;border:1px solid var(--border)}
+th{background:var(--bg3);color:var(--t2);font-size:11px;font-weight:800;letter-spacing:.6px}
+td{padding:12px 13px;font-size:13px}
+tr:hover td{background:rgba(255,255,255,.025)}
+.modal-box{border-radius:12px}
+.modal-title{color:var(--t1);font-weight:800}
+.adm-embed{border-radius:12px}
 </style>
   <link rel="stylesheet" href="theme.css?v=20260910a"/>
   <link rel="stylesheet" href="css/layout-polish.css?v=20260910a"/>
@@ -589,8 +646,7 @@ tr:hover td{background:rgba(255,255,255,.035)}
           <div class="fg" style="flex:2"><label>Maintenance message</label><input type="text" id="m2Msg"/></div>
         </div>
         <div class="form-row">
-          <div class="fg"><label>Marketplace 2 default markup (₦ added to provider cost)</label><input type="number" id="m2Markup" min="0" step="1" placeholder="300"/></div>
-          <div class="fg" style="flex:2"><label>&nbsp;</label><div class="info-box" style="margin:0">Used for products with no custom price and no category rule. Leave blank for the built-in ₦300. For % markup or one price per category, use "Set prices for a whole category" in the products section below. Click Save below.</div></div>
+          <input type="hidden" id="m2Markup"/><div class="fg" style="flex:2"><div class="info-box"><b>You can also edit each price right here.</b> To change Marketplace 2 prices, categories, markup or whole-marketplace adjustments, open <a href="#" onclick="switchTab('pricingcenter',document.querySelector('.sb-item[data-tab=&quot;pricingcenter&quot;]'));return false;" style="font-weight:700;text-decoration:underline">Marketplace prices</a>. This screen keeps keys, switches, stock and product details only, so a price can never be added twice.</div></div>
         </div>
         <div class="form-row">
           <div class="fg"><label>Email me when supplier balance is below (₦)</label><input type="number" id="m2Low" min="0"/></div>
@@ -638,7 +694,7 @@ tr:hover td{background:rgba(255,255,255,.035)}
           <div class="fg"><label>&nbsp;</label><button class="btn-primary" type="button" onclick="m3SaveConfig()" style="width:100%">Save</button></div>
         </div>
         <div class="form-row">
-          <div class="fg"><label>Default markup % (applied over the provider price to every product that has no custom price; blank = hide unpriced products)</label><input type="number" id="m3DefPct" min="0" step="0.1" placeholder="e.g. 30"/></div>
+          <input type="hidden" id="m3DefPct"/><div class="fg"><div class="info-box"><b>You can also edit each price right here.</b> To change Marketplace 3 prices, categories, markup or whole-marketplace adjustments, open <a href="#" onclick="switchTab('pricingcenter',document.querySelector('.sb-item[data-tab=&quot;pricingcenter&quot;]'));return false;" style="font-weight:700;text-decoration:underline">Marketplace prices</a>. This screen keeps keys, switches, stock and product details only, so a price can never be added twice.</div></div>
         </div>
         <div class="info-box" id="m3Balance">Loading supplier balance…</div>
       </div>
@@ -653,7 +709,8 @@ tr:hover td{background:rgba(255,255,255,.035)}
           <div class="fg"><select id="m3Filter" onchange="m3Render()"><option value="">All products</option><option value="priced">Live (priced)</option><option value="unpriced">Not priced yet</option><option value="instock">In stock</option></select></div>
           <div class="fg"><button class="btn-sm" type="button" onclick="m3LoadProducts(true)">Refresh from API</button></div>
         </div>
-        <div class="info-box" style="margin:8px 0">
+        <div class="info-box"><b>You can also edit each price right here.</b> For bulk or category price changes open <a href="#" onclick="switchTab('pricingcenter',document.querySelector('.sb-item[data-tab=&quot;pricingcenter&quot;]'));return false;" style="font-weight:700;text-decoration:underline">Marketplace prices</a>.</div>
+        <div class="info-box" style="display:none">
           <b>Bulk pricing</b> — applies to the products currently listed (use the search/filter above to narrow). Never goes below the provider price.
           <div class="form-row" style="margin-top:8px">
             <div class="fg"><select id="m3BulkMode"><option value="markup_percent">Mark up % over provider price</option><option value="set">Set a specific price (₦)</option><option value="add">Add ₦ to current price</option><option value="subtract">Subtract ₦ from current price</option></select></div>
@@ -695,7 +752,7 @@ tr:hover td{background:rgba(255,255,255,.035)}
           <div class="fg"><label><input type="checkbox" id="m4SyncAll"/> Sync every supplier category (not just the list above)</label></div>
         </div>
         <div class="form-row">
-          <div class="fg"><label>Default markup ₦ (added to provider price when a product has no custom price)</label><input type="number" id="m4DefPct" min="0" placeholder="300"/></div>
+          <input type="hidden" id="m4DefPct"/><div class="fg"><div class="info-box"><b>You can also edit each price right here.</b> For bulk or category price changes open <a href="#" onclick="switchTab('pricingcenter',document.querySelector('.sb-item[data-tab=&quot;pricingcenter&quot;]'));return false;" style="font-weight:700;text-decoration:underline">Marketplace prices</a>.</div></div>
           <div class="fg"><label>Provider API key <span id="m4KeyNote" style="color:var(--t2)"></span></label><input type="password" id="m4ApiKey" placeholder="Leave blank to keep the current key" autocomplete="off"/></div>
         </div>
         <div class="info-box" id="m4Balance">Loading supplier balance…</div>
@@ -710,7 +767,8 @@ tr:hover td{background:rgba(255,255,255,.035)}
             <div class="fg"><input type="text" id="m4Search" placeholder="Search in this category…" oninput="m4Render(true)"/></div>
             <div class="fg"><select id="m4Filter" onchange="m4Render(true)"><option value="">All</option><option value="priced">Live (priced)</option><option value="unpriced">Not priced yet</option><option value="instock">In stock</option></select></div>
           </div>
-          <div class="info-box" style="margin:8px 0">
+          <div class="info-box"><b>You can also edit each price right here.</b> For bulk or category price changes open <a href="#" onclick="switchTab('pricingcenter',document.querySelector('.sb-item[data-tab=&quot;pricingcenter&quot;]'));return false;" style="font-weight:700;text-decoration:underline">Marketplace prices</a>.</div>
+        <div class="info-box" style="display:none">
             <b>Bulk pricing</b> — applies to the products currently listed (use the search/filter above to narrow). Never goes below the provider price.
             <div class="form-row" style="margin-top:8px">
               <div class="fg"><select id="m4BulkMode"><option value="markup_percent">Mark up % over provider price</option><option value="set">Set a specific price (₦)</option><option value="add">Add ₦ to current price</option><option value="subtract">Subtract ₦ from current price</option></select></div>
@@ -730,6 +788,7 @@ tr:hover td{background:rgba(255,255,255,.035)}
 <div id="tab-custusers" class="tab-panel"><iframe class="adm-embed" src="/admin-users.html" title="Users"></iframe></div>
 <div id="tab-custhistory" class="tab-panel"><iframe class="adm-embed" src="/admin-history.html" title="Order history"></iframe></div>
 <div id="tab-instantadm" class="tab-panel"><iframe class="adm-embed" src="/admin-instant.html" title="Fast SMS"></iframe></div>
+<div id="tab-pricingcenter" class="tab-panel"><iframe class="adm-embed" src="/admin-pricing.html?v=1" title="Marketplace prices"></iframe></div>
 <div id="tab-pricesadm" class="tab-panel"><iframe class="adm-embed" src="/admin-prices.html?v=3" title="Prices"></iframe></div>
 <div id="tab-features" class="tab-panel">
   <div class="sec">
@@ -1862,7 +1921,7 @@ tr:hover td{background:rgba(255,255,255,.035)}
           <div class="fg"><label>Product name or word</label><input id="lrKeyword" maxlength="120" placeholder="e.g. Facebook, TikTok, Express VPN 1 month"/></div>
           <div class="fg"><label>Logo</label><input type="file" id="lrLogo" accept="image/*"/><small id="lrLogoNote" style="color:var(--t2)"></small></div>
         </div>
-        <div class="fg"><label>Show this logo on</label><div style="display:flex;gap:14px;flex-wrap:wrap"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="lrMk" value="m1" checked/> Marketplace 1</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="lrMk" value="m2" checked/> Marketplace 2</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="lrMk" value="m3" checked/> Marketplace 3</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="lrMk" value="m4" checked/> Marketplace 4</label></div><small style="color:var(--t2)">Tick any combination: one, two, three or all four.</small></div>
+        <div class="fg"><label>Show this logo on</label><div style="display:flex;gap:14px;flex-wrap:wrap"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="lrMk" value="m1" checked/> Marketplace 1</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="lrMk" value="m2" checked/> Marketplace 2</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="lrMk" value="m3" checked/> Marketplace 3</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="lrMk" value="m4" checked/> Marketplace 4</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="lrMk" value="m5" checked/> Marketplace 5</label></div><small style="color:var(--t2)">Tick any combination: one, two, three, four or all five.</small></div>
         <div class="fg"><label>Apply to</label><select id="lrMatch"><option value="contains">Every product with this name in it (e.g. "Facebook" covers USA Facebook, Canada Facebook...)</option><option value="exact">Only the product with this exact name</option></select></div>
         <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="lrOverride"/> Also replace logos that products already have (otherwise only products with no logo get it)</label>
         <button class="btn-primary" id="lrSaveBtn" onclick="saveLogoRule()">Save logo</button> <button class="btn-sm" id="lrCancelBtn" style="display:none" onclick="resetLogoForm()">Cancel edit</button>
@@ -2343,95 +2402,89 @@ function doLogout(){ sessionStorage.removeItem(SK); sessionStorage.removeItem(SK
 // Both the desktop sidebar and the mobile slide-in drawer are rendered from this
 // array, so a section can never exist in one menu and be missing from the other.
 const ADMIN_NAV = [
-  { group:'Customers', items:[
-    { tab:'orderlookup', icon:'i-receipt', label:'Order lookup: search any order & see the log', owner:true, accent:'accent', keywords:'order search lookup find id credential log delivered purchase complaint issue supplier email' },
-    { tab:'custusers', icon:'i-users', label:'Users: search, ban, credit, password', keywords:'users customer search find ban unban credit debit password history linked fraud' },
-    { tab:'custhistory', icon:'i-receipt', label:'Order history: boost, numbers, email, rentals', keywords:'orders history boost numbers temp email rental boosting 1 purchases' },
-    { tab:'custsugg', icon:'i-star', label:'Recommended items: pin or hide', keywords:'suggestions recommended pin hide best sellers home row' },
+  { group:"Overview", items:[
+    { tab:"dashboard", icon:"i-bar-chart", label:"Dashboard", keywords:"Dashboard" },
+    { tab:"ops", icon:"i-activity", label:"Operations", keywords:"operations overview stock numbers boost balance live chat pending waiting Operations (numbers, boost, chat)" },
+    { tab:"selfcheck", icon:"i-check-circle", label:"System check", run:"runBoostSelfCheck", keywords:"Deployment self-check" },
   ]},
-  { group:'Overview', items:[
-    { tab:'dashboard', icon:'i-bar-chart',    label:'Dashboard' },
-    { tab:'ops',       icon:'i-activity',     label:'Operations (numbers, boost, chat)',
-      keywords:'operations overview stock numbers boost balance live chat pending waiting' },
-
-    { tab:'selfcheck', icon:'i-check-circle', label:'Deployment self-check', run:'runBoostSelfCheck' },
+  { group:"Customers", items:[
+    { tab:"orderlookup", icon:"i-receipt", label:"Order lookup", owner:true, keywords:"order search lookup find id credential log delivered purchase complaint issue supplier email Order lookup: search any order & see the log" },
+    { tab:"custusers", icon:"i-users", label:"Customers", keywords:"users customer search find ban unban credit debit password history linked fraud Users: search, ban, credit, password" },
+    { tab:"custhistory", icon:"i-receipt", label:"Order history", keywords:"orders history boost numbers temp email rental boosting 1 purchases Order history: boost, numbers, email, rentals" },
+    { tab:"support", icon:"i-message-circle", label:"Support tickets", keywords:"Support tickets" },
+    { tab:"custsugg", icon:"i-star", label:"Recommended items", keywords:"suggestions recommended pin hide best sellers home row Recommended items: pin or hide" },
   ]},
-  { group:'Marketplace settings', owner:true, items:[
-    { tab:'logs2', icon:'i-plug', label:'Logs 2 (Marketplace 2)', owner:true, keywords:'sameeha marketplace manual switch prices stock api key' },
-    { tab:'logs3', icon:'i-plug', label:'Logs 3 (Marketplace 3)', owner:true, keywords:'benotp marketplace 3 switch prices stock' },
-    { tab:'logs4', icon:'i-plug', label:'Logs 4 (Marketplace 4)', owner:true, keywords:'novasolution marketplace 4 categories switch prices stock' },
-    { tab:'numbers2', icon:'i-smartphone', label:'Number pricing & stock', owner:true },
-    { tab:'instantadm', icon:'i-smartphone', label:'Fast SMS: prices & markup', accent:'accent', keywords:'instant fast sms numbers tiger markup percent fixed price profit hide countries services' },
-    { tab:'pricesadm', icon:'i-smartphone', label:'Prices: add / subtract on every service', owner:true, accent:'accent', keywords:'price prices adjust add minus subtract increase decrease marketplace rentals temp email buy number boosting percent naira' },
-    { tab:'market5adm', icon:'i-package', label:'Marketplace 5 (Spencer Store): key, prices, orders', owner:true, accent:'accent', keywords:'marketplace five 5 spencer store spencer expresslogs express logs api key price prices orders refund balance switch maintenance category' },
+  { group:"Pricing", items:[
+    { tab:"pricingcenter", icon:"i-package", label:"Marketplace prices", owner:true, keywords:"marketplace prices category add 500 subtract search product facebook tiktok instagram whole marketplace price logs 1 2 3 4 5 markup percent naira Marketplace prices: all 5 marketplaces in ONE place" },
+    { tab:"instantadm", icon:"i-smartphone", label:"Fast SMS pricing", keywords:"instant fast sms numbers tiger markup percent fixed price profit hide countries services Fast SMS: prices & markup" },
+    { tab:"numbers2", icon:"i-smartphone", label:"Number pricing & stock", owner:true, keywords:"Number pricing & stock" },
+    { tab:"pricesadm", icon:"i-smartphone", label:"Service price adjustments", owner:true, keywords:"price prices adjust add minus subtract increase decrease marketplace rentals temp email buy number boosting percent naira Number, email, rental & boost price adjust" },
   ]},
-  { group:'Boost', items:[
-    { tab:'boost1adm', icon:'i-rocket', label:'Boosting 1 (Nova) services & prices', accent:'accent' },
-    { tab:'otp2', icon:'i-smartphone', label:'SMS-COOL: Buy Number 2, Temp Email & Rentals', accent:'accent' },
-    { tab:'vtuadm', icon:'i-smartphone', label:'Airtime, Data & Cable (VTU)', accent:'accent' },
-    { tab:'boost', icon:'i-rocket', label:'Boosting 2 (Really Simple) settings & profit', accent:'accent' },
+  { group:"Marketplaces", owner:true, items:[
+    { tab:"logs", icon:"i-package", label:"Marketplace 1: listings", owner:true, keywords:"Logs" },
+    { tab:"logs2", icon:"i-plug", label:"Marketplace 2: settings", owner:true, keywords:"sameeha marketplace manual switch prices stock api key Marketplace 2: API key, orders & on/off" },
+    { tab:"logs3", icon:"i-plug", label:"Marketplace 3: settings", owner:true, keywords:"benotp marketplace 3 switch prices stock Marketplace 3: API key, orders & on/off" },
+    { tab:"logs4", icon:"i-plug", label:"Marketplace 4: settings", owner:true, keywords:"novasolution nova marketplace 4 categories switch prices stock Marketplace 4: API key, orders & on/off" },
+    { tab:"market5adm", icon:"i-package", label:"Marketplace 5: settings", owner:true, keywords:"marketplace five 5 spencer store spencer expresslogs express logs api key price prices orders refund balance switch maintenance category Marketplace 5: API key, orders & on/off" },
+    { tab:"features", icon:"i-check-circle", label:"Availability switches", owner:true, keywords:"features on off switch switches turn disable enable hide show category categories facebook twitter instagram tiktok marketplace boost email rental number vtu games giveaway referral deposit support On / off switches: turn features and categories off" },
+    { tab:"logorules", icon:"i-image", label:"Product logos", owner:true, keywords:"Product logos" },
+    { tab:"tools", icon:"i-wrench", label:"Tools", owner:true, keywords:"Tools" },
+    { tab:"badges", icon:"i-medal", label:"Badges", owner:true, keywords:"Badges" },
   ]},
-  { group:'Customer features', owner:true, items:[
-    { tab:'features', icon:'i-check-circle', label:'Features & categories: on / off', owner:true, accent:'accent', keywords:'features on off switch turn disable enable hide show category facebook twitter instagram tiktok marketplace boost email rental number vtu games giveaway referral deposit support' },
+  { group:"Numbers & boosting", items:[
+    { tab:"otp2", icon:"i-smartphone", label:"SMS-COOL numbers, email & rentals", keywords:"SMS-COOL: Buy Number 2, Temp Email & Rentals" },
+    { tab:"boost1adm", icon:"i-rocket", label:"Boosting 1", keywords:"Boosting 1 (Nova) services & prices" },
+    { tab:"boost", icon:"i-rocket", label:"Boosting 2", keywords:"Boosting 2 (Really Simple) settings & profit" },
+    { tab:"vtuadm", icon:"i-smartphone", label:"Airtime, data & cable", keywords:"Airtime, Data & Cable (VTU)" },
   ]},
-  { group:'Catalogue', owner:true, items:[
-    { tab:'logs',   icon:'i-package', label:'Logs',   owner:true },
-    { tab:'tools',  icon:'i-wrench',  label:'Tools',  owner:true },
-    { tab:'badges', icon:'i-medal',   label:'Badges', owner:true },
+  { group:"Finance", items:[
+    { tab:"credit", icon:"i-credit-card", label:"Add funds", owner:true, keywords:"Add funds" },
+    { tab:"transactions", icon:"i-banknote", label:"Transactions", owner:true, keywords:"Transactions" },
+    { tab:"receipts", icon:"i-receipt", label:"Deposit receipts", keywords:"Deposit receipts" },
+    { tab:"finance", icon:"i-banknote", label:"Deposits & webhooks", owner:true, keywords:"Deposits & webhooks" },
+    { tab:"virtualaccounts", icon:"i-bank", label:"Virtual accounts", owner:true, keywords:"Virtual accounts" },
+    { tab:"deptutorials", icon:"i-video", label:"Deposit tutorials", owner:true, keywords:"Deposit tutorials" },
   ]},
-  { group:'Users & wallet', owner:true, items:[
-    { tab:'users',        icon:'i-users',       label:'All users',    owner:true },
-    { tab:'credit',       icon:'i-credit-card', label:'Add funds',    owner:true },
-    { tab:'transactions', icon:'i-banknote',    label:'Transactions', owner:true },
+  { group:"Users & security", owner:true, items:[
+    { tab:"users", icon:"i-users", label:"All users", owner:true, keywords:"All users" },
+    { tab:"fraud", icon:"i-shield", label:"Fraud & security", owner:true, keywords:"Fraud & security" },
+    { tab:"staffadmin", icon:"i-headphones", label:"Sub-admins", owner:true, keywords:"Sub-admins" },
   ]},
-  { group:'Deposits & payments', items:[
-    { tab:'receipts',        icon:'i-receipt',     label:'Deposit receipts' },
-    { tab:'finance',         icon:'i-banknote',    label:'Deposits & webhooks', owner:true },
-    { tab:'virtualaccounts', icon:'i-bank',        label:'Virtual accounts',    owner:true },
-    { tab:'deptutorials',    icon:'i-video',       label:'Deposit tutorials',   owner:true },
+  { group:"Growth", owner:true, items:[
+    { tab:"emaildelivery", icon:"i-mail", label:"Email delivery", owner:true, keywords:"Email delivery" },
+    { tab:"campaigns", icon:"i-megaphone", label:"Campaigns", owner:true, keywords:"Campaigns" },
+    { tab:"ads", icon:"i-megaphone", label:"Ads", owner:true, keywords:"Ads" },
+    { tab:"giveaways", icon:"i-gift", label:"Giveaways", owner:true, keywords:"Giveaways" },
+    { tab:"weeklyreward", icon:"i-trophy", label:"Weekly reward", owner:true, keywords:"Weekly reward" },
   ]},
-  { group:'Buy numbers', owner:true, items:[
+  { group:"Content & community", owner:true, items:[
+    { tab:"tutorials", icon:"i-video", label:"Tutorials", owner:true, keywords:"Tutorials" },
+    { tab:"workingpics", icon:"i-gift", label:"Working pics", owner:true, keywords:"Working pics" },
+    { tab:"chatadmin", icon:"i-message-circle", label:"Chat groups", owner:true, keywords:"Chat groups" },
+    { tab:"gamesadmin", icon:"i-gamepad", label:"Games", owner:true, keywords:"Games" },
   ]},
-  { group:'Growth & marketing', owner:true, items:[
-    { tab:'emaildelivery', icon:'i-mail',      label:'Email delivery', owner:true },
-    { tab:'campaigns',     icon:'i-megaphone', label:'Campaigns',      owner:true },
-    { tab:'ads',           icon:'i-megaphone', label:'Ads',            owner:true },
-    { tab:'giveaways',     icon:'i-gift',      label:'Giveaways',      owner:true },
-    { tab:'weeklyreward',  icon:'i-trophy',    label:'Weekly reward',  owner:true },
-  ]},
-  { group:'Community', owner:true, items:[
-    { tab:'chatadmin',  icon:'i-message-circle', label:'Chat groups', owner:true },
-    { tab:'gamesadmin', icon:'i-gamepad',        label:'Games',       owner:true },
-  ]},
-  { group:'Content & media', owner:true, items:[
-    { tab:'tutorials',   icon:'i-video', label:'Tutorials',    owner:true },
-    { tab:'workingpics', icon:'i-gift',  label:'Working pics', owner:true },
-    { tab:'logorules',   icon:'i-image', label:'Product logos', owner:true },
-  ]},
-  { group:'System', items:[
-    { tab:'notifbar',   icon:'i-bell',           label:'Notifications bar (post, edit, delete)', owner:true,
-      keywords:'notification notifications notify notice announcement announcements broadcast popup alert message post edit delete bar' },
-    { tab:'sitelinks',  icon:'i-link',           label:'Contact info & links', accent:'accent-green' },
-    { tab:'support',    icon:'i-message-circle',  label:'Support tickets' },
-    { tab:'fraud',      icon:'i-shield',         label:'Fraud & security', owner:true },
-    { tab:'staffadmin', icon:'i-headphones',     label:'Sub-admins',       owner:true },
+  { group:"Settings", items:[
+    { tab:"notifbar", icon:"i-bell", label:"Notifications bar", owner:true, keywords:"notification notifications notify notice announcement announcements broadcast popup alert message post edit delete bar Notifications bar (post, edit, delete)" },
+    { tab:"sitelinks", icon:"i-link", label:"Contact info & links", keywords:"Contact info & links" },
   ]},
 ];
 const ADMIN_TAB_LABELS = {};
 ADMIN_NAV.forEach(g => g.items.forEach(i => { ADMIN_TAB_LABELS[i.tab] = i.label; }));
 
 function admNavHtml(){
-  return ADMIN_NAV.map(g => {
+  return ADMIN_NAV.map((g, gi) => {
     const rows = g.items.map(it => {
-      const cls = ['sb-item', it.accent || '', it.owner ? 'owner-only' : ''].filter(Boolean).join(' ');
+      const cls = ['sb-item', it.owner ? 'owner-only' : ''].filter(Boolean).join(' ');
       const run = it.run ? `;${it.run}()` : '';
-      return `<div class="${cls}" data-tab="${it.tab}" data-label="${it.label}" data-keywords="${(it.keywords||'')}" onclick="switchTab('${it.tab}',this)${run};closeAdminDrawer()">`
+      return `<div class="${cls}" data-tab="${it.tab}" data-label="${it.label}" data-keywords="${(it.keywords||'').replace(/"/g,'&quot;')}" onclick="switchTab('${it.tab}',this)${run};closeAdminDrawer()">`
         + `<span class="sb-icon"><svg class="icon ${it.icon}" aria-hidden="true"><use href="#${it.icon}"/></svg></span>`
-        + `<span class="sb-text">${it.label}</span><span class="sb-chev">&rsaquo;</span></div>`;
+        + `<span class="sb-text">${it.label}</span></div>`;
     }).join('');
-    return `<div class="sb-group${g.owner ? ' owner-only' : ''}"><span class="sb-label">${g.group}</span>${rows}</div>`;
+    const open = gi === 0 ? '' : ' collapsed';
+    return `<div class="sb-group${g.owner ? ' owner-only' : ''}${open}" data-group="${g.group}"><button type="button" class="sb-label" onclick="toggleNavGroup(this)"><span>${g.group}</span><span class="sb-caret">&#9662;</span></button><div class="sb-items">${rows}</div></div>`;
   }).join('');
 }
+function toggleNavGroup(btn){ btn.parentElement.classList.toggle('collapsed'); }
 function renderAdminNav(){
   const html = admNavHtml();
   ['admSidebarNav','admDrawerNav'].forEach(id => { const el=document.getElementById(id); if(el) el.innerHTML = html; });
@@ -2444,7 +2497,7 @@ function renderAdminNav(){
 }
 function markAdminNavActive(name){
   document.querySelectorAll('.sb-item').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll(`.sb-item[data-tab="${name}"]`).forEach(b=>b.classList.add('active'));
+  document.querySelectorAll(`.sb-item[data-tab="${name}"]`).forEach(b=>{ b.classList.add('active'); const g=b.closest('.sb-group'); if(g) g.classList.remove('collapsed'); });
   const lbl=document.getElementById('admCurrentLabel');
   if (lbl) lbl.textContent = ADMIN_TAB_LABELS[name] || name;
 }
@@ -2461,6 +2514,7 @@ function closeAdminDrawer(){
 function filterAdminNav(q, containerId){
   const term=String(q||'').trim().toLowerCase();
   const root=document.getElementById(containerId); if(!root) return;
+  root.classList.toggle('searching', !!term);
   let total=0;
   root.querySelectorAll('.sb-group').forEach(group=>{
     let shown=0;
@@ -5377,10 +5431,10 @@ function wpKindChange(){
 window._lrEditId=null; window._lrItems=[];
 function lrSetMarkets(a){document.querySelectorAll('.lrMk').forEach(c=>{c.checked=a.includes(c.value);});}
 function lrMarkets(){return [...document.querySelectorAll('.lrMk')].filter(c=>c.checked).map(c=>c.value);}
-function lrMkLabel(a){a=(a&&a.length)?a:['m1','m2','m3','m4'];return a.length===4?'All marketplaces':a.map(x=>'Marketplace '+x.slice(1)).join(', ');}
+function lrMkLabel(a){a=(a&&a.length)?a:['m1','m2','m3','m4','m5'];return a.length===5?'All marketplaces':a.map(x=>'Marketplace '+x.slice(1)).join(', ');}
 function resetLogoForm(){
   const v=id=>document.getElementById(id);
-  window._lrEditId=null; v('lrKeyword').value=''; v('lrLogo').value=''; v('lrMatch').value='contains'; v('lrOverride').checked=false; lrSetMarkets(['m1','m2','m3','m4']);
+  window._lrEditId=null; v('lrKeyword').value=''; v('lrLogo').value=''; v('lrMatch').value='contains'; v('lrOverride').checked=false; lrSetMarkets(['m1','m2','m3','m4','m5']);
   v('lrLogoNote').textContent=''; v('lrSaveBtn').textContent='Save logo'; v('lrCancelBtn').style.display='none';
 }
 async function loadLogoRules(){
