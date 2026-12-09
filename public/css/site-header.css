@@ -8,8 +8,8 @@
   position: sticky; top: 0; z-index: 900;
   display: flex; align-items: center; justify-content: space-between;
   height: 46px; padding: 0 12px;
-  background: var(--bg-card, #0f1626);
-  border-bottom: 1px solid rgba(148, 163, 184, .14);
+  background: #000;
+  border-bottom: 1px solid rgba(225, 29, 46, .35);
 }
 .std-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: inherit; text-decoration: none; }
 .std-brand img { border-radius: 8px; display: block; width: 28px; height: 28px; }
@@ -35,7 +35,7 @@
 .std-drawer {
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 980;
   width: min(88vw, 340px); display: flex; flex-direction: column;
-  background: linear-gradient(180deg, #0f1a2e 0%, #0a1222 100%); color: #e8eefc;
+  background: linear-gradient(180deg, #0a0a0a 0%, #000 100%); color: #f5f5f5;
   border-radius: 26px 0 0 26px;
   transform: translateX(105%); transition: transform .26s cubic-bezier(.2, .8, .2, 1);
   box-shadow: -18px 0 40px rgba(0, 0, 0, .45);
@@ -43,12 +43,12 @@
 .std-drawer.open { transform: translateX(0); }
 .std-drawer-head {
   display: flex; align-items: center; gap: 12px;
-  padding: 22px 18px 16px; border-bottom: 1px solid rgba(148, 163, 184, .12);
+  padding: 22px 18px 16px; border-bottom: 1px solid rgba(225, 29, 46, .25);
 }
 .std-drawer-head img { border-radius: 12px; }
 .std-drawer-head div { flex: 1; min-width: 0; }
 .std-drawer-head b { display: block; font-size: 16px; font-weight: 800; }
-.std-drawer-head small { color: #8ea0c2; font-size: 12px; }
+.std-drawer-head small { color: #9a9a9a; font-size: 12px; }
 .std-close {
   width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(148, 163, 184, .22);
   background: transparent; color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center;
@@ -59,14 +59,14 @@
 .std-group { margin-top: 14px; }
 .std-group-title {
   font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
-  color: #7f91b4; padding: 0 8px 6px;
+  color: #9a9a9a; padding: 0 8px 6px;
 }
 .std-link {
   display: flex; align-items: center; gap: 12px; padding: 9px 10px; margin: 2px 0;
   border-radius: 14px; color: inherit; text-decoration: none; transition: background .15s;
 }
 .std-link:hover, .std-link:active { background: rgba(148, 163, 184, .08); }
-.std-link.active { background: rgba(59, 130, 246, .16); }
+.std-link.active { background: rgba(225, 29, 46, .16); }
 .std-link-ico {
   width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
 }
@@ -74,7 +74,7 @@
 .std-link-txt { flex: 1; font-weight: 600; font-size: 15px; }
 .std-link-chev { color: #5d6e8f; display: flex; }
 .std-link-chev svg { width: 16px; height: 16px; }
-.std-link.active .std-link-txt { color: #7dd3fc; }
+.std-link.active .std-link-txt { color: #ff6b78; }
 
 .std-logout {
   margin: 18px 4px 0; width: calc(100% - 8px); height: 48px; border-radius: 14px;
