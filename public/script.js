@@ -111,6 +111,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // A returning logged-in user landing on '/' used to see this SPA's old marketing/home
   // section — send them straight to the real dashboard instead.
   if (token && initialPage === 'home') { window.location.replace('/dashboard'); return; }
+  // Already signed in? /login and /register go straight to the dashboard (Google return links excepted).
+  if (token && (initialPage === 'login' || initialPage === 'register') && !/googleLogin/.test(window.location.search)) { window.location.replace('/dashboard'); return; }
   showPage(initialPage, { replace: true });
   handleGoogleRedirectResult();
   trackVisit();
@@ -1296,7 +1298,7 @@ function logout() {
   // Tell the server to retire this device's session row so it stops showing up in
   // Settings → Devices. Fire-and-forget: a failure here must never block signing out.
   try { req('/api/auth/logout','POST',null,true,false,true).catch(()=>{}); } catch {}
-  localStorage.removeItem('ksl_token'); localStorage.removeItem('ksl_user');
+  ['ksl_token','ksl_user','token','mys_token','mys_user'].forEach(k => { try { localStorage.removeItem(k); } catch {} });
   token=null; currentUser=null; updateNav(); showPage('welcome'); showToast('Logged out');
 }
 function saveSession(data) {
