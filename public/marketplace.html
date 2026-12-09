@@ -84,7 +84,7 @@
   <select id="cat" hidden aria-hidden="true" tabindex="-1"><option value="">All Categories</option></select>
   <div id="list"><p class="note">Loading…</p></div>
 </main>
-<script src="/js/mz-banner.js?v=2"></script>
+<script src="/js/mz-banner.js?v=3"></script>
 <script src="/js/site-header.js?v=3" defer></script>
 <script>
 (function () {
@@ -145,7 +145,7 @@
   function fromManual(list) {
     return (list || []).map(function (p) {
       var title = p.title || p.name || 'Untitled';
-      var base = { src: 'm1', key: p._id || p.id, title: title, picture: p.picture || '', category: categoryFor(title, p.category) };
+      var base = { src: 'm1', key: p._id || p.id, description: p.description || '', title: title, picture: p.picture || '', category: categoryFor(title, p.category) };
       if (p.listingType === 'folder') {
         var subs = (p.subAccounts || []).filter(function (sa) { return !sa.sold; })
           .map(function (sa) { return { id: sa._id, label: sa.label || 'Account', price: Number(sa.price) || 0 }; });
@@ -169,6 +169,7 @@
         key: p.productKey || p.id,   // customers only ever get the hidden product key
         title: title,
         picture: p.picture || '',
+        description: p.description || '',
         category: categoryFor(title, p.category),
         price: Number(p.price) || 0,
         stock: p.stock != null ? Number(p.stock) : null,
@@ -281,7 +282,7 @@
     var label = sub ? it.title + ' (' + sub.label + ')' : it.title;
     var price = sub ? sub.price : it.price;
     var ask = window.mzConfirm
-      ? window.mzConfirm({ type: 'info', title: 'Buy ' + label + '?', message: 'About ' + money(price) + ' will be taken from your wallet.', confirmText: 'Buy now', cancelText: 'Cancel' })
+      ? window.mzConfirm({ type: 'info', title: 'Buy ' + label + '?', message: 'About ' + money(price) + ' will be taken from your wallet.', description: it.description || '', confirmText: 'Buy now', cancelText: 'Cancel' })
       : Promise.resolve(window.confirm('Buy ' + label + ' for ' + money(price) + '?'));
 
     ask.then(function (ok) {
