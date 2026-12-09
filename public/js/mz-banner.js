@@ -30,6 +30,11 @@
     '.mz-dh{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid}' +
     '.mz-dh b{font-size:16px}' +
     '.mz-db{padding:16px 18px;font-size:14.5px;line-height:1.55;color:var(--t2,#565656);white-space:pre-line}' +
+    '.mz-dlg.mz-big{max-width:560px}.mz-dlg.mz-big .mz-dh{padding:20px 22px}.mz-dlg.mz-big .mz-dh b{font-size:18px;line-height:1.3}' +
+    '.mz-dlg.mz-big .mz-db{padding:18px 22px 6px;font-size:15px}' +
+    '.mz-pdesc{margin:0 22px 16px;padding:14px 16px;border-radius:12px;background:rgba(128,128,128,.10);font-size:14.5px;line-height:1.6;color:var(--t1,#222);white-space:pre-line;word-wrap:break-word;overflow-wrap:anywhere;max-height:min(46vh,380px);overflow-y:auto;-webkit-overflow-scrolling:touch}' +
+    '.mz-pdesc-l{margin:8px 22px 6px;font:700 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.6}' +
+    '.mz-dlg.mz-big .mz-df{padding:0 22px 22px}.mz-dlg.mz-big .mz-df button{padding:14px 10px;font-size:15px}' +
     '.mz-df{display:flex;gap:10px;padding:0 18px 18px}' +
     '.mz-df button{flex:1;padding:12px 10px;border-radius:12px;border:1px solid rgba(128,128,128,.35);font:600 14px system-ui,sans-serif;cursor:pointer;background:transparent;color:inherit}' +
     '.mz-df button.mz-go{border:0;color:#fff}';
@@ -85,7 +90,15 @@
       var no = document.createElement('button'); no.type = 'button'; no.textContent = opts.cancelText || 'Not now';
       var yes = document.createElement('button'); yes.type = 'button'; yes.className = 'mz-go'; yes.style.background = c.dot; yes.textContent = opts.confirmText || 'Confirm';
       ft.appendChild(no); ft.appendChild(yes);
-      dlg.appendChild(hd); dlg.appendChild(bd); dlg.appendChild(ft); ov.appendChild(dlg);
+      dlg.appendChild(hd); dlg.appendChild(bd);
+      if (opts.description != null) {
+        dlg.classList.add('mz-big');
+        var dl = document.createElement('div'); dl.className = 'mz-pdesc-l'; dl.textContent = 'Description';
+        var dd = document.createElement('div'); dd.className = 'mz-pdesc';
+        dd.textContent = String(opts.description).trim() || 'No description provided for this product.';
+        dlg.appendChild(dl); dlg.appendChild(dd);
+      }
+      dlg.appendChild(ft); ov.appendChild(dlg);
       document.body.appendChild(ov);
       requestAnimationFrame(function () { ov.classList.add('show'); yes.focus(); });
       function finish(v) {
