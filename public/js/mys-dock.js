@@ -5,7 +5,7 @@
   // Black and red theme: load the override stylesheet once on every page that runs this script.
   try {
     if (!document.getElementById('mzRedBlackCss')) {
-      var rbl = document.createElement('link'); rbl.id = 'mzRedBlackCss'; rbl.rel = 'stylesheet'; rbl.href = '/css/mizzy-redblack.css?v=1';
+      var rbl = document.createElement('link'); rbl.id = 'mzRedBlackCss'; rbl.rel = 'stylesheet'; rbl.href = '/css/mizzy-redblack.css?v=2';
       document.head.appendChild(rbl);
     }
     var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', '#000000');
