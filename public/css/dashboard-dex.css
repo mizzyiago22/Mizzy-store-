@@ -1,6 +1,6 @@
 /* Nexa Suite dashboard - modern app-style layout (header, wallet card, banners, service cards).
    Loaded last on /dashboard only. Colours follow the site's blue brand and the light/dark theme. */
-body.dx-page{--dx-card:var(--card-bg,#131b2e);--dx-line:rgba(148,163,184,.16);--dx-text:var(--text,#f0f6fc);--dx-mute:var(--text-muted,#8b9bb4)}
+body.dx-page{--dx-card:#101010;--dx-line:rgba(148,163,184,.16);--dx-text:var(--text,#f0f6fc);--dx-mute:var(--text-muted,#8b9bb4)}
 body.dx-page .mz-container{max-width:560px;padding:0 16px}
 /* top bar (logo + hamburger) stays pinned while the page scrolls under it */
 body.dx-page{padding-top:46px}
@@ -10,18 +10,18 @@ body.dx-page .std-header{position:fixed!important;top:0;left:0;right:0;z-index:9
 .dx-head{display:flex;align-items:center;gap:10px;padding:8px 2px 8px;border-bottom:1px solid var(--dx-line);margin-bottom:12px}
 .dx-greet{flex:1;min-width:0;display:flex;flex-direction:column}
 .dx-greet span{font:800 13.5px/1.2 'Plus Jakarta Sans',sans-serif;color:var(--dx-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dx-greet small{font-size:10.5px;font-weight:600;color:#38bdf8;margin-top:1px}
+.dx-greet small{font-size:10.5px;font-weight:600;color:#ff4d5a;margin-top:1px}
 .dx-head-actions{display:flex;align-items:center;gap:2px}.dx-head-actions .dx-avatar{margin-left:4px}
 .dx-icon-btn{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:transparent;border:0;color:var(--dx-mute);cursor:pointer;text-decoration:none}
 .dx-icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .dx-badge{position:absolute;top:1px;right:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ef4444;color:#fff;font:800 11px/1 'Plus Jakarta Sans',sans-serif;display:none;align-items:center;justify-content:center;border:2px solid var(--bg,#0b0f19)}
-.dx-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.3);color:#7dd3fc;font:800 14px 'Plus Jakarta Sans',sans-serif}
+.dx-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:rgba(225,29,46,.18);border:1px solid rgba(225,29,46,.45);color:#ff6b78;font:800 14px 'Plus Jakarta Sans',sans-serif}
 .dx-avatar img{width:100%;height:100%;object-fit:cover}
 
 /* ---------- wallet ---------- */
 .dx-wallet{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px 20px;color:#fff;
-  background:radial-gradient(300px 220px at 100% 0,rgba(56,189,248,.5),transparent 65%),linear-gradient(135deg,#0b2a8f 0%,#155eef 55%,#2a9df4 120%);
-  border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 50px -26px rgba(21,94,239,.9)}
+  background:radial-gradient(300px 220px at 100% 0,rgba(255,70,80,.42),transparent 65%),linear-gradient(135deg,#120000 0%,#8f1219 55%,#e11d2e 120%);
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 50px -26px rgba(225,29,46,.75)}
 .dx-wallet::after{content:"M";position:absolute;right:-8px;top:-34px;font:italic 800 190px/1 'Sora',sans-serif;color:rgba(255,255,255,.08);pointer-events:none}
 .dx-w-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .dx-w-label{display:flex;align-items:center;gap:10px;font:700 16px 'Plus Jakarta Sans',sans-serif;color:rgba(255,255,255,.92)}
@@ -35,7 +35,7 @@ body.dx-page .std-header{position:fixed!important;top:0;left:0;right:0;z-index:9
 .dx-btn{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:15px;font:800 15px 'Plus Jakarta Sans',sans-serif;text-decoration:none;transition:transform .15s}
 .dx-btn:active{transform:scale(.97)}
 .dx-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.dx-btn-solid{background:#fff;color:#0b2a8f}
+.dx-btn-solid{background:#fff;color:#8f1219}
 .dx-btn-ghost{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);color:#fff}
 
 /* ---------- promo banners ---------- */
@@ -48,11 +48,11 @@ body.dx-page .std-header{position:fixed!important;top:0;left:0;right:0;z-index:9
 .dx-promo-txt{flex:1;min-width:0;display:flex;flex-direction:column}
 .dx-promo-txt b{font:800 15px 'Plus Jakarta Sans',sans-serif}
 .dx-promo-txt small{font-size:12.5px;color:var(--dx-mute);margin-top:2px}
-.dx-promo-cta{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;background:#155eef;color:#fff;font:800 13.5px 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.dx-promo-cta{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;background:#e11d2e;color:#fff;font:800 13.5px 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
 .dx-promo-cta svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .dx-dots{display:flex;justify-content:center;gap:6px;margin:10px 0 4px}
 .dx-dots i{width:6px;height:6px;border-radius:999px;background:var(--dx-line);transition:all .25s}
-.dx-dots i.on{width:22px;background:#38bdf8}
+.dx-dots i.on{width:22px;background:#e11d2e}
 
 /* ---------- services ---------- */
 .dx-title{font:800 22px 'Plus Jakarta Sans',sans-serif;color:var(--dx-text);margin:22px 2px 14px}
@@ -69,3 +69,7 @@ body.dx-page .mz-actions-grid.dx-grid{display:grid;grid-template-columns:repeat(
 .dx-card-wm{position:absolute;right:-18px;bottom:-18px;width:96px;height:96px;stroke:var(--c);fill:none;stroke-width:1.2;opacity:.1;pointer-events:none}
 
 @media(max-width:360px){.dx-promo-cta{padding:8px 10px}.dx-promo-txt small{display:none}.dx-w-btns{gap:8px}.dx-btn{font-size:13.5px}}
+
+/* red accent on every service card */
+body.dx-page .dx-card,body.dx-page .dx-promo{--c:#ef4444!important}
+body.dx-page{background:#000}
