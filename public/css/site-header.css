@@ -7,23 +7,23 @@
 .std-header {
   position: sticky; top: 0; z-index: 900;
   display: flex; align-items: center; justify-content: space-between;
-  height: 58px; padding: 0 14px;
+  height: 46px; padding: 0 12px;
   background: var(--bg-card, #0f1626);
   border-bottom: 1px solid rgba(148, 163, 184, .14);
 }
-.std-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: inherit; text-decoration: none; }
-.std-brand img { border-radius: 10px; display: block; }
+.std-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: inherit; text-decoration: none; }
+.std-brand img { border-radius: 8px; display: block; width: 28px; height: 28px; }
 
 .std-burger {
-  width: 44px; height: 44px; border-radius: 14px;
+  width: 36px; height: 36px; border-radius: 11px;
   border: 1px solid rgba(148, 163, 184, .22); background: rgba(148, 163, 184, .08);
   color: inherit; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
 }
-.std-burger span { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .22s, opacity .22s; }
-.std-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.std-burger span { display: block; width: 16px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .22s, opacity .22s; }
+.std-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .std-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.std-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.std-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
 /* ── Drawer ── */
 .std-overlay {
@@ -159,3 +159,6 @@ body[data-std-recommended]:not(.std-keep-wallet) .std-hide-balance { display: no
 .std-back svg { width: 20px; height: 20px; }
 .std-header .std-burger { margin-left: auto; flex: 0 0 44px; }
 #kslBackBar, .app-backbar { display: none !important; }
+
+/* Recommended row removed everywhere */
+.std-recommended, .std-rec-head, .std-rec-row { display: none !important; }
