@@ -518,7 +518,7 @@
     if (keepWallet) document.body.classList.add('std-keep-wallet');
     buildHeader();
     if (!keepWallet) { hideBalanceCards(); setTimeout(hideBalanceCards, 1500); }
-    if (REC_PAGES.indexOf(path) > -1) buildRecommended();
+    // Recommended row removed on every page.
     // Last, so the balance strip sits directly under the header, above everything else.
     if (/^\/buy-number/.test(path)) buildNumberBalance();
   }
