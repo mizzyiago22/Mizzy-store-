@@ -1,0 +1,64 @@
+/* Standard guest home page — uses the site's existing colour variables only */
+#page-home .hs-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+#page-home .hs-narrow{max-width:760px}
+#page-home .hs-sec{padding:72px 0}
+#page-home .hs-alt{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+#page-home .hs-head{text-align:center;margin-bottom:34px}
+#page-home .hs-head .sec-label{display:inline-flex;align-items:center;gap:6px;justify-content:center}
+#page-home .hs-sub{color:var(--t2);font-size:14.5px;max-width:600px;margin:10px auto 0;line-height:1.6}
+#page-home .sec-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:24px}
+#page-home .sec-row .sec-h2{margin-bottom:0}
+/* hero */
+#page-home .hs-hero{position:relative;overflow:hidden;padding:84px 0 56px;text-align:center}
+#page-home .hs-hero-in{position:relative;z-index:1}
+#page-home .hs-h1{font-family:var(--mys-font-display,'Sora',sans-serif);font-weight:800;font-size:clamp(30px,6vw,56px);line-height:1.12;margin:18px 0 16px;color:var(--t1)}
+#page-home .hs-lead{color:var(--t2);font-size:clamp(14.5px,2vw,17px);line-height:1.65;max-width:680px;margin:0 auto 26px}
+#page-home .hs-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#page-home .hs-ghost{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:12px;border:1px solid var(--border2);color:var(--t1);font-weight:700;font-size:14.5px;text-decoration:none;background:transparent}
+#page-home .hs-ghost:hover{border-color:var(--gold);color:var(--gold)}
+#page-home .hs-login-note{color:var(--t3);font-size:13px;margin:14px 0 0}
+#page-home .hs-login-note a{color:var(--gold);font-weight:700}
+#page-home .hs-trust{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0 0}
+#page-home .hs-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:720px;margin:40px auto 0;border:1px solid var(--border);border-radius:18px;background:var(--card);overflow:hidden}
+#page-home .hs-stat{padding:18px 8px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:4px}
+#page-home .hs-stat:last-child{border-right:0}
+#page-home .hs-stat b{font-size:clamp(18px,3.4vw,26px);font-weight:800;color:var(--t1)}
+#page-home .hs-stat span{font-size:12px;color:var(--t2)}
+/* grids + cards */
+#page-home .hs-grid{display:grid;gap:16px}
+#page-home .hs-grid-5{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#page-home .hs-grid-4{grid-template-columns:repeat(4,1fr)}
+#page-home .hs-grid-3{grid-template-columns:repeat(3,1fr)}
+#page-home .hs-card,#page-home .hs-step,#page-home .hs-num{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;color:var(--t1);text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:border-color .18s,transform .18s}
+#page-home a.hs-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+#page-home .hs-ico{width:44px;height:44px;border-radius:12px;background:var(--ms-soft,rgba(225,29,46,.16));color:var(--gold);display:inline-flex;align-items:center;justify-content:center}
+#page-home .hs-ico .icon{width:22px;height:22px}
+#page-home .hs-card h3,#page-home .hs-step h3{margin:6px 0 0;font-size:16px;font-weight:800}
+#page-home .hs-card p,#page-home .hs-step p{margin:0;color:var(--t2);font-size:13.5px;line-height:1.6}
+#page-home .hs-go{margin-top:auto;padding-top:8px;color:var(--gold);font-weight:700;font-size:13px}
+#page-home .hs-n{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+#page-home .hs-num{text-align:center;align-items:center;padding:26px 12px}
+#page-home .hs-num b{font-size:clamp(22px,4vw,32px);font-weight:800;color:var(--gold)}
+#page-home .hs-num span{color:var(--t2);font-size:13px}
+#page-home .hs-center{text-align:center;margin-top:30px}
+#page-home .hs-badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#page-home .hs-badges-head{margin-top:56px}
+#page-home .active-now-strip{margin-top:22px;text-align:center}
+/* final CTA */
+#page-home .hs-cta{padding:76px 0;text-align:center;background:linear-gradient(180deg,var(--bg),var(--ms-soft,rgba(225,29,46,.16)));border-top:1px solid var(--border)}
+#page-home .hs-cta h2{font-family:var(--mys-font-display,'Sora',sans-serif);font-size:clamp(24px,4.4vw,36px);margin:0 0 10px;color:var(--t1)}
+#page-home .hs-cta p{color:var(--t2);margin:0 auto 24px;max-width:520px;line-height:1.6}
+#page-home .hs-actions-c{justify-content:center}
+/* footer */
+#page-home .hs-footer{border-top:1px solid var(--border);background:var(--bg2);padding:34px 0 22px}
+#page-home .hs-foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+#page-home .hs-foot-brand{display:flex;flex-direction:column;gap:4px;color:var(--t1)}
+#page-home .hs-foot-brand span{color:var(--t3);font-size:12.5px}
+#page-home .hs-foot-links{display:flex;flex-wrap:wrap;gap:8px 20px}
+#page-home .hs-foot-links a{color:var(--t2);font-size:13.5px;text-decoration:none}
+#page-home .hs-foot-links a:hover{color:var(--gold)}
+#page-home .hs-copy{max-width:1120px;margin:22px auto 0;padding:16px 20px 0;border-top:1px solid var(--border);color:var(--t3);font-size:12.5px;text-align:center}
+@media(max-width:900px){#page-home .hs-grid-4{grid-template-columns:repeat(2,1fr)}#page-home .hs-grid-3{grid-template-columns:1fr}}
+@media(max-width:560px){#page-home .hs-sec{padding:56px 0}#page-home .hs-hero{padding:56px 0 40px}#page-home .hs-stats{grid-template-columns:repeat(2,1fr)}#page-home .hs-stat:nth-child(2){border-right:0}#page-home .hs-stat:nth-child(-n+2){border-bottom:1px solid var(--border)}#page-home .hs-actions .hero-cta,#page-home .hs-actions .hs-ghost{width:100%}#page-home .hs-foot-in{flex-direction:column}}
+/* guests don't see logged-in-only links in the top nav */
+html.mz-guest .nav-center a[onclick*="wallet"],html.mz-guest .nav-center a[href="/giveaways"],html.mz-guest .nav-center a[href="/groups"],html.mz-guest .nav-center a[href="/messages"]{display:none!important}
