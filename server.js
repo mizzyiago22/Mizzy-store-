@@ -8111,6 +8111,12 @@ try {
 } catch (paErr) {
   console.error('[price-adjust] module failed to load:', paErr.message);
 }
+// Category price rules (add / subtract per marketplace category) + Marketplace 1 bulk edit - lib/price-rules.js
+try {
+  require('./lib/price-rules').register(app, { mongoose, anyAdminAuth, Log });
+} catch (prErr) {
+  console.error('[price-rules] module failed to load:', prErr.message);
+}
 // Buy Number 2 + Temp Email + Rentals (SMS-COOL API) - lib/otp-suite.js
 try {
   require('./lib/otp-suite')(app, { mongoose, User, Transaction, auth, anyAdminAuth });
