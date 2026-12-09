@@ -68,7 +68,7 @@
   </nav>
   <div id="view"><p class="note">Loading…</p></div>
 </main>
-<script src="/js/mz-banner.js?v=2"></script>
+<script src="/js/mz-banner.js?v=3"></script>
 <script src="/js/site-header.js?v=3" defer></script>
 <script>
 (function () {
@@ -236,7 +236,7 @@
   function buy(p) {
     var ref = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random());
     var ask = window.mzConfirm
-      ? window.mzConfirm({ type: 'info', title: 'Buy ' + (p.title || 'this product') + '?', message: 'About ' + money(p.price) + ' will be taken from your wallet.', confirmText: 'Buy now', cancelText: 'Cancel' })
+      ? window.mzConfirm({ type: 'info', title: 'Buy ' + (p.title || 'this product') + '?', message: 'About ' + money(p.price) + ' will be taken from your wallet.', description: p.description || '', confirmText: 'Buy now', cancelText: 'Cancel' })
       : Promise.resolve(window.confirm('Buy ' + (p.title || 'this product') + ' for ' + money(p.price) + '?'));
     ask.then(function (ok) {
       if (!ok) return;
