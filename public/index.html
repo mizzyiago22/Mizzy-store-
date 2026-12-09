@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="theme.css?v=20260910a"/>
   <link rel="stylesheet" href="css/layout-polish.css?v=20260910a"/>  
   
+  <!--SEO_META-->
   <meta name="mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
@@ -65,7 +66,9 @@
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#000000"/>
 <link rel="stylesheet" href="/css/mizzy-contrast-fix.css?v=1">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2"><link rel="icon" type="image/png" href="/favicon.png?v=2"><link rel="shortcut icon" href="/favicon.png?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="stylesheet" id="mzRedBlackCss" href="/css/mizzy-redblack.css?v=2"></head>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2"><link rel="icon" type="image/png" href="/favicon.png?v=2"><link rel="shortcut icon" href="/favicon.png?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="stylesheet" id="mzRedBlackCss" href="/css/mizzy-redblack.css?v=2"><link rel="stylesheet" href="/css/home-standard.css?v=1">
+<script>try{if(!localStorage.getItem("ksl_token"))document.documentElement.classList.add("mz-guest")}catch(e){}</script>
+</head>
 <body>
 <div id="pageLoadBar" class="page-load-bar"></div>
 <div id="dbfl-overlay" class="dbfl-overlay">
@@ -281,310 +284,217 @@
 <main id="app">
 <div id="adBanner" class="ad-banner" style="display:none"></div>
 <div id="page-home" class="page active">
-  <section class="hero-section">
+
+  <!-- 1. HERO -->
+  <section class="hs-hero">
     <div class="hero-glow"></div>
-    <div class="hero-content">
-      <div class="hero-chip">
-        <span class="chip-dot"></span>
-        YOUR DIGITAL MARKETPLACE
-        <span class="ks-home-chip-mark" aria-hidden="true">✦</span>
+    <div class="hs-wrap hs-hero-in">
+      <div class="hero-chip"><span class="chip-dot"></span> NIGERIA'S DIGITAL MARKETPLACE</div>
+      <h1 class="hs-h1">Accounts, numbers and boosts.<br/><span class="hero-gradient">One wallet. Instant delivery.</span></h1>
+      <p class="hs-lead">Buy verified social media accounts, SMS verification numbers, social media boosting and digital tools in Nexa Suite. Fund your ₦ wallet once and get everything delivered to your account automatically.</p>
+      <div class="hs-actions">
+        <button class="hero-cta" onclick="showPage('register')"><span>Create Free Account</span>
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></button>
+        <a class="hs-ghost" href="/marketplace">Browse Marketplace</a>
       </div>
-      <h1 class="hero-h1">Nigeria's Digital<br/><span class="hero-gradient">Marketplace for More</span></h1>
-      <p class="hero-p">Discover social media accounts, Buy Number services, SMM Boosting, Social Log, digital tools and more — all in Nexa Suite. Browse available products, manage your ₦ wallet, and keep your purchases and order updates in one place.</p>
-      <div class="trust-row">
-        <span class="trust-pill"><svg class="icon i-shield" aria-hidden="true"><use href="#ic-shield"/></svg> Clear Order Tracking</span>
-        <span class="trust-pill"><svg class="icon i-credit-card" aria-hidden="true"><use href="#i-credit-card"/></svg> Naira Wallet</span>
-        <span class="trust-pill"><svg class="icon i-message-circle" aria-hidden="true"><use href="#i-message-circle"/></svg> Support Available</span>
+      <p class="hs-login-note">Already have an account? <a href="#" onclick="showPage('login');return false">Log in</a></p>
+      <div class="hs-trust">
+        <span class="trust-pill"><svg class="icon" aria-hidden="true"><use href="#ic-bolt"/></svg> Instant delivery</span>
+        <span class="trust-pill"><svg class="icon" aria-hidden="true"><use href="#ic-return"/></svg> Auto-refund on numbers</span>
+        <span class="trust-pill"><svg class="icon" aria-hidden="true"><use href="#ic-badge"/></svg> Receipt on every order</span>
+        <span class="trust-pill"><svg class="icon" aria-hidden="true"><use href="#ic-chat"/></svg> WhatsApp support</span>
       </div>
-      <div class="hero-actions">
-        <button class="hero-cta" onclick="window.location.href='/marketplace'">
-          <span>Shop the Marketplace</span>
-          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </button>
-        <a href="#" data-link="contact" target="_blank" class="hero-wa">
-          <span><svg class="wa-icon"><use href="#wa-logo"/></svg></span> WhatsApp Us
-        </a>
+      <div class="hs-stats">
+        <div class="hs-stat"><b id="homeStatUsers">—</b><span>Members</span></div>
+        <div class="hs-stat"><b id="homeStatLogs">—</b><span>Listings</span></div>
+        <div class="hs-stat"><b id="homeStatVisitors">—</b><span>Visitors</span></div>
+        <div class="hs-stat"><b id="homeStatActiveNow">—</b><span>Active now</span></div>
       </div>
-      <div class="hero-stats">
-        <div class="hstat"><span class="hstat-n" id="homeStatUsers">—</span><span class="hstat-l">Members</span></div>
-        <div class="hstat-div"></div>
-        <div class="hstat"><span class="hstat-n" id="homeStatLogs">—</span><span class="hstat-l">Listings</span></div>
-        <div class="hstat-div"></div>
-        <div class="hstat"><span class="hstat-n">₦</span><span class="hstat-l">Naira Wallet</span></div>
-        <div class="hstat-div"></div>
- <div class="hstat"><span class="hstat-n"><svg class="icon i-zap" aria-hidden="true"><use href="#i-zap"/></svg></span><span class="hstat-l">Quick Access</span></div>
-        <div class="hstat-div"></div>
-        <div class="hstat"><span class="hstat-n" id="homeStatVisitors">—</span><span class="hstat-l">Visitors</span></div>
-        <div class="hstat-div"></div>
- <div class="hstat"><span class="hstat-n" id="homeStatActiveNow">—</span><span class="hstat-l"><svg class="icon i-dot" aria-hidden="true"><use href="#i-dot"/></svg> Active Now</span></div>
-      </div>
-    </div>
-    <div class="hero-links-row">
-      <a href="/marketplace" class="hlink"><svg class="icon i-cart" aria-hidden="true"><use href="#i-cart"/></svg> Marketplace</a>
-      <a href="/buy-number" class="hlink"><svg class="icon i-smartphone" aria-hidden="true"><use href="#i-smartphone"/></svg> Buy Number</a>
-      <a href="/boost" class="hlink"><svg class="icon i-zap" aria-hidden="true"><use href="#i-zap"/></svg> SMM Boosting</a>
-      <a href="/support" class="hlink"><svg class="icon i-headset" aria-hidden="true"><use href="#i-headset"/></svg> Support</a>
     </div>
   </section>
 
+  <!-- 2. SERVICE MARQUEE (kept) -->
   <section class="ks-home-marquee" aria-label="Nexa Suite services">
     <div class="ks-home-marquee-track">
-      <span>NEXA SUITE</span><b>•</b><span>Marketplace</span><b>•</b><span>Buy Number</span><b>•</b><span>SMM Boosting</span><b>•</b><span>Social Log</span><b>•</b><span>Tools &amp; FMT</span><b>•</b><span>Wallet &amp; Deposits</span><b>•</b><span>My Purchases</span><b>•</b><span>Support</span><b>•</b>
-      <span aria-hidden="true">NEXA SUITE</span><b aria-hidden="true">•</b><span aria-hidden="true">Marketplace</span><b aria-hidden="true">•</b><span aria-hidden="true">Buy Number</span><b aria-hidden="true">•</b><span aria-hidden="true">SMM Boosting</span><b aria-hidden="true">•</b><span aria-hidden="true">Social Log</span><b aria-hidden="true">•</b><span aria-hidden="true">Tools &amp; FMT</span><b aria-hidden="true">•</b><span aria-hidden="true">Wallet &amp; Deposits</span><b aria-hidden="true">•</b><span aria-hidden="true">My Purchases</span><b aria-hidden="true">•</b><span aria-hidden="true">Support</span><b aria-hidden="true">•</b>
+      <span>Marketplace</span><b>•</b><span>SMS Verification Numbers</span><b>•</b><span>SMM Boosting</span><b>•</b><span>Social Logs</span><b>•</b><span>Digital Tools</span><b>•</b><span>Wallet &amp; Deposits</span><b>•</b><span>Referrals</span><b>•</b>
+      <span aria-hidden="true">Marketplace</span><b aria-hidden="true">•</b><span aria-hidden="true">SMS Verification Numbers</span><b aria-hidden="true">•</b><span aria-hidden="true">SMM Boosting</span><b aria-hidden="true">•</b><span aria-hidden="true">Social Logs</span><b aria-hidden="true">•</b><span aria-hidden="true">Digital Tools</span><b aria-hidden="true">•</b><span aria-hidden="true">Wallet &amp; Deposits</span><b aria-hidden="true">•</b><span aria-hidden="true">Referrals</span><b aria-hidden="true">•</b>
     </div>
   </section>
-  <section class="live-stats-sec" id="liveStatsSec">
-    <div class="section-wrap">
-      <div class="ls-head">
-        <span class="ls-live"><span class="ls-dot"></span> LIVE</span>
-        <span class="ls-title">Activity in the last 24 hours</span>
+
+  <!-- 3. SERVICES -->
+  <section class="hs-sec">
+    <div class="hs-wrap">
+      <div class="hs-head">
+        <div class="sec-label">WHAT WE OFFER</div>
+        <h2 class="sec-h2">Everything digital, in one account</h2>
+        <p class="hs-sub">Pick a service, pay from your wallet, and get your order delivered automatically.</p>
       </div>
-      <div class="ls-grid">
-        <div class="ls-card">
-          <div class="ls-num" id="lsPurchases">—</div>
-          <div class="ls-label">Purchases</div>
-        </div>
-        <div class="ls-card">
-          <div class="ls-num" id="lsPurchaseVol">—</div>
-          <div class="ls-label">Spent by buyers</div>
-        </div>
-        <div class="ls-card">
-          <div class="ls-num" id="lsDeposits">—</div>
-          <div class="ls-label">Deposits</div>
-        </div>
-        <div class="ls-card">
-          <div class="ls-num" id="lsDepositVol">—</div>
-          <div class="ls-label">Funded to wallets</div>
-        </div>
-      </div>
-      <div class="ls-feed" id="lsFeed"></div>
-    </div>
-  </section>
-  <section class="receipt-strip">
-    <div class="receipt-strip-inner">
-      <div class="receipt-strip-head"><svg class="ri-icon"><use href="#ic-check"/></svg> Every order, verified</div>
-      <div class="receipt-strip-row">
-        <div class="rs-item"><svg class="rs-ic"><use href="#ic-shield"/></svg><span>Escrow-style payments</span></div>
-        <div class="rs-item"><svg class="rs-ic"><use href="#ic-bolt"/></svg><span>Instant auto-delivery</span></div>
-        <div class="rs-item"><svg class="rs-ic"><use href="#ic-badge"/></svg><span>Receipt ID on every purchase</span></div>
-        <div class="rs-item"><svg class="rs-ic"><use href="#ic-chat"/></svg><span>Live WhatsApp support</span></div>
-        <div class="rs-item"><svg class="rs-ic"><use href="#ic-return"/></svg><span>Dispute resolution included</span></div>
-      </div>
-    </div>
-  </section>
-  <section class="active-now-strip" id="activeNowStrip" style="display:none">
-    <div class="section-wrap">
- <div class="an-header"><svg class="icon i-dot" aria-hidden="true"><use href="#i-dot"/></svg> <span id="activeNowCount">0</span> members active in the last 24 hours</div>
-      <div class="an-avatars" id="activeNowAvatars"></div>
-    </div>
-  </section>
-  <section class="welcome-offers" style="padding:56px 0 8px">
-    <div class="section-wrap">
-      <div class="sec-label" style="text-align:center;display:block">WHAT YOU CAN DO HERE</div>
-      <h2 class="sec-h2" style="text-align:center">Your Digital Services, All in One Hub</h2>
-      <p style="text-align:center;color:var(--t2);font-size:14px;max-width:600px;margin:-16px auto 32px">Explore the services available in Nexa Suite, check details before you buy, and manage your orders from one customer account.</p>
-      <div class="wo-grid">
-        <div class="wo-card">
-          <div class="wo-icon"><svg class="icon i-cart" aria-hidden="true" style="width:28px;height:28px"><use href="#i-cart"/></svg></div>
-          <div class="wo-title">Nexa Suite Marketplace</div>
-          <div class="wo-desc">Verified Twitter, Facebook, Instagram, Discord and other social media accounts, tested before listing and delivered instantly the moment payment clears.</div>
-          <a href="/marketplace" class="hlink" style="margin-top:14px;display:inline-flex">Browse Marketplace</a>
-        </div>
-        <div class="wo-card">
-          <div class="wo-icon"><svg class="icon i-smartphone" aria-hidden="true" style="width:28px;height:28px"><use href="#i-smartphone"/></svg></div>
-          <div class="wo-title">SMS Verification Numbers</div>
-          <div class="wo-desc"><b>Server 1</b> is a simple, dedicated USA WhatsApp number with step-by-step instructions built in. <b>Server 2</b> covers hundreds of other services and countries — pick any app, any country, live pricing. Both auto-refund if no code arrives.</div>
-          <a href="/buy-number" class="hlink" style="margin-top:14px;display:inline-flex">Buy a Number</a>
-        </div>
-        <div class="wo-card">
-          <div class="wo-icon"><svg class="icon i-message-circle" aria-hidden="true" style="width:28px;height:28px"><use href="#i-message-circle"/></svg></div>
-          <div class="wo-title">Nexa Suite Assistant Support</div>
-          <div class="wo-desc">A chat assistant built into the Support button (bottom-right, on every page) that knows how deposits, numbers and orders work — ask it a question any time, day or night, and escalate to a human on WhatsApp whenever you need to.</div>
-          <a href="/support" class="hlink" style="margin-top:14px;display:inline-flex">Open Support</a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="top-buyers-section">
-    <div class="section-wrap">
- <div class="sec-label"><svg class="icon i-trophy" aria-hidden="true"><use href="#i-trophy"/></svg> Top 10 Buyers</div>
-      <h2 class="sec-h2">Our Biggest Customers</h2>
-      <div id="topBuyersList" class="top-buyers-grid"><div class="spin" style="margin:20px auto"></div></div>
-    </div>
-  </section>
-  <section class="top-buyers-section">
-    <div class="section-wrap">
- <div class="sec-label"><svg class="icon i-medal" aria-hidden="true"><use href="#i-medal"/></svg> Achievements</div>
-      <h2 class="sec-h2">Earn Badges As You Go</h2>
-      <p style="color:var(--t2);font-size:14px;margin-bottom:16px;max-width:560px">Shop verified products, manage your wallet, and track your orders from one place.</p>
-      <div id="homeBadgesPreview" style="display:flex;flex-wrap:wrap;gap:10px"></div>
-    </div>
-  </section>
-  <!-- What Nexa Suite is, in plain words -->
-  <section class="mys-what">
-    <div class="section-wrap">
-      <div class="sec-label">What is Nexa Suite?</div>
-      <h2 class="sec-h2">Everything digital, in one account</h2>
-      <p style="color:var(--t2);font-size:13.5px;max-width:640px;margin:0 0 18px">
-        Nexa Suite is a verified seller platform. You fund one wallet, then buy anything
-        below at any time of the day — every order is delivered to your account automatically, with real
-        support on WhatsApp if something ever goes wrong.
-      </p>
-      <div class="mys-what-grid">
-        <a class="mys-what-card" href="/marketplace">
-          <span class="mys-what-ico"><svg class="icon i-cart" aria-hidden="true"><use href="#i-cart"/></svg></span>
-          <h3>Verified Accounts</h3>
-          <p>Gmail, Instagram, Facebook, WhatsApp, Netflix and more — tested before listing, delivered the second you pay.</p>
-          <span class="mys-go">Browse marketplace →</span>
-        </a>
-        <a class="mys-what-card" href="/buy-number">
-          <span class="mys-what-ico"><svg class="icon i-smartphone" aria-hidden="true"><use href="#i-smartphone"/></svg></span>
-          <h3>SMS Verification Numbers</h3>
-          <p>Rent a number for any app and receive the code live. No code, no charge — refunds are automatic.</p>
-          <span class="mys-go">Buy a number →</span>
-        </a>
-        <a class="mys-what-card" href="/tools">
-          <span class="mys-what-ico"><svg class="icon i-wrench" aria-hidden="true"><use href="#i-wrench"/></svg></span>
-          <h3>Digital Tools</h3>
-          <p>Premium tools, software keys and resources you can buy once and keep using.</p>
-          <span class="mys-go">See tools →</span>
-        </a>
-        <a class="mys-what-card" href="/boost">
-          <span class="mys-what-ico"><svg class="icon i-zap" aria-hidden="true"><use href="#i-zap"/></svg></span>
-          <h3>Social Media Boosting</h3>
-          <p>Followers, likes, views and subscribers across every major platform, ordered in a few taps.</p>
-          <span class="mys-go">Start a boost →</span>
-        </a>
-        <a class="mys-what-card" href="/referrals">
-          <span class="mys-what-ico"><svg class="icon i-link" aria-hidden="true"><use href="#i-link"/></svg></span>
-          <h3>Earn While You Shop</h3>
-          <p>Refer friends and earn commission when they fund their wallet or make eligible purchases.</p>
-          <span class="mys-go">Get your link →</span>
-        </a>
+      <div class="hs-grid hs-grid-5">
+        <a class="hs-card" href="/marketplace"><span class="hs-ico"><svg class="icon i-cart" aria-hidden="true"><use href="#i-cart"/></svg></span><h3>Verified Accounts</h3><p>Social media and email accounts, tested before listing and delivered the moment you pay.</p><span class="hs-go">Browse marketplace →</span></a>
+        <a class="hs-card" href="/buy-number"><span class="hs-ico"><svg class="icon i-smartphone" aria-hidden="true"><use href="#i-smartphone"/></svg></span><h3>SMS Verification Numbers</h3><p>Get a number for any app and receive the code live. No code means an automatic refund.</p><span class="hs-go">Buy a number →</span></a>
+        <a class="hs-card" href="/boost"><span class="hs-ico"><svg class="icon i-zap" aria-hidden="true"><use href="#i-zap"/></svg></span><h3>Social Media Boosting</h3><p>Followers, likes, views and more across major platforms, ordered in a few taps.</p><span class="hs-go">Start a boost →</span></a>
+        <a class="hs-card" href="/tools"><span class="hs-ico"><svg class="icon i-wrench" aria-hidden="true"><use href="#i-wrench"/></svg></span><h3>Digital Tools</h3><p>Tools, software keys and resources you buy once and keep using.</p><span class="hs-go">See tools →</span></a>
+        <a class="hs-card" href="/referrals"><span class="hs-ico"><svg class="icon i-link" aria-hidden="true"><use href="#i-link"/></svg></span><h3>Earn While You Shop</h3><p>Refer friends and earn commission when they fund their wallet or buy.</p><span class="hs-go">Get your link →</span></a>
       </div>
     </div>
   </section>
 
-  <section class="mys-what" style="padding-top:34px">
-    <div class="section-wrap">
-      <div class="sec-label">SIMPLE PROCESS</div>
-      <h2 class="sec-h2">Get Started in Three Steps</h2>
-      <div class="mys-steps" style="margin-top:16px">
-        <div class="mys-step"><span class="n">1</span><h3>Create your free account</h3><p>Sign up with your email — you instantly get your own wallet and a personal bank account number.</p></div>
-        <div class="mys-step"><span class="n">2</span><h3>Fund your wallet</h3><p>Bank transfer, card or OPay in ₦ or $. Deposits confirm automatically in seconds.</p></div>
-        <div class="mys-step"><span class="n">3</span><h3>Buy and get it instantly</h3><p>Pick anything on the site. Delivery is automatic and everything you buy stays in My Purchases.</p></div>
+  <!-- 4. HOW IT WORKS -->
+  <section class="hs-sec hs-alt">
+    <div class="hs-wrap">
+      <div class="hs-head">
+        <div class="sec-label">HOW IT WORKS</div>
+        <h2 class="sec-h2">Get started in three steps</h2>
+      </div>
+      <div class="hs-grid hs-grid-3">
+        <div class="hs-step"><span class="hs-n">1</span><h3>Create your free account</h3><p>Sign up with your email. You instantly get your own wallet and a personal bank account number.</p></div>
+        <div class="hs-step"><span class="hs-n">2</span><h3>Fund your wallet</h3><p>Pay by bank transfer, card or OPay. Deposits are credited automatically once confirmed.</p></div>
+        <div class="hs-step"><span class="hs-n">3</span><h3>Buy and receive instantly</h3><p>Choose anything on the site. Delivery is automatic, and every order stays in My Purchases.</p></div>
+      </div>
+      <div class="hs-center"><button class="hero-cta" onclick="showPage('register')"><span>Get Started Free</span></button></div>
+    </div>
+  </section>
+
+  <!-- 5. LIVE ACTIVITY (counts only) -->
+  <section class="hs-sec" id="liveStatsSec">
+    <div class="hs-wrap">
+      <div class="hs-head">
+        <div class="sec-label"><span class="ls-dot"></span> LIVE</div>
+        <h2 class="sec-h2 ls-title">Activity in the last 24 hours</h2>
+      </div>
+      <div class="hs-grid hs-grid-4">
+        <div class="hs-num"><b id="lsPurchases">—</b><span>Purchases</span></div>
+        <div class="hs-num"><b id="lsPurchaseVol">—</b><span>Spent by buyers</span></div>
+        <div class="hs-num"><b id="lsDeposits">—</b><span>Deposits</span></div>
+        <div class="hs-num"><b id="lsDepositVol">—</b><span>Funded to wallets</span></div>
+      </div>
+      <section class="active-now-strip" id="activeNowStrip" style="display:none">
+        <div class="an-header"><svg class="icon i-dot" aria-hidden="true"><use href="#i-dot"/></svg> <span id="activeNowCount">0</span> members active in the last 24 hours</div>
+        <div class="an-avatars" id="activeNowAvatars"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- 6. WHY CHOOSE US -->
+  <section class="hs-sec hs-alt">
+    <div class="hs-wrap">
+      <div class="hs-head">
+        <div class="sec-label">WHY NEXA SUITE</div>
+        <h2 class="sec-h2">Built for a smoother buying experience</h2>
+      </div>
+      <div class="hs-grid hs-grid-4">
+        <div class="hs-card hs-static"><span class="hs-ico"><svg class="icon" aria-hidden="true"><use href="#ic-bolt"/></svg></span><h3>Instant delivery</h3><p>Your details arrive straight after successful payment. No waiting around.</p></div>
+        <div class="hs-card hs-static"><span class="hs-ico"><svg class="icon" aria-hidden="true"><use href="#ic-lock"/></svg></span><h3>Secure wallet</h3><p>Each user gets a unique bank account, and deposits confirm automatically.</p></div>
+        <div class="hs-card hs-static"><span class="hs-ico"><svg class="icon" aria-hidden="true"><use href="#ic-badge"/></svg></span><h3>Tested listings</h3><p>Listings are checked before they go on sale, with a receipt ID on every order.</p></div>
+        <div class="hs-card hs-static"><span class="hs-ico"><svg class="icon" aria-hidden="true"><use href="#ic-chat"/></svg></span><h3>Real support</h3><p>Reach us on WhatsApp or through the built-in support assistant.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="why-section">
-    <div class="section-wrap">
-      <div class="sec-label">Why Choose Nexa Suite</div>
-      <h2 class="sec-h2">Designed for a Smoother Buying Experience</h2>
-      <div class="why-grid">
-        <div class="why-card">
-          <svg class="why-icon"><use href="#ic-bolt"/></svg>
-          <h3>Instant Delivery</h3>
-          <p>Get your account details immediately after successful payment. No waiting.</p>
-        </div>
-        <div class="why-card">
-          <svg class="why-icon"><use href="#ic-lock"/></svg>
-          <h3>Secure Payments</h3>
-          <p>Each user gets a unique bank account. Deposits auto-confirm in seconds via Flutterwave.</p>
-        </div>
-        <div class="why-card">
-          <svg class="why-icon"><use href="#ic-badge"/></svg>
-          <h3>Verified Accounts</h3>
-          <p>Every account is tested before listing. We only sell what works.</p>
-        </div>
-        <div class="why-card">
-          <svg class="why-icon"><use href="#ic-chat"/></svg>
-          <h3>24/7 Support</h3>
-          <p>Got an issue? Reach us on WhatsApp any time. We always respond fast.</p>
-        </div>
+  <!-- 7. CATEGORIES -->
+  <section class="hs-sec">
+    <div class="hs-wrap">
+      <div class="hs-head">
+        <div class="sec-label">EXPLORE THE CATALOGUE</div>
+        <h2 class="sec-h2">Browse available categories</h2>
+        <p class="hs-sub">Choose a category to see what is in stock. Availability and prices vary by service.</p>
       </div>
-    </div>
-  </section>
-  <section class="cat-tiles-section">
-    <div class="section-wrap">
-      <div class="sec-label">EXPLORE THE CATALOGUE</div>
-      <h2 class="sec-h2">Browse Available Categories</h2>
-      <p style="color:var(--t2);margin:-6px 0 16px;font-size:14px">Choose a category to explore available listings. Catalogue availability and prices may vary by service.</p>
       <div class="cat-tiles" id="homeCatTiles"><div class="spin" style="margin:20px auto"></div></div>
     </div>
   </section>
-  <section class="latest-section">
-    <div class="section-wrap">
+
+  <!-- 8. LATEST LISTINGS -->
+  <section class="hs-sec hs-alt">
+    <div class="hs-wrap">
       <div class="sec-row">
-        <div>
-          <div class="sec-label">Fresh Stock</div>
-          <h2 class="sec-h2">Latest Listings</h2>
-        </div>
- <button class="sec-more" onclick="window.location.href='/marketplace'">View All <svg class="icon i-arrow-right" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        <div><div class="sec-label">FRESH STOCK</div><h2 class="sec-h2">Latest listings</h2></div>
+        <button class="sec-more" onclick="window.location.href='/marketplace'">View all <svg class="icon i-arrow-right" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
       </div>
       <div class="cards-grid" id="homeGrid">
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
       </div>
+      <div id="homeCategorySections"></div>
     </div>
   </section>
-  <!-- One row per category, filled in by initHome() from the same /api/logs data -->
-  <div id="homeCategorySections"></div>
-  <section class="tools-prev-section">
-    <div class="section-wrap">
+
+  <!-- 9. TOOLS -->
+  <section class="hs-sec">
+    <div class="hs-wrap">
       <div class="sec-row">
-        <div>
-          <div class="sec-label">Digital Tools</div>
-          <h2 class="sec-h2">Tools & Resources</h2>
-        </div>
- <button class="sec-more" onclick="window.location.href='/tools'">View All <svg class="icon i-arrow-right" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        <div><div class="sec-label">DIGITAL TOOLS</div><h2 class="sec-h2">Tools &amp; resources</h2></div>
+        <button class="sec-more" onclick="window.location.href='/tools'">View all <svg class="icon i-arrow-right" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
       </div>
-      <div class="cards-grid" id="homeToolsGrid">
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-      </div>
+      <div class="cards-grid" id="homeToolsGrid"><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
     </div>
   </section>
-  <section class="faq-section">
-    <div class="section-wrap">
-      <div class="sec-label">FAQ</div>
-      <h2 class="sec-h2">Common Questions</h2>
+
+  <!-- 10. COMMUNITY -->
+  <section class="hs-sec hs-alt">
+    <div class="hs-wrap">
+      <div class="hs-head">
+        <div class="sec-label"><svg class="icon i-trophy" aria-hidden="true"><use href="#i-trophy"/></svg> COMMUNITY</div>
+        <h2 class="sec-h2">Our biggest customers</h2>
+      </div>
+      <div id="topBuyersList" class="top-buyers-grid"><div class="spin" style="margin:20px auto"></div></div>
+      <div class="hs-head hs-badges-head">
+        <div class="sec-label"><svg class="icon i-medal" aria-hidden="true"><use href="#i-medal"/></svg> ACHIEVEMENTS</div>
+        <h2 class="sec-h2">Earn badges as you shop</h2>
+        <p class="hs-sub">Shop, fund your wallet and track orders to unlock badges on your profile.</p>
+      </div>
+      <div id="homeBadgesPreview" class="hs-badges"></div>
+    </div>
+  </section>
+
+  <!-- 11. FAQ -->
+  <section class="hs-sec">
+    <div class="hs-wrap hs-narrow">
+      <div class="hs-head">
+        <div class="sec-label">FAQ</div>
+        <h2 class="sec-h2">Common questions</h2>
+      </div>
       <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">How fast do I get my account/number after paying? <span class="faq-chev">⌄</span></button>
-          <div class="faq-a"><p>Instantly for most listings — the moment payment clears, delivery is automatic. Numbers work the same way: your wallet is only charged once a real number is actually issued to you.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">What happens if a number doesn't receive a code? <span class="faq-chev">⌄</span></button>
-          <div class="faq-a"><p>You're automatically refunded — no code, no charge finalized. There's a visible countdown on every number order, and you can cancel for an instant refund any time before it arrives.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">How do I fund my wallet? <span class="faq-chev">⌄</span></button>
-          <div class="faq-a"><p>Head to <a href="/deposit" style="color:var(--gold)">Deposit</a> and pay by bank transfer, card, or OPay. Your wallet is credited automatically once payment is confirmed — no manual approval, no waiting on us.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">Are the accounts actually verified/working? <span class="faq-chev">⌄</span></button>
-          <div class="faq-a"><p>Every listing is tested before it goes up for sale. If something you bought doesn't work as described, reach out on WhatsApp — real issues get resolved, not ignored.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">Can I get support if something goes wrong? <span class="faq-chev">⌄</span></button>
-          <div class="faq-a"><p>Yes — WhatsApp support is available directly from the nav bar on every page (the green icon), plus a support ticket form and live chat assistant on the <a href="/support" style="color:var(--gold)">Support page</a>.</p></div>
-        </div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How fast do I get my order after paying? <span class="faq-chev">⌄</span></button>
+          <div class="faq-a"><p>Instantly for most listings. Delivery is automatic once payment clears. For numbers, your wallet is only charged once a real number is issued to you.</p></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What if a number doesn't receive a code? <span class="faq-chev">⌄</span></button>
+          <div class="faq-a"><p>You're refunded automatically. Every number order has a visible countdown, and you can cancel for an instant refund before the code arrives.</p></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I fund my wallet? <span class="faq-chev">⌄</span></button>
+          <div class="faq-a"><p>Go to <a href="/deposit" style="color:var(--gold)">Deposit</a> and pay by bank transfer, card or OPay. Your wallet is credited automatically once payment is confirmed.</p></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Are the accounts verified and working? <span class="faq-chev">⌄</span></button>
+          <div class="faq-a"><p>Every listing is tested before it goes up for sale. If something doesn't work as described, contact support on WhatsApp and we'll look into it.</p></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do I need an account to browse? <span class="faq-chev">⌄</span></button>
+          <div class="faq-a"><p>No. You can browse the marketplace, numbers, boosting and tools without signing up. You only need a free account to fund your wallet and buy.</p></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Where can I see what I've bought? <span class="faq-chev">⌄</span></button>
+          <div class="faq-a"><p>Everything you buy is saved under <a href="/purchases" style="color:var(--gold)">My Purchases</a>, with a receipt ID for each order.</p></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How does the referral programme work? <span class="faq-chev">⌄</span></button>
+          <div class="faq-a"><p>Share your referral link from the <a href="/referrals" style="color:var(--gold)">Referrals</a> page. You earn commission when people you refer fund their wallet or make eligible purchases.</p></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I get help if something goes wrong? <span class="faq-chev">⌄</span></button>
+          <div class="faq-a"><p>Use the WhatsApp button in the top bar, or open the <a href="/support" style="color:var(--gold)">Support page</a> for the chat assistant and ticket form.</p></div></div>
       </div>
     </div>
   </section>
-  <section class="footer-cta">
-    <div class="fcta-inner">
-      <h3>Ready to Explore Nexa Suite?</h3>
-      <p>Create your account to browse services, manage your wallet, and keep track of your purchases.</p>
-      <div class="fcta-btns">
-        <button class="hero-cta" onclick="showPage('register')">Create Free Account</button>
-        <a href="#" data-link="contact" target="_blank" class="hero-wa">Chat on WhatsApp</a>
+
+  <!-- 12. FINAL CTA -->
+  <section class="hs-cta">
+    <div class="hs-wrap hs-narrow">
+      <h2>Ready to get started?</h2>
+      <p>Create your free account to fund your wallet, place orders and keep every purchase in one place.</p>
+      <div class="hs-actions hs-actions-c">
+        <button class="hero-cta" onclick="showPage('register')"><span>Create Free Account</span></button>
+        <a href="#" data-link="contact" target="_blank" class="hero-wa"><span><svg class="wa-icon"><use href="#wa-logo"/></svg></span> Chat on WhatsApp</a>
       </div>
     </div>
   </section>
+
+  <!-- 13. FOOTER -->
+  <footer class="hs-footer">
+    <div class="hs-wrap hs-foot-in">
+      <div class="hs-foot-brand"><b>Nexa Suite</b><span>Logs • SMS Verification • Digital Services</span></div>
+      <nav class="hs-foot-links" aria-label="Footer">
+        <a href="/marketplace">Marketplace</a><a href="/buy-number">Numbers</a><a href="/boost">Boost</a><a href="/tools">Tools</a><a href="/support">Support</a><a href="#" onclick="showPage('terms');return false">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+    <div class="hs-copy">© <script>document.write(new Date().getFullYear())</script> Nexa Suite. All rights reserved.</div>
+  </footer>
 </div>
 <div id="page-market" class="page">
   <div class="page-hero">
