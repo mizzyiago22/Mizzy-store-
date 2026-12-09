@@ -2,6 +2,14 @@
    Front-end only. Icons are built in, so they show on every page. */
 (function () {
   'use strict';
+  // Black and red theme: load the override stylesheet once on every page that runs this script.
+  try {
+    if (!document.getElementById('mzRedBlackCss')) {
+      var rbl = document.createElement('link'); rbl.id = 'mzRedBlackCss'; rbl.rel = 'stylesheet'; rbl.href = '/css/mizzy-redblack.css?v=1';
+      document.head.appendChild(rbl);
+    }
+    var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', '#000000');
+  } catch (e) {}
 
   // Line icons (24x24, drawn with currentColor). Each is the inner SVG markup.
   var ICON = {
