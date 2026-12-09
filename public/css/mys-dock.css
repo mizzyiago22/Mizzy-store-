@@ -5,13 +5,13 @@
   width: calc(100% - 32px); max-width: 460px; z-index: 100;
   display: flex; justify-content: space-between; align-items: center;
   padding: 8px 18px; border-radius: 999px;
-  background: color-mix(in srgb, var(--card, #131b2e) 94%, transparent);
+  background: color-mix(in srgb, var(--card, #202020) 94%, transparent);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  border: 1px solid var(--border, #29394f); box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+  border: 1px solid var(--border, #3c3c3c); box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
 }
 .ms-dock-link { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 10px;
-  font-size: 11px; font-weight: 600; color: var(--t3, #8293ae); text-decoration: none; background: none; border: 0; }
-.ms-dock-link.active, .ms-dock-link:hover { color: var(--gold, #00b4f8); }
+  font-size: 11px; font-weight: 600; color: var(--t3, #989898); text-decoration: none; background: none; border: 0; }
+.ms-dock-link.active, .ms-dock-link:hover { color: var(--gold, #ec0c20); }
 .ms-dock-link svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* The older, different bottom bars are replaced by the dock, and pages leave room for it. */
 body.has-ms-dock .bottom-tabbar, body.has-ms-dock .app-tabbar, body.has-ms-dock #bottomTabbar { display: none !important; }
@@ -43,10 +43,10 @@ html body nav.ms-dock > .ms-dock-link {
   font-size: 11px !important; font-weight: 600 !important; line-height: 1.2 !important; letter-spacing: 0 !important;
   white-space: nowrap !important; text-transform: none !important;
   border: 0 !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important;
-  color: var(--t3, #8293ae) !important; text-decoration: none !important;
+  color: var(--t3, #989898) !important; text-decoration: none !important;
 }
 html body nav.ms-dock > .ms-dock-link.active {
-  color: var(--gold, #00b4f8) !important; background: rgba(0, 180, 248, .14) !important;
+  color: var(--gold, #ec0c20) !important; background: rgba(236, 12, 32, .14) !important;
 }
 html body nav.ms-dock > .ms-dock-link svg { width: 20px !important; height: 20px !important; flex: 0 0 auto !important; }
 html body.has-ms-dock { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important; }

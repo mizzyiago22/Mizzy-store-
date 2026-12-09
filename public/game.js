@@ -255,7 +255,7 @@ function startSpaceShooter(battleCode, difficulty) {
         } else if (e.type === 'heavy') {
           e.shootTimer--;
           if (e.shootTimer <= 0) {
-            SH.enemyBullets.push({x:e.x,y:e.y+22,vx:0,vy:4*SH.diff.enemyDamageMult,w:6,h:13,color:'#a78bfa'});
+            SH.enemyBullets.push({x:e.x,y:e.y+22,vx:0,vy:4*SH.diff.enemyDamageMult,w:6,h:13,color:'#f98c96'});
             e.shootTimer = 70+Math.random()*50;
           }
         }
@@ -330,11 +330,11 @@ function startSpaceShooter(battleCode, difficulty) {
     else if (kind === 'rapid') { SH.weapon = 'rapid'; SH.weaponTimer = 600; playBeep(880,0.15,'sine',0.05); }
     else if (kind === 'shield') { SH.shieldActive = 480; playBeep(500,0.2,'sine',0.05); }
     else if (kind === 'heal') { SH.player.hp = Math.min(SH.player.maxHp, SH.player.hp+1); playBeep(740,0.2,'sine',0.05); }
-    spawnParticles(SH.player.x, SH.player.y, '#7ee8ff', 12);
+    spawnParticles(SH.player.x, SH.player.y, '#f9848f', 12);
   }
 
   function hitPlayer() {
-    if (SH.shieldActive > 0) { SH.shieldActive = Math.max(0, SH.shieldActive-120); SH.player.invuln = 30; spawnParticles(SH.player.x, SH.player.y, '#5cc8ff', 10); playBeep(300,0.1,'sine',0.04); return; }
+    if (SH.shieldActive > 0) { SH.shieldActive = Math.max(0, SH.shieldActive-120); SH.player.invuln = 30; spawnParticles(SH.player.x, SH.player.y, '#f76471', 10); playBeep(300,0.1,'sine',0.04); return; }
     SH.player.hp--; SH.player.invuln = 60; SH.shake = Math.min(SH.shake+8, 16); SH.combo = 0;
     spawnParticles(SH.player.x, SH.player.y, '#ff4757', 14);
     playBeep(140,0.2,'sawtooth',0.06);
@@ -354,7 +354,7 @@ function startSpaceShooter(battleCode, difficulty) {
     ctx.save();
     if (SH.shake > 0) ctx.translate((Math.random()-0.5)*SH.shake, (Math.random()-0.5)*SH.shake);
 
-    ctx.fillStyle = '#04040a'; ctx.fillRect(-20,-20,W+40,Hc+40);
+    ctx.fillStyle = '#070707'; ctx.fillRect(-20,-20,W+40,Hc+40);
 
     // nebula backdrop (soft glowing blobs for visual depth)
     SH.nebulae.forEach(n => {
@@ -377,7 +377,7 @@ function startSpaceShooter(battleCode, difficulty) {
     if (!(SH.player.invuln > 0 && Math.floor(SH.player.invuln/4)%2===0)) {
       if (SH.shieldActive > 0) {
         ctx.save(); ctx.translate(SH.player.x, SH.player.y);
-        ctx.strokeStyle = `rgba(92,200,255,${0.4+Math.sin(SH.elapsed*0.2)*0.2})`;
+        ctx.strokeStyle = `rgba(247,100,113,${0.4+Math.sin(SH.elapsed*0.2)*0.2})`;
         ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.arc(0,0,30,0,Math.PI*2); ctx.stroke();
         ctx.restore();
@@ -386,7 +386,7 @@ function startSpaceShooter(battleCode, difficulty) {
     }
 
     // bullets
-    ctx.fillStyle = SH.weapon==='rapid' ? '#ffd166' : '#7ee8ff';
+    ctx.fillStyle = SH.weapon==='rapid' ? '#ffd166' : '#f9848f';
     SH.bullets.forEach(b => { ctx.fillRect(b.x-b.w/2, b.y-b.h/2, b.w, b.h); });
     SH.enemyBullets.forEach(b => { ctx.fillStyle = b.color||'#ff4757'; ctx.beginPath(); ctx.arc(b.x,b.y,b.w/2,0,Math.PI*2); ctx.fill(); });
 
@@ -411,7 +411,7 @@ function startSpaceShooter(battleCode, difficulty) {
 
   function drawPowerup(p) {
     ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
-    const colors = { spread:'#7ee8ff', rapid:'#ffd166', shield:'#5cc8ff', heal:'#0b7cf5' };
+    const colors = { spread:'#f9848f', rapid:'#ffd166', shield:'#f76471', heal:'#f20e22' };
  const icons = { spread:'S', rapid:'R', shield:'D', heal:'H' };
     ctx.fillStyle = colors[p.kind];
     ctx.globalAlpha = 0.25;
@@ -428,21 +428,21 @@ function startSpaceShooter(battleCode, difficulty) {
     ctx.beginPath(); ctx.moveTo(0,-20); ctx.lineTo(16,16); ctx.lineTo(0,8); ctx.lineTo(-16,16); ctx.closePath(); ctx.fill();
     ctx.fillStyle = c2;
     ctx.beginPath(); ctx.moveTo(0,-14); ctx.lineTo(6,4); ctx.lineTo(-6,4); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = 'rgba(126,232,255,.8)';
+    ctx.fillStyle = 'rgba(249,132,143,.8)';
     ctx.fillRect(-4,14,8,6+Math.random()*6);
     ctx.restore();
   }
 
   function drawEnemy(e) {
     ctx.save(); ctx.translate(e.x,e.y);
-    const color = e.type==='elite' ? '#ffd166' : e.type==='heavy' ? '#a78bfa' : e.type==='zigzag' ? '#ff8a4c' : '#ff4757';
+    const color = e.type==='elite' ? '#ffd166' : e.type==='heavy' ? '#f98c96' : e.type==='zigzag' ? '#ff8a4c' : '#ff4757';
     if (e.type==='elite') {
       ctx.shadowColor = color; ctx.shadowBlur = 8 + Math.sin(e.glow)*4;
     }
     ctx.fillStyle = color;
     if (e.type==='heavy') {
       ctx.fillRect(-e.w/2,-e.h/2,e.w,e.h);
-      ctx.fillStyle='#1a1a2e'; ctx.fillRect(-e.w/2+8,-e.h/2+8,e.w-16,e.h-16);
+      ctx.fillStyle='#242424'; ctx.fillRect(-e.w/2+8,-e.h/2+8,e.w-16,e.h-16);
     } else if (e.type==='elite') {
       ctx.beginPath();
       for (let i=0;i<6;i++) { const a=(Math.PI*2/6)*i; const px=Math.cos(a)*e.w/2, py=Math.sin(a)*e.h/2; i===0?ctx.moveTo(px,py):ctx.lineTo(px,py); }
@@ -473,10 +473,10 @@ function startSpaceShooter(battleCode, difficulty) {
   }
 
   function drawHUD() {
-    ctx.textAlign = 'left'; ctx.font = '13px monospace'; ctx.fillStyle = '#8888a8';
+    ctx.textAlign = 'left'; ctx.font = '13px monospace'; ctx.fillStyle = '#989898';
     ctx.fillText('LV.' + SH.level + '  ·  WAVE ' + SH.wave + '  ·  ' + SH.diff.label.toUpperCase(), 14, 24);
     if (SH.combo > 1) { ctx.fillStyle = '#f5c518'; ctx.font = 'bold 13px monospace'; ctx.fillText('COMBO x' + Math.min(SH.combo,10), 14, 42); }
- if (SH.weapon !== 'single') { ctx.fillStyle = SH.weapon==='rapid'?'#ffd166':'#7ee8ff'; ctx.font='11px monospace'; ctx.fillText((SH.weapon==='rapid'?'RAPID FIRE':'SPREAD SHOT') + ' ' + Math.ceil(SH.weaponTimer/60)+'s', 14, Hc-14); }
+ if (SH.weapon !== 'single') { ctx.fillStyle = SH.weapon==='rapid'?'#ffd166':'#f9848f'; ctx.font='11px monospace'; ctx.fillText((SH.weapon==='rapid'?'RAPID FIRE':'SPREAD SHOT') + ' ' + Math.ceil(SH.weaponTimer/60)+'s', 14, Hc-14); }
     for (let i=0;i<SH.player.maxHp;i++) {
       ctx.fillStyle = i < SH.player.hp ? '#ff4757' : '#333';
       ctx.beginPath(); ctx.arc(W-20-i*24, 20, 8, 0, Math.PI*2); ctx.fill();
@@ -555,7 +555,7 @@ function startTurboRun(battleCode, difficulty) {
     while (blockedLanes.size < numObstacles) blockedLanes.add(Math.floor(Math.random()*LANES));
     blockedLanes.forEach(lane => {
       const type = Math.random() < 0.25 ? 'truck' : 'car';
-      TR.obstacles.push({lane, y:-100, w:type==='truck'?laneW*0.7:laneW*0.55, h:type==='truck'?100:64, type, color: type==='truck' ? '#a78bfa' : ['#ff4757','#5cc8ff','#ffd166'][Math.floor(Math.random()*3)]});
+      TR.obstacles.push({lane, y:-100, w:type==='truck'?laneW*0.7:laneW*0.55, h:type==='truck'?100:64, type, color: type==='truck' ? '#f98c96' : ['#ff4757','#f76471','#ffd166'][Math.floor(Math.random()*3)]});
     });
     // coins/nitro in open lanes sometimes
     for (let l=0;l<LANES;l++) {
@@ -607,7 +607,7 @@ function startTurboRun(battleCode, difficulty) {
     TR.nitroPads = TR.nitroPads.filter(o => {
       const ox = laneX(o.lane);
       if (Math.abs(o.y - TR.y) < 40 && Math.abs(ox-px) < 34) {
-        TR.nitro = Math.min(100, TR.nitro + 40); spawnParticles(ox, TR.y, '#5cc8ff', 14); playBeep(700,0.1,'sine',0.04);
+        TR.nitro = Math.min(100, TR.nitro + 40); spawnParticles(ox, TR.y, '#f76471', 14); playBeep(700,0.1,'sine',0.04);
         return false;
       }
       return true;
@@ -636,8 +636,8 @@ function startTurboRun(battleCode, difficulty) {
     if (TR.shake>0) ctx.translate((Math.random()-0.5)*TR.shake, (Math.random()-0.5)*TR.shake);
 
     // road
-    ctx.fillStyle = '#1a1a24'; ctx.fillRect(0,0,W,Hc);
-    ctx.fillStyle = '#232330'; ctx.fillRect(0,0,W,Hc);
+    ctx.fillStyle = '#1f1f1f'; ctx.fillRect(0,0,W,Hc);
+    ctx.fillStyle = '#2a2a2a'; ctx.fillRect(0,0,W,Hc);
     for (let l=1;l<LANES;l++) {
       ctx.strokeStyle = 'rgba(255,255,255,.15)'; ctx.lineWidth = 3; ctx.setLineDash([24,20]);
       ctx.lineDashOffset = -TR.roadOffset;
@@ -668,22 +668,22 @@ function startTurboRun(battleCode, difficulty) {
     // player car
     const px = laneX(TR.lane);
     ctx.save(); ctx.translate(px, TR.y);
-    if (TR.nitroActive>0) { ctx.fillStyle='rgba(92,200,255,.3)'; ctx.fillRect(-TR.w/2-4,20,TR.w+8,60); }
+    if (TR.nitroActive>0) { ctx.fillStyle='rgba(247,100,113,.3)'; ctx.fillRect(-TR.w/2-4,20,TR.w+8,60); }
     ctx.fillStyle = '#f5c518';
     roundRect(ctx, -TR.w/2, -TR.h/2, TR.w, TR.h, 10); ctx.fill();
-    ctx.fillStyle = '#1a1a24';
+    ctx.fillStyle = '#1f1f1f';
     roundRect(ctx, -TR.w/2+7, -TR.h/2+10, TR.w-14, TR.h*0.4, 5); ctx.fill();
-    ctx.fillStyle = TR.nitroActive>0 ? '#5cc8ff' : '#ff8a4c';
+    ctx.fillStyle = TR.nitroActive>0 ? '#f76471' : '#ff8a4c';
     ctx.fillRect(-8, TR.h/2-6, 16, 10+Math.random()*8);
     ctx.restore();
 
     ctx.restore();
 
     // HUD
-    ctx.textAlign='left'; ctx.font='13px monospace'; ctx.fillStyle='#8888a8';
+    ctx.textAlign='left'; ctx.font='13px monospace'; ctx.fillStyle='#989898';
     ctx.fillText('LV.' + TR.level + '  ·  SPEED ' + Math.round(TR.speed*10) + '  ·  ' + TR.diff.label.toUpperCase(), 14, 24);
     ctx.fillStyle='#333'; ctx.fillRect(W-160,14,140,14);
-    ctx.fillStyle= TR.nitro>=30 ? '#5cc8ff' : '#105092'; ctx.fillRect(W-160,14,140*(TR.nitro/100),14);
+    ctx.fillStyle= TR.nitro>=30 ? '#f76471' : '#92101c'; ctx.fillRect(W-160,14,140*(TR.nitro/100),14);
     ctx.strokeStyle='#555'; ctx.strokeRect(W-160,14,140,14);
     ctx.fillStyle='#fff'; ctx.font='10px monospace'; ctx.textAlign='center'; ctx.fillText('NITRO', W-90, 24);
 
@@ -851,13 +851,13 @@ function startBaseDefense(battleCode, difficulty) {
   }
 
   function draw() {
-    ctx.fillStyle = '#041322'; ctx.fillRect(0,0,W,Hc);
+    ctx.fillStyle = '#131313'; ctx.fillRect(0,0,W,Hc);
     // path
     ctx.fillStyle = '#2a2418'; ctx.fillRect(0, PATH_Y-24, W, 48);
     ctx.strokeStyle='rgba(255,255,255,.08)'; ctx.setLineDash([16,10]); ctx.beginPath(); ctx.moveTo(0,PATH_Y); ctx.lineTo(W,PATH_Y); ctx.stroke(); ctx.setLineDash([]);
 
     // base
-    ctx.fillStyle = '#5cc8ff';
+    ctx.fillStyle = '#f76471';
     roundRect(ctx, BASE_X-30, PATH_Y-40, 40, 80, 8); ctx.fill();
     ctx.fillStyle='#fff'; ctx.font='bold 16px sans-serif'; ctx.textAlign='center'; ctx.fillText('BASE', BASE_X-10, PATH_Y+8);
 
@@ -867,10 +867,10 @@ function startBaseDefense(battleCode, difficulty) {
       const t = BD.turrets.find(x=>x.slot===i);
       ctx.strokeStyle = 'rgba(255,255,255,.15)'; ctx.setLineDash([4,4]);
       ctx.beginPath(); ctx.arc(p.x,p.y,t?t.range:150,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = t ? '#a78bfa' : 'rgba(255,255,255,.08)';
+      ctx.fillStyle = t ? '#f98c96' : 'rgba(255,255,255,.08)';
       ctx.beginPath(); ctx.arc(p.x,p.y,22,0,Math.PI*2); ctx.fill();
       if (t) {
-        ctx.fillStyle='#1a1a2e'; ctx.font='11px monospace'; ctx.textAlign='center'; ctx.fillText('Lv'+t.level, p.x, p.y+4);
+        ctx.fillStyle='#242424'; ctx.font='11px monospace'; ctx.textAlign='center'; ctx.fillText('Lv'+t.level, p.x, p.y+4);
       } else {
         ctx.fillStyle='rgba(255,255,255,.4)'; ctx.font='18px sans-serif'; ctx.textAlign='center'; ctx.fillText('+', p.x, p.y+6);
       }
@@ -878,7 +878,7 @@ function startBaseDefense(battleCode, difficulty) {
 
     // enemies
     BD.enemies.forEach(e => {
-      ctx.fillStyle = e.type==='boss' ? '#ff4757' : e.type==='tank' ? '#a78bfa' : '#ff8a4c';
+      ctx.fillStyle = e.type==='boss' ? '#ff4757' : e.type==='tank' ? '#f98c96' : '#ff8a4c';
       const size = e.type==='boss'?26:e.type==='tank'?20:14;
       ctx.beginPath(); ctx.arc(e.x, e.y, size, 0, Math.PI*2); ctx.fill();
       ctx.fillStyle='#333'; ctx.fillRect(e.x-16, e.y-size-12, 32, 4);
@@ -886,7 +886,7 @@ function startBaseDefense(battleCode, difficulty) {
     });
 
     // bullets
-    ctx.fillStyle = '#7ee8ff';
+    ctx.fillStyle = '#f9848f';
     BD.bullets.forEach(b => { ctx.beginPath(); ctx.arc(b.x,b.y,3,0,Math.PI*2); ctx.fill(); });
 
     // particles
@@ -897,7 +897,7 @@ function startBaseDefense(battleCode, difficulty) {
     ctx.textAlign='left'; ctx.font='13px monospace';
  ctx.fillStyle='#f5c518'; ctx.fillText(' '+BD.gold, 14, 24);
     ctx.fillStyle='#ff4757'; ctx.fillText('HP '+BD.baseHp+'/'+BD.baseMaxHp, 14, 42);
-    ctx.fillStyle='#8888a8'; ctx.textAlign='right';
+    ctx.fillStyle='#989898'; ctx.textAlign='right';
     ctx.fillText('LV.'+BD.level+'  ·  '+(BD.waveActive ? 'WAVE '+BD.wave : 'Next wave in '+Math.ceil(BD.waveTimer/60)+'s') + '  ·  ' + BD.diff.label.toUpperCase(), W-14, 24);
     if (flashTimer>0) { ctx.fillStyle='#ff4757'; ctx.font='14px monospace'; ctx.textAlign='center'; ctx.fillText(flashText, W/2, 40); }
 

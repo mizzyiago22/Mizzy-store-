@@ -10,12 +10,12 @@
   var css = document.createElement('style');
   css.id = 'mys-loading-dots-css';
   css.textContent =
-    '.kd-load{display:inline-flex;align-items:center;gap:2px;font-weight:700;color:var(--t2,#9ca3af)}' +
+    '.kd-load{display:inline-flex;align-items:center;gap:2px;font-weight:700;color:var(--t2,#a6a6a6)}' +
     '.kd-dots{display:inline-flex;align-items:center;gap:4px;margin-left:6px}' +
-    '.kd-dots i{display:block;width:7px;height:7px;border-radius:50%;background:#18a0fb;animation:kdBounce 1.1s infinite ease-in-out both}' +
+    '.kd-dots i{display:block;width:7px;height:7px;border-radius:50%;background:#f32033;animation:kdBounce 1.1s infinite ease-in-out both}' +
     '.kd-dots i:nth-child(2){animation-delay:.16s}.kd-dots i:nth-child(3){animation-delay:.32s}' +
     '@keyframes kdBounce{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-6px);opacity:1}}' +
-    '.kd-row{display:flex;align-items:center;gap:2px;margin:8px 2px 2px;font-size:13px;font-weight:700;color:#18a0fb}' +
+    '.kd-row{display:flex;align-items:center;gap:2px;margin:8px 2px 2px;font-size:13px;font-weight:700;color:#f32033}' +
     '@media (prefers-reduced-motion:reduce){.kd-dots i{animation:none;opacity:.8}}';
   (document.head || document.documentElement).appendChild(css);
 

@@ -1,23 +1,23 @@
 /* ═══ NEXA SUITE — theme: blue accent on navy (dark default) + light option ═══
    Palette ported from the Mizzlesale site. Loaded last on every page.          */
 :root,html[data-theme="dark"]{
-  --ms-accent:#00b4f8; --ms-accent2:#0084d6; --ms-accent3:#a9eaff; --ms-soft:rgba(0,180,248,.14);
-  --ms-on-accent:#04121a;
-  --ms-bg:#0b0f19; --ms-bg2:#101827; --ms-bg3:#172237; --ms-bg4:#1c2a40;
-  --ms-card:#131b2e; --ms-card2:#19253a; --ms-border:#29394f; --ms-border2:#35475e;
-  --ms-t1:#f0f6fc; --ms-t2:#a6b5cb; --ms-t3:#8293ae; --ms-err:#f87171;
-  --ms-sh:0 12px 32px rgba(2,12,28,.22); --ms-sh2:0 4px 16px rgba(2,12,28,.12);
-  --ms-overlay:rgba(2,8,20,.62); --ms-nav:rgba(11,15,25,.94);
+  --ms-accent:#ec0c20; --ms-accent2:#cb0b1c; --ms-accent3:#fbadb4; --ms-soft:rgba(236,12,32,.14);
+  --ms-on-accent:#0f0f0f;
+  --ms-bg:#121212; --ms-bg2:#1c1c1c; --ms-bg3:#272727; --ms-bg4:#2e2e2e;
+  --ms-card:#202020; --ms-card2:#2a2a2a; --ms-border:#3c3c3c; --ms-border2:#4a4a4a;
+  --ms-t1:#f6f6f6; --ms-t2:#b8b8b8; --ms-t3:#989898; --ms-err:#f87171;
+  --ms-sh:0 12px 32px rgba(15,15,15,.22); --ms-sh2:0 4px 16px rgba(15,15,15,.12);
+  --ms-overlay:rgba(11,11,11,.62); --ms-nav:rgba(18,18,18,.94);
   color-scheme:dark;
 }
 html[data-theme="light"]{
-  --ms-accent:#0084d6; --ms-accent2:#0066ae; --ms-accent3:#d0f2fe; --ms-soft:rgba(0,132,214,.10);
+  --ms-accent:#cb0b1c; --ms-accent2:#a50917; --ms-accent3:#e8e6e6; --ms-soft:rgba(203,11,28,.10);
   --ms-on-accent:#ffffff;
-  --ms-bg:#f4f8fc; --ms-bg2:#ffffff; --ms-bg3:#edf5fb; --ms-bg4:#e6f0f8;
-  --ms-card:#ffffff; --ms-card2:#f5faff; --ms-border:#dce8f2; --ms-border2:#c8dbea;
-  --ms-t1:#0e1726; --ms-t2:#536680; --ms-t3:#657c96; --ms-err:#d92d3f;
-  --ms-sh:0 12px 32px rgba(24,70,110,.08); --ms-sh2:0 3px 12px rgba(24,70,110,.06);
-  --ms-overlay:rgba(14,23,38,.45); --ms-nav:rgba(255,255,255,.94);
+  --ms-bg:#f8f8f8; --ms-bg2:#ffffff; --ms-bg3:#f4f4f4; --ms-bg4:#f0eeee;
+  --ms-card:#ffffff; --ms-card2:#fafafa; --ms-border:#e8e6e6; --ms-border2:#dbd7d7;
+  --ms-t1:#1a1a1a; --ms-t2:#6a6a6a; --ms-t3:#7e7e7e; --ms-err:#d92d3f;
+  --ms-sh:0 12px 32px rgba(67,67,67,.08); --ms-sh2:0 3px 12px rgba(67,67,67,.06);
+  --ms-overlay:rgba(26,26,26,.45); --ms-nav:rgba(255,255,255,.94);
   color-scheme:light;
 }
 /* push the palette into every variable name the site's older CSS/JS uses */
@@ -96,7 +96,7 @@ a{color:var(--ms-accent)}
 
 /* overlays */
 .mys-gate{background:var(--ms-overlay) !important}
-::selection{background:var(--ms-accent3);color:#0e1726}
+::selection{background:var(--ms-accent3);color:#1a1a1a}
 h1,h2,h3,h4,.sec-title,p,.hero-p,.sub,.desc{text-shadow:none !important}
 .wrap>a:first-child{color:var(--ms-accent) !important;background:var(--ms-soft) !important}
 
@@ -142,7 +142,7 @@ html body .dsh-card *:not(svg):not(path):not(.dsh-svc-icon):not(.dsh-promo-btn):
 html body .dsh-card h1,html body .dsh-card h2,html body .dsh-card h3,html body .dsh-svc-item span,html body .dsh-header *{color:var(--ms-t1)}
 html body .dsh-svc-icon{background:var(--ms-soft) !important;color:var(--ms-accent) !important}
 html body .dsh-svc-icon svg{color:var(--ms-accent) !important;stroke:currentColor}
-html body .dsh-promo-btn{background:#fff !important;color:#0066ae !important}
+html body .dsh-promo-btn{background:#fff !important;color:#a50917 !important}
 html body .dsh-toast{background:var(--ms-card2) !important;color:var(--ms-t1) !important}
 html body button.bt-item,html body button.dsh-nav-item,html body button.mys-menu-trigger,html body button.toggle,html body button.gbtn,html body button.bal-refresh{background:var(--ms-card) !important;border-color:var(--ms-border) !important;color:var(--ms-t2) !important}
 html body button.bt-item.active,html body button.bt-item.on,html body button.dsh-nav-item.active,html body button.dsh-nav-item.on{background:var(--ms-accent) !important;color:var(--ms-on-accent) !important}

@@ -45,13 +45,13 @@
   var css = document.createElement('style');
   css.textContent =
     '#msDock{position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:9100;display:flex;flex-direction:column;align-items:flex-end;gap:10px}' +
-    '#msDock .msd-toggle{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#2f7bf6,#1f5fd1);border:none;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .15s}' +
+    '#msDock .msd-toggle{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#f43142,#d21e2e);border:none;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .15s}' +
     '#msDock .msd-toggle:hover{transform:scale(1.06)}' +
     '#msDock .msd-menu{display:none;flex-direction:column;gap:8px;align-items:flex-end;margin-bottom:4px}' +
     '#msDock.open .msd-menu{display:flex}' +
-    '#msDock .msd-item{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:24px;font:700 13.5px/1.2 inherit;font-family:inherit;text-decoration:none;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3);background:#1a1a2b;color:#eeeef5;border:1px solid #2e2e42;transition:transform .15s}' +
-    '#msDock .msd-item:hover{transform:translateX(-2px);border-color:#2f7bf6}' +
-    '#msDock .msd-primary{background:#25D366;color:#0a0a14;border-color:transparent}' +
+    '#msDock .msd-item{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:24px;font:700 13.5px/1.2 inherit;font-family:inherit;text-decoration:none;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3);background:#232323;color:#f2f2f2;border:1px solid #383838;transition:transform .15s}' +
+    '#msDock .msd-item:hover{transform:translateX(-2px);border-color:#f43142}' +
+    '#msDock .msd-primary{background:#25D366;color:#0f0f0f;border-color:transparent}' +
     '#msDock .msd-tgp{background:#229ed9;color:#fff;border-color:transparent}';
   document.head.appendChild(css);
 

@@ -12,7 +12,7 @@
     ok: { bg: '#e8f8ef', bd: '#2ecc71', fg: '#116b3a', dot: '#2ecc71' },
     err: { bg: '#fdecea', bd: '#e74c3c', fg: '#8e1f14', dot: '#e74c3c' },
     warn: { bg: '#fff6e0', bd: '#f5a623', fg: '#7a4b00', dot: '#f5a623' },
-    info: { bg: '#eaf2fe', bd: '#4a90e2', fg: '#17407a', dot: '#4a90e2' }
+    info: { bg: '#f4f4f4', bd: '#e54755', fg: '#7f121c', dot: '#e54755' }
   };
 
   var css = document.createElement('style');
@@ -23,13 +23,13 @@
     '.mz-ico{flex:0 0 auto;width:26px;height:26px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}' +
     '.mz-txt{flex:1;min-width:0;word-wrap:break-word}.mz-txt b{display:block;margin-bottom:2px;font-size:14.5px}' +
     '.mz-x{flex:0 0 auto;background:none;border:0;color:inherit;opacity:.55;font-size:20px;line-height:1;cursor:pointer;padding:0 2px}.mz-x:hover{opacity:1}' +
-    '.mz-ov{position:fixed;inset:0;z-index:100001;background:rgba(10,12,20,.55);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .2s}' +
+    '.mz-ov{position:fixed;inset:0;z-index:100001;background:rgba(15,15,15,.55);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .2s}' +
     '.mz-ov.show{opacity:1}' +
-    '.mz-dlg{width:100%;max-width:400px;background:var(--card,#fff);color:var(--t1,#1a1d29);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);transform:translateY(14px) scale(.97);transition:transform .2s}' +
+    '.mz-dlg{width:100%;max-width:400px;background:var(--card,#fff);color:var(--t1,#222222);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);transform:translateY(14px) scale(.97);transition:transform .2s}' +
     '.mz-ov.show .mz-dlg{transform:none}' +
     '.mz-dh{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid}' +
     '.mz-dh b{font-size:16px}' +
-    '.mz-db{padding:16px 18px;font-size:14.5px;line-height:1.55;color:var(--t2,#4a4f63);white-space:pre-line}' +
+    '.mz-db{padding:16px 18px;font-size:14.5px;line-height:1.55;color:var(--t2,#565656);white-space:pre-line}' +
     '.mz-df{display:flex;gap:10px;padding:0 18px 18px}' +
     '.mz-df button{flex:1;padding:12px 10px;border-radius:12px;border:1px solid rgba(128,128,128,.35);font:600 14px system-ui,sans-serif;cursor:pointer;background:transparent;color:inherit}' +
     '.mz-df button.mz-go{border:0;color:#fff}';

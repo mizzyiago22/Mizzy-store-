@@ -1,55 +1,55 @@
 /* Nexa Suite | shared customer-page design. Dashboard palette is the source of truth.
    This is deliberately loaded after older page styles; original page logic is unchanged. */
 :root {
-  --gold: #00b4f8;
-  --gold2: #0084d6;
-  --gold3: #a9eaff;
-  --accent: #00b4f8;
-  --blue: #00b4f8;
-  --bg: #0b0f19;
-  --bg2: #101827;
-  --bg3: #172237;
-  --bg4: #1c2a40;
-  --card: #131b2e;
-  --card2: #19253a;
-  --border: #29394f;
-  --border2: #35475e;
-  --t1: #f0f6fc;
-  --t2: #a6b5cb;
-  --t3: #8293ae;
+  --gold: #ec0c20;
+  --gold2: #cb0b1c;
+  --gold3: #fbadb4;
+  --accent: #ec0c20;
+  --blue: #ec0c20;
+  --bg: #121212;
+  --bg2: #1c1c1c;
+  --bg3: #272727;
+  --bg4: #2e2e2e;
+  --card: #202020;
+  --card2: #2a2a2a;
+  --border: #3c3c3c;
+  --border2: #4a4a4a;
+  --t1: #f6f6f6;
+  --t2: #b8b8b8;
+  --t3: #989898;
   --r8: 8px;
   --r12: 8px;
   --r16: 8px;
   --r24: 8px;
-  --sh: 0 12px 32px rgba(2, 12, 28, .22);
-  --sh2: 0 4px 16px rgba(2, 12, 28, .12);
-  --market-accent: #00b4f8;
+  --sh: 0 12px 32px rgba(15, 15, 15, .22);
+  --sh2: 0 4px 16px rgba(15, 15, 15, .12);
+  --market-accent: #ec0c20;
   --kls-r-lg: 8px;
   --kls-r-md: 8px;
   --app-radius: 8px;
 }
 html[data-theme="light"] {
-  --gold: #0084d6;
-  --gold2: #0066ae;
-  --gold3: #d0f2fe;
-  --accent: #0084d6;
-  --blue: #0084d6;
-  --bg: #f4f8fc;
+  --gold: #cb0b1c;
+  --gold2: #a50917;
+  --gold3: #e8e6e6;
+  --accent: #cb0b1c;
+  --blue: #cb0b1c;
+  --bg: #f8f8f8;
   --bg2: #ffffff;
-  --bg3: #edf5fb;
-  --bg4: #e6f0f8;
+  --bg3: #f4f4f4;
+  --bg4: #f0eeee;
   --card: #ffffff;
-  --card2: #f5faff;
-  --border: #dce8f2;
-  --border2: #c8dbea;
-  --t1: #0e1726;
-  --t2: #536680;
-  --t3: #657c96;
-  --sh: 0 12px 32px rgba(24, 70, 110, .08);
-  --sh2: 0 3px 12px rgba(24, 70, 110, .06);
+  --card2: #fafafa;
+  --border: #e8e6e6;
+  --border2: #dbd7d7;
+  --t1: #1a1a1a;
+  --t2: #6a6a6a;
+  --t3: #7e7e7e;
+  --sh: 0 12px 32px rgba(67, 67, 67, .08);
+  --sh2: 0 3px 12px rgba(67, 67, 67, .06);
 }
 /* The optional accessibility theme remains neutral, while keeping its blue actions. */
-html[data-theme="off"] { --gold: #0084d6; --gold2: #0066ae; --accent: #0084d6; }
+html[data-theme="off"] { --gold: #cb0b1c; --gold2: #a50917; --accent: #cb0b1c; }
 html { font-size: 11px; }
 @media (max-width: 420px) { html { font-size: 11px; } }
 @media (min-width: 1100px) { html { font-size: 11px; } }
@@ -60,7 +60,7 @@ p { overflow-wrap: break-word; }
 html[data-theme="light"] .navbar, html[data-theme="off"] .navbar { background: color-mix(in srgb, var(--card) 94%, transparent); }
 .nav-inner { max-width: 1200px; }
 .brand-ksl { color: var(--gold); letter-spacing: 0; }
-.brand-icon, .dbfl-crown-svg { background: linear-gradient(135deg, #00d2ff, #0084d6); box-shadow: 0 4px 16px rgba(0, 180, 248, .22); }
+.brand-icon, .dbfl-crown-svg { background: linear-gradient(135deg, #f20d21, #cb0b1c); box-shadow: 0 4px 16px rgba(236, 12, 32, .22); }
 .nav-link, .bottom-tabbar a { transition: background-color .16s, color .16s; }
 .nav-link:hover, .nav-link.active { color: var(--gold); background: var(--bg3); }
 .page.active, .app-page, main:not(#app) { max-width: 1200px; }
@@ -74,7 +74,7 @@ html[data-theme="light"] .navbar, html[data-theme="off"] .navbar { background: c
 }
 :where(.card,.prod-card,.product-card,.app-tiles a,.dep-method-card,.mkt-toolbar,.kls-card,.stat-card,.setting-card,.panel,.modal-box) { background-color: var(--card); }
 :where(.card,.prod-card,.product-card,.app-tiles a,.dep-method-card,.mkt-toolbar,.kls-card,.stat-card,.setting-card,.panel) { transition: border-color .18s, box-shadow .18s, transform .18s; }
-:where(.prod-card,.product-card,.app-tiles a,.dep-method-card):hover { border-color: var(--gold); box-shadow: 0 8px 24px rgba(0, 132, 214, .14); }
+:where(.prod-card,.product-card,.app-tiles a,.dep-method-card):hover { border-color: var(--gold); box-shadow: 0 8px 24px rgba(203, 11, 28, .14); }
 :where(button,.btn,.btn-primary,.btn-gold,.mkt-chip,.kls-btn) { font-family: inherit; letter-spacing: 0; }
 :where(.btn-primary,.btn-gold,.kls-btn-primary,.prod-select-btn) { background: var(--gold); color: #fff; border-color: var(--gold); border-radius: 8px; font-weight: 700; }
 :where(.btn-primary,.btn-gold,.kls-btn-primary,.prod-select-btn):hover { background: var(--gold2); border-color: var(--gold2); color: #fff; }

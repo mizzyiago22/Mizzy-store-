@@ -105,12 +105,12 @@
     <div id="vaAccountCard" style="display:none">
 
       <!-- WALLET BALANCE ON VA SCREEN -->
-      <div style="background:linear-gradient(135deg,rgba(11,124,245,.14),rgba(124,58,237,.1));border:1px solid rgba(11,124,245,.25);border-radius:12px;padding:14px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">
+      <div style="background:linear-gradient(135deg,rgba(242,14,34,.14),rgba(124,58,237,.1));border:1px solid rgba(242,14,34,.25);border-radius:12px;padding:14px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">
         <div>
           <div style="font-size:.72rem;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Wallet Balance</div>
           <div style="font-size:1.3rem;font-weight:800;color:var(--t1)"><span id="vaWalletBal">₦0.00</span></div>
         </div>
-        <button onclick="refreshBalance()" style="background:rgba(11,124,245,.15);border:1px solid rgba(11,124,245,.3);color:var(--accent);border-radius:8px;padding:6px 12px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit">↻ Refresh</button>
+        <button onclick="refreshBalance()" style="background:rgba(242,14,34,.15);border:1px solid rgba(242,14,34,.3);color:var(--accent);border-radius:8px;padding:6px 12px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit">↻ Refresh</button>
       </div>
 
       <!-- AUTO-CONFIRMATION BANNER — shown instantly when VA payment detected (once per deposit) -->
@@ -303,12 +303,12 @@
     <!-- Step 1: Amount -->
     <div id="depPlAmountStep">
       <!-- WALLET BALANCE ON PL SCREEN -->
-      <div style="background:linear-gradient(135deg,rgba(11,124,245,.14),rgba(124,58,237,.1));border:1px solid rgba(11,124,245,.25);border-radius:12px;padding:14px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">
+      <div style="background:linear-gradient(135deg,rgba(242,14,34,.14),rgba(124,58,237,.1));border:1px solid rgba(242,14,34,.25);border-radius:12px;padding:14px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">
         <div>
           <div style="font-size:.72rem;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Wallet Balance</div>
           <div style="font-size:1.3rem;font-weight:800;color:var(--t1)"><span id="plWalletBal">₦0.00</span></div>
         </div>
-        <button onclick="refreshBalance()" style="background:rgba(11,124,245,.15);border:1px solid rgba(11,124,245,.3);color:var(--accent);border-radius:8px;padding:6px 12px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit">↻ Refresh</button>
+        <button onclick="refreshBalance()" style="background:rgba(242,14,34,.15);border:1px solid rgba(242,14,34,.3);color:var(--accent);border-radius:8px;padding:6px 12px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit">↻ Refresh</button>
       </div>
 
       <div class="dep-hero-section">
@@ -421,9 +421,9 @@
 }
 .dep-chip {
   display: inline-block;
-  background: rgba(11,124,245,.12);
+  background: rgba(242,14,34,.12);
   color: var(--accent);
-  border: 1px solid rgba(11,124,245,.25);
+  border: 1px solid rgba(242,14,34,.25);
   border-radius: 20px;
   padding: 4px 14px;
   font-size: .78rem;
@@ -461,7 +461,7 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-.dep-method-card:hover { border-color: var(--accent); background: rgba(11,124,245,.06); }
+.dep-method-card:hover { border-color: var(--accent); background: rgba(242,14,34,.06); }
 .dep-method-card:active { transform: scale(.985); }
 .dep-method-card.dep-disabled {
   opacity: .42;
@@ -474,8 +474,8 @@
 .dmc-sub { font-size:.78rem; color:var(--t2); }
 .dmc-right { display:flex; align-items:center; gap:10px; flex-shrink:0; pointer-events:none; }
 .dmc-badge { padding:4px 10px; border-radius:20px; font-size:.72rem; font-weight:700; }
-.dmc-badge-green { background:rgba(0,104,212,.1); color:var(--green); border:1px solid rgba(0,104,212,.25); }
-.dmc-badge-blue  { background:rgba(11,124,245,.1); color:var(--accent); border:1px solid rgba(11,124,245,.25); }
+.dmc-badge-green { background:rgba(201,11,28,.1); color:var(--green); border:1px solid rgba(201,11,28,.25); }
+.dmc-badge-blue  { background:rgba(242,14,34,.1); color:var(--accent); border:1px solid rgba(242,14,34,.25); }
 .dmc-badge-red   { background:rgba(255,71,87,.1); color:#ff6b7a; border:1px solid rgba(255,71,87,.25); }
 .dmc-arrow { font-size:1.4rem; color:var(--t2); }
 
@@ -484,7 +484,7 @@
   position: sticky; top:0; z-index:40;
   display:flex; align-items:center; justify-content:space-between;
   padding:12px 16px; gap:10px;
-  background:var(--ms-nav, rgba(11,15,25,.94));
+  background:var(--ms-nav, rgba(18,18,18,.94));
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
 }
@@ -510,7 +510,7 @@
   box-shadow: 0 4px 24px rgba(0,0,0,.2);
 }
 .va-bank-header {
-  background: linear-gradient(135deg,#0b7cf5 0%,#7c3aed 100%);
+  background: linear-gradient(135deg,#f20e22 0%,#7c3aed 100%);
   padding:18px 20px; display:flex; align-items:center;
   justify-content:space-between; gap:12px;
 }
@@ -518,20 +518,20 @@
 .va-bank-logo { font-size:1.8rem; }
 .va-bank-name { font-size:1rem; font-weight:800; color:#ffffff; }
 .va-bank-type { font-size:.72rem; color:rgba(255,255,255,.88); margin-top:2px; }
-.va-status-pill { background:rgba(0,125,255,.2); border:1px solid rgba(0,125,255,.4); color:#ffffff; padding:4px 12px; border-radius:20px; font-size:.72rem; font-weight:700; white-space:nowrap; }
+.va-status-pill { background:rgba(242,13,33,.2); border:1px solid rgba(242,13,33,.4); color:#ffffff; padding:4px 12px; border-radius:20px; font-size:.72rem; font-weight:700; white-space:nowrap; }
 .va-bank-body { padding:18px 20px; display:flex; flex-direction:column; gap:16px; }
 .va-field-label { font-size:.7rem; font-weight:700; color:var(--t2); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
 .va-field-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .va-field-val { font-size:.95rem; font-weight:700; color:var(--t1); word-break:break-all; }
 .va-acct-num { font-size:1.4rem; letter-spacing:.18em; font-family:'JetBrains Mono','Courier New',monospace; }
 .va-copy-btn {
-  background:rgba(11,124,245,.12); border:1px solid rgba(11,124,245,.3);
+  background:rgba(242,14,34,.12); border:1px solid rgba(242,14,34,.3);
   color:var(--accent); border-radius:9px; padding:7px 14px;
   font-size:.78rem; font-weight:700; cursor:pointer; font-family:inherit;
   white-space:nowrap; flex-shrink:0; transition:all .15s;
 }
-.va-copy-btn:hover { background:rgba(11,124,245,.22); }
-.va-copy-btn.copied { background:rgba(0,104,212,.12); border-color:rgba(0,104,212,.3); color:var(--green); }
+.va-copy-btn:hover { background:rgba(242,14,34,.22); }
+.va-copy-btn.copied { background:rgba(201,11,28,.12); border-color:rgba(201,11,28,.3); color:var(--green); }
 
 /* Fee box */
 .va-fee-box { background:var(--card2); margin:0 20px 20px; border-radius:12px; padding:14px 16px; border:1px solid rgba(255,199,0,.2); }
@@ -546,8 +546,8 @@
 /* VA badges */
 .va-badge-row { display:flex; flex-wrap:wrap; gap:6px; padding:0 20px 20px; }
 .va-badge { padding:4px 11px; border-radius:20px; font-size:.72rem; font-weight:700; border:1px solid; }
-.va-badge-green { background:rgba(0,104,212,.1); border-color:rgba(0,104,212,.3); color:var(--green); }
-.va-badge-blue  { background:rgba(11,124,245,.1); border-color:rgba(11,124,245,.3); color:var(--accent); }
+.va-badge-green { background:rgba(201,11,28,.1); border-color:rgba(201,11,28,.3); color:var(--green); }
+.va-badge-blue  { background:rgba(242,14,34,.1); border-color:rgba(242,14,34,.3); color:var(--accent); }
 .va-badge-gray  { background:var(--card2); border-color:var(--border2); color:var(--t2); }
 
 /* Generate card */
@@ -581,12 +581,12 @@
   cursor:pointer; font-family:inherit; transition:all .15s;
 }
 .dep-quick-amounts button:hover, .dep-quick-amounts button.active {
-  background:rgba(11,124,245,.15); border-color:var(--accent); color:var(--accent);
+  background:rgba(242,14,34,.15); border-color:var(--accent); color:var(--accent);
 }
 
 /* Fee preview */
 .pl-fee-preview {
-  background:rgba(0,104,212,.06); border:1px solid rgba(0,104,212,.2);
+  background:rgba(201,11,28,.06); border:1px solid rgba(201,11,28,.2);
   border-radius:10px; padding:10px 14px; font-size:.84rem; color:var(--t2);
   margin-bottom:14px; line-height:1.6;
 }
@@ -604,7 +604,7 @@
 }
 .dcb-row:last-child { border-bottom:none; }
 .dcb-row b { color:var(--t1); font-size:.95rem; }
-.dcb-total { background:rgba(0,104,212,.04); }
+.dcb-total { background:rgba(201,11,28,.04); }
 .dcb-total b { font-size:1.05rem; font-weight:800; }
 
 /* Back link under confirm */
@@ -624,7 +624,7 @@
 .how-toggle-btn { background:none; border:1px solid var(--border2); color:var(--t2); border-radius:8px; padding:5px 11px; font-size:.75rem; cursor:pointer; font-family:inherit; }
 .how-steps { display:flex; flex-direction:column; gap:12px; margin-top:14px; }
 .how-step { display:flex; gap:12px; align-items:flex-start; font-size:.84rem; color:var(--t2); line-height:1.55; }
-.step-n { width:24px; height:24px; border-radius:50%; background:linear-gradient(135deg,var(--accent,#0b7cf5),#7c3aed); color:#fff; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+.step-n { width:24px; height:24px; border-radius:50%; background:linear-gradient(135deg,var(--accent,#f20e22),#7c3aed); color:#fff; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
 .how-warning { background:rgba(255,199,0,.08); border:1px solid rgba(255,199,0,.2); border-radius:9px; padding:10px 14px; font-size:.8rem; color:#ffc700; margin-top:14px; line-height:1.55; }
 
 /* Unavailable note */
@@ -642,14 +642,14 @@
 /* ── NEW CLICKABLE PRIMARY METHOD CARD ─────────────────────── */
 .dmc-primary-action {
   border-color: var(--accent);
-  background: linear-gradient(135deg, rgba(11,124,245,.08) 0%, rgba(124,58,237,.06) 100%);
+  background: linear-gradient(135deg, rgba(242,14,34,.08) 0%, rgba(124,58,237,.06) 100%);
   position: relative;
   overflow: hidden;
 }
 .dmc-primary-action::before {
   content: '';
   position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(11,124,245,.12), rgba(124,58,237,.08));
+  background: linear-gradient(135deg, rgba(242,14,34,.12), rgba(124,58,237,.08));
   opacity: 0;
   transition: opacity .18s;
 }
@@ -662,8 +662,8 @@
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
 }
-.dmc-icon-bank { background: linear-gradient(135deg,#0b7cf5,#7c3aed); color: #fff; }
-.dmc-icon-link { background: rgba(11,124,245,.12); color: var(--accent); border: 1px solid rgba(11,124,245,.25); }
+.dmc-icon-bank { background: linear-gradient(135deg,#f20e22,#7c3aed); color: #fff; }
+.dmc-icon-link { background: rgba(242,14,34,.12); color: var(--accent); border: 1px solid rgba(242,14,34,.25); }
 
 /* Arrow button style (replaces › text) */
 .dmc-arrow-btn {
@@ -671,17 +671,17 @@
   background: var(--accent); color: #fff;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 10px rgba(11,124,245,.35);
+  box-shadow: 0 2px 10px rgba(242,14,34,.35);
 }
 
 /* VA hero with SVG icon */
 .dep-hero-icon-svg {
   width: 72px; height: 72px; border-radius: 20px;
-  background: linear-gradient(135deg,#0b7cf5,#7c3aed);
+  background: linear-gradient(135deg,#f20e22,#7c3aed);
   display: flex; align-items: center; justify-content: center;
   margin: 0 auto 14px; color: #fff;
 }
-.dep-hero-icon-svg.dep-hero-icon-green { background: linear-gradient(135deg,#0b7cf5,#054c96); }
+.dep-hero-icon-svg.dep-hero-icon-green { background: linear-gradient(135deg,#f20e22,#930814); }
 .dep-hero-icon-svg.dep-hero-icon-gray  { background: var(--card2); color: var(--t2); border: 1px solid var(--border2); }
 
 /* Bank logo SVG */
@@ -695,7 +695,7 @@
 /* Active dot on status pill */
 .va-active-dot {
   display: inline-block; width: 7px; height: 7px; border-radius: 50%;
-  background: #007dff; box-shadow: 0 0 6px #007dff;
+  background: #f20d21; box-shadow: 0 0 6px #f20d21;
   margin-right: 5px; animation: pulse 1.4s ease-in-out infinite;
   vertical-align: middle;
 }
@@ -703,32 +703,32 @@
 /* Confirm banner (replaces inline style block) */
 .va-confirm-banner {
   display: flex; align-items: flex-start; gap: 12px;
-  background: rgba(24,160,251,.1);
-  border: 1.5px solid rgba(24,160,251,.4);
+  background: rgba(243,32,51,.1);
+  border: 1.5px solid rgba(243,32,51,.4);
   border-radius: 12px; padding: 14px 16px;
   margin-bottom: 14px; animation: fadein .4s;
 }
 .va-confirm-icon {
   width: 36px; height: 36px; border-radius: 50%;
-  background: rgba(24,160,251,.2); flex-shrink: 0;
+  background: rgba(243,32,51,.2); flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  color: #18a0fb;
+  color: #f32033;
 }
-.va-confirm-title { font-size: .95rem; font-weight: 800; color: #18a0fb; margin-bottom: 2px; }
-.va-confirm-sub   { font-size: .82rem; color: rgba(24,160,251,.8); }
+.va-confirm-title { font-size: .95rem; font-weight: 800; color: #f32033; margin-bottom: 2px; }
+.va-confirm-sub   { font-size: .82rem; color: rgba(243,32,51,.8); }
 
 /* Live monitoring strip */
 .va-live-strip {
   display: flex; align-items: center; gap: 8px;
   padding: 8px 14px;
-  background: rgba(0,125,255,.04);
-  border: 1px solid rgba(0,125,255,.12);
+  background: rgba(242,13,33,.04);
+  border: 1px solid rgba(242,13,33,.12);
   border-radius: 8px; margin-bottom: 12px;
   font-size: .78rem; color: var(--t2);
 }
 .va-live-dot {
   width: 8px; height: 8px; border-radius: 50%;
-  background: #18a0fb; box-shadow: 0 0 6px #18a0fb;
+  background: #f32033; box-shadow: 0 0 6px #f32033;
   animation: pulse 1.2s ease-in-out infinite; flex-shrink: 0;
 }
 
@@ -738,9 +738,9 @@
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
 }
-.vgf-icon-blue   { background: rgba(11,124,245,.12); color: var(--accent); border: 1px solid rgba(11,124,245,.2); }
-.vgf-icon-green  { background: rgba(0,104,212,.1);  color: var(--green);  border: 1px solid rgba(0,104,212,.2); }
-.vgf-icon-purple { background: rgba(124,58,237,.1); color: #a78bfa;       border: 1px solid rgba(124,58,237,.2); }
+.vgf-icon-blue   { background: rgba(242,14,34,.12); color: var(--accent); border: 1px solid rgba(242,14,34,.2); }
+.vgf-icon-green  { background: rgba(201,11,28,.1);  color: var(--green);  border: 1px solid rgba(201,11,28,.2); }
+.vgf-icon-purple { background: rgba(124,58,237,.1); color: #f98c96;       border: 1px solid rgba(124,58,237,.2); }
 .vgf-icon-orange { background: rgba(249,115,22,.1); color: #fb923c;       border: 1px solid rgba(249,115,22,.2); }
 
 /* Gen card feature items */
@@ -750,14 +750,14 @@
 
 /* New-user VA prompt banner */
 .va-newuser-banner {
-  background: linear-gradient(135deg, rgba(11,124,245,.1), rgba(124,58,237,.08));
-  border: 1.5px solid rgba(11,124,245,.3);
+  background: linear-gradient(135deg, rgba(242,14,34,.1), rgba(124,58,237,.08));
+  border: 1.5px solid rgba(242,14,34,.3);
   border-radius: 14px; padding: 16px 18px; margin-bottom: 16px;
   display: flex; align-items: flex-start; gap: 12px;
 }
 .va-newuser-icon {
   width: 40px; height: 40px; border-radius: 50%;
-  background: linear-gradient(135deg,#0b7cf5,#7c3aed); color: #fff;
+  background: linear-gradient(135deg,#f20e22,#7c3aed); color: #fff;
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .va-newuser-title { font-size: .95rem; font-weight: 800; color: var(--t1); margin-bottom: 4px; }
@@ -778,7 +778,7 @@
 /* Copy button without emoji */
 .va-copy-btn::before { content: none; }
 
-.dmc-icon-coin { background: rgba(0,104,212,.12); color: var(--green); border:1px solid rgba(0,104,212,.22); }
+.dmc-icon-coin { background: rgba(201,11,28,.12); color: var(--green); border:1px solid rgba(201,11,28,.22); }
 
 /* Deposit chip without emoji */
 .dep-chip::before { content: none; }

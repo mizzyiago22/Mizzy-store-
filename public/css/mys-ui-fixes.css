@@ -50,28 +50,28 @@ html body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):n
 html body textarea,
 html body select,
 html body [contenteditable="true"]{
-  color:#0b1b3a!important;
-  -webkit-text-fill-color:#0b1b3a!important;
-  caret-color:#0562d6!important;
+  color:#222222!important;
+  -webkit-text-fill-color:#222222!important;
+  caret-color:#d00b1d!important;
   background-color:#ffffff!important;
   opacity:1!important;
 }
 html body input::placeholder,
-html body textarea::placeholder{color:#6b7d9c!important;-webkit-text-fill-color:#6b7d9c!important;opacity:1!important}
+html body textarea::placeholder{color:#848484!important;-webkit-text-fill-color:#848484!important;opacity:1!important}
 html body select option,
-html body select optgroup{color:#0b1b3a!important;background:#ffffff!important}
+html body select optgroup{color:#222222!important;background:#ffffff!important}
 html body input:-webkit-autofill,
 html body textarea:-webkit-autofill,
 html body select:-webkit-autofill{
-  -webkit-text-fill-color:#0b1b3a!important;
+  -webkit-text-fill-color:#222222!important;
   -webkit-box-shadow:0 0 0 1000px #ffffff inset!important;
   box-shadow:0 0 0 1000px #ffffff inset!important;
 }
 html body input:disabled,
 html body textarea:disabled,
 html body select:disabled{
-  color:#4a5d7e!important;-webkit-text-fill-color:#4a5d7e!important;
-  background-color:#eef4fd!important;opacity:1!important;
+  color:#646464!important;-webkit-text-fill-color:#646464!important;
+  background-color:#f6f5f5!important;opacity:1!important;
 }
 
 /* 2. QUICK-PICK CHIPS (WhatsApp, Telegram, Google, Pick recommended...) */
@@ -79,32 +79,32 @@ html body .quick-chips button,
 html body .quick-chips .chip,
 html body button.chip,
 html body .chip-btn{
-  color:#0562d6!important;
-  -webkit-text-fill-color:#0562d6!important;
-  background:#eaf3ff!important;
-  border:1px solid #8fb8ea!important;
+  color:#d00b1d!important;
+  -webkit-text-fill-color:#d00b1d!important;
+  background:#f5f4f4!important;
+  border:1px solid #ee8b94!important;
   font-weight:800!important;
   opacity:1!important;
 }
 html body .quick-chips button:active,
 html body button.chip:active,
-html body .chip-btn:active{background:#d6e8ff!important}
-html body .chip.on,html body .chip.active{background:#0b7cf5!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border-color:#0b7cf5!important}
+html body .chip-btn:active{background:#ebeaea!important}
+html body .chip.on,html body .chip.active{background:#f20e22!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border-color:#f20e22!important}
 
 /* 3. Small labels that were too pale */
-html body .step-label{color:#0562d6!important}
-html body .stock-chip,html body .an-count-chip{color:#0562d6!important;opacity:1!important}
-html body .srv-sub{opacity:1!important;color:#4a5d7e!important}
+html body .step-label{color:#d00b1d!important}
+html body .stock-chip,html body .an-count-chip{color:#d00b1d!important;opacity:1!important}
+html body .srv-sub{opacity:1!important;color:#646464!important}
 
 /* 4. DISABLED buttons — readable instead of washed out */
 html body .btn[disabled],html body .btn:disabled,
 html body .wrap .btn[disabled],
 html body button[disabled],html body button:disabled{
-  background:#c9dcf5!important;
+  background:#e0dede!important;
   background-image:none!important;
-  color:#1f3a66!important;
-  -webkit-text-fill-color:#1f3a66!important;
-  border:1px solid #9cb9e3!important;
+  color:#424242!important;
+  -webkit-text-fill-color:#424242!important;
+  border:1px solid #ef9098!important;
   opacity:1!important;
   box-shadow:none!important;
   cursor:not-allowed;
@@ -133,9 +133,9 @@ html body #numCancelBtn[disabled],html body .btn-danger[disabled]{
 }
 
 /* 6. OTP code, timer, price and error text (were pale cyan / pale red on white) */
-html body .codebox .code{color:#0562d6!important}
-html body .timer.ok{color:#0b7cf5!important}
-html body .price{color:#0562d6!important}
+html body .codebox .code{color:#d00b1d!important}
+html body .timer.ok{color:#f20e22!important}
+html body .price{color:#d00b1d!important}
 html body .err,html body .msg.err,html body p.err{color:#d92d3f!important}
 
 /* 7. Extra safety: chip labels + admin form fields (higher specificity, no opacity) */
@@ -143,7 +143,7 @@ html body .quick-chips button *,
 html body button.chip *,
 html body .chip-btn *{opacity:1!important}
 html body .quick-chips .app-ico-name,
-html body button.chip .app-ico-name{color:#0562d6!important;-webkit-text-fill-color:#0562d6!important}
+html body button.chip .app-ico-name{color:#d00b1d!important;-webkit-text-fill-color:#d00b1d!important}
 html body .fg input,
 html body .fg textarea,
 html body .fg select,
@@ -153,10 +153,10 @@ html body .form-row select,
 html body .modal input,
 html body .modal textarea,
 html body .modal select{
-  color:#0b1b3a!important;
-  -webkit-text-fill-color:#0b1b3a!important;
+  color:#222222!important;
+  -webkit-text-fill-color:#222222!important;
   background-color:#ffffff!important;
   opacity:1!important;
 }
 html body .fg input::placeholder,
-html body .fg textarea::placeholder{color:#6b7d9c!important;-webkit-text-fill-color:#6b7d9c!important;opacity:1!important}
+html body .fg textarea::placeholder{color:#848484!important;-webkit-text-fill-color:#848484!important;opacity:1!important}

@@ -15,9 +15,9 @@
   gap: 10px;
   padding: 13px 20px;
   font-size: 15px;
-  color:var(--t1, #0b1b3a);
+  color:var(--t1, #222222);
   text-decoration: none;
-  border-top:1px solid var(--border, #dbe6f6);
+  border-top:1px solid var(--border, #e9e8e8);
 }
 .mobile-menu .drawer-extra-links a:active,
 .mobile-menu .drawer-extra-links a:hover {

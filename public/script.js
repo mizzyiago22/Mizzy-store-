@@ -2464,11 +2464,11 @@ function drawTxnReceipt(t) {
   const ctx = canvas.getContext('2d');
   ctx.scale(2, 2);
   const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-  const bg = isDark ? '#131320' : '#ffffff';
-  const cardBorder = isDark ? '#2e2e42' : '#e2e2ec';
-  const textMain = isDark ? '#eeeef5' : '#15151f';
-  const textMuted = isDark ? '#8888a8' : '#55556e';
-  const dividerColor = isDark ? '#2a2a3d' : '#eaeaf2';
+  const bg = isDark ? '#1a1a1a' : '#ffffff';
+  const cardBorder = isDark ? '#383838' : '#e7e7e7';
+  const textMain = isDark ? '#f2f2f2' : '#1a1a1a';
+  const textMuted = isDark ? '#989898' : '#626262';
+  const dividerColor = isDark ? '#343434' : '#eeeeee';
   const isCredit = t.type !== 'purchase';
   const status = (t.status || 'success').toLowerCase();
   const isFailed = status === 'failed' || status === 'error';
@@ -3583,7 +3583,7 @@ function showDepositResultCard(state) {
     cancelled: 'You cancelled the payment. No funds were charged.',
     failed: 'Payment could not be confirmed. If you were charged, please contact support with your transaction reference.'
   };
-  const colors  = { success:'var(--green,#22c55e)', pending:'var(--gold,#f59e0b)', cancelled:'var(--muted,#64748b)', failed:'var(--red,#ef4444)' };
+  const colors  = { success:'var(--green,#22c55e)', pending:'var(--gold,#f59e0b)', cancelled:'var(--muted,#787878)', failed:'var(--red,#ef4444)' };
   card.style.display = 'block';
   card.innerHTML = `
     <div style="text-align:center;padding:24px 16px">
@@ -3669,46 +3669,46 @@ function showPhoneModal() {
   el.style.cssText = [
     'position:fixed;inset:0;z-index:99999',
     'display:flex;align-items:center;justify-content:center;padding:16px',
-    'background:rgba(5,5,15,0.92);backdrop-filter:blur(10px)',
+    'background:rgba(10,10,10,0.92);backdrop-filter:blur(10px)',
     'pointer-events:all'
   ].join(';');
   el.innerHTML = `
-    <div style="background:var(--card,#131320);border:1px solid var(--border,#252535);border-radius:18px;max-width:400px;width:100%;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.6)">
+    <div style="background:var(--card,#1a1a1a);border:1px solid var(--border,#2d2d2d);border-radius:18px;max-width:400px;width:100%;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.6)">
       <!-- Top gradient header -->
-      <div style="background:linear-gradient(135deg,#2f7bf6 0%,#7c3aed 100%);padding:28px 24px 22px;text-align:center;color:#fff">
+      <div style="background:linear-gradient(135deg,#f43142 0%,#7c3aed 100%);padding:28px 24px 22px;text-align:center;color:#fff">
         <div style="font-size:3rem;margin-bottom:10px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))"><svg class="icon i-smartphone" aria-hidden="true"><use href="#i-smartphone"/></svg></div>
         <h3 style="margin:0 0 6px;font-size:1.2rem;font-weight:800;letter-spacing:-.02em">Phone Number Required</h3>
         <p style="margin:0;font-size:.85rem;opacity:.9;line-height:1.5">To protect your account and help us reach you about orders — a valid Nigerian number is required before you can use Nexa Suite.</p>
       </div>
       <!-- Body -->
       <div style="padding:22px 22px 24px">
-        <label style="display:block;font-size:.78rem;font-weight:700;color:var(--t2,#8888a8);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em">Your WhatsApp / Phone Number</label>
+        <label style="display:block;font-size:.78rem;font-weight:700;color:var(--t2,#989898);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em">Your WhatsApp / Phone Number</label>
         <div style="display:flex;gap:8px;align-items:stretch;margin-bottom:6px">
-          <div style="background:var(--card2,#1a1a2b);border:1.5px solid var(--border2,#2e2e42);border-radius:9px;padding:0 14px;font-weight:800;font-size:.95rem;display:flex;align-items:center;white-space:nowrap;color:var(--t1,#eeeef5);flex-shrink:0">
+          <div style="background:var(--card2,#232323);border:1.5px solid var(--border2,#383838);border-radius:9px;padding:0 14px;font-weight:800;font-size:.95rem;display:flex;align-items:center;white-space:nowrap;color:var(--t1,#f2f2f2);flex-shrink:0">
             🇳🇬 +234
           </div>
           <input type="tel" id="phonePromptInput"
             placeholder="8012345678"
             maxlength="11"
-            style="flex:1;padding:12px 14px;border:1.5px solid var(--border2,#2e2e42);border-radius:9px;font-size:1rem;font-family:inherit;background:var(--card2,#1a1a2b);color:var(--t1,#eeeef5);outline:none;transition:border-color .2s"
+            style="flex:1;padding:12px 14px;border:1.5px solid var(--border2,#383838);border-radius:9px;font-size:1rem;font-family:inherit;background:var(--card2,#232323);color:var(--t1,#f2f2f2);outline:none;transition:border-color .2s"
             oninput="this.value=this.value.replace(/[^0-9]/g,'');if(this.value.length>1&&this.value[0]==='0')this.value=this.value.slice(1)"
             onkeydown="if(event.key==='Enter')submitPhonePrompt()"
-            onfocus="this.style.borderColor='#2f7bf6'"
-            onblur="this.style.borderColor='var(--border2,#2e2e42)'"
+            onfocus="this.style.borderColor='#f43142'"
+            onblur="this.style.borderColor='var(--border2,#383838)'"
           />
         </div>
-        <p style="font-size:.75rem;color:var(--t2,#8888a8);margin:0 0 14px;line-height:1.4">
+        <p style="font-size:.75rem;color:var(--t2,#989898);margin:0 0 14px;line-height:1.4">
           Enter 10 digits after +234, e.g. <b>8012345678</b> for 08012345678
         </p>
         <div id="phonePromptFb" style="font-size:.83rem;min-height:20px;margin-bottom:12px;color:#ff4757;font-weight:600"></div>
         <button id="phonePromptSubmitBtn" onclick="submitPhonePrompt()"
-          style="width:100%;padding:14px;border:none;border-radius:11px;background:linear-gradient(135deg,#2f7bf6,#7c3aed);color:#fff;font-size:1rem;font-weight:800;cursor:pointer;font-family:inherit;letter-spacing:-.01em;transition:opacity .2s;box-shadow:0 4px 18px rgba(47,123,246,.35)">
+          style="width:100%;padding:14px;border:none;border-radius:11px;background:linear-gradient(135deg,#f43142,#7c3aed);color:#fff;font-size:1rem;font-weight:800;cursor:pointer;font-family:inherit;letter-spacing:-.01em;transition:opacity .2s;box-shadow:0 4px 18px rgba(244,49,66,.35)">
  Save &amp; Continue
         </button>
         <!-- Rules -->
-        <div style="margin-top:14px;padding:12px 14px;background:var(--bg3,#14141f);border-radius:9px;border:1px solid var(--border,#252535)">
-          <p style="margin:0;font-size:.76rem;color:var(--t2,#8888a8);line-height:1.7">
-            <svg class="icon i-lock" aria-hidden="true"><use href="#i-lock"/></svg> <b style="color:var(--t1,#eeeef5)">Why we need this:</b> Order confirmations, account security &amp; WhatsApp support.<br>
+        <div style="margin-top:14px;padding:12px 14px;background:var(--bg3,#1a1a1a);border-radius:9px;border:1px solid var(--border,#2d2d2d)">
+          <p style="margin:0;font-size:.76rem;color:var(--t2,#989898);line-height:1.7">
+            <svg class="icon i-lock" aria-hidden="true"><use href="#i-lock"/></svg> <b style="color:var(--t1,#f2f2f2)">Why we need this:</b> Order confirmations, account security &amp; WhatsApp support.<br>
             <svg class="icon i-check-circle" aria-hidden="true"><use href="#i-check-circle"/></svg> Stored securely in our database — survives server changes &amp; redeploys.<br>
   You can update it anytime in Settings.
           </p>

@@ -1,7 +1,7 @@
 /* Nexa Suite admin additions: Product logos + Buy Number 3 manager. */
 const kEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const kN = n => '₦' + Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: 2 });
-const kMsg = (id, t, bad) => { const el = document.getElementById(id); if (el) { el.textContent = t || ''; el.style.color = bad ? 'var(--red,#ef4444)' : 'var(--green,#18a0fb)'; } };
+const kMsg = (id, t, bad) => { const el = document.getElementById(id); if (el) { el.textContent = t || ''; el.style.color = bad ? 'var(--red,#ef4444)' : 'var(--green,#f32033)'; } };
 
 /* ───────── Product logos ───────── */
 let kLogoData = '';
@@ -39,7 +39,7 @@ async function kLogosLoad() {
   const box = document.getElementById('kLogoList'); if (!box) return;
   try {
     const rows = await aFetch('/api/admin/brand-logos');
-    box.innerHTML = rows.length ? rows.map(r => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--border,#dbe6f6)">
+    box.innerHTML = rows.length ? rows.map(r => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--border,#e9e8e8)">
       <img src="${kEsc(r.url)}" style="width:48px;height:48px;object-fit:contain;background:#fff;border-radius:10px;padding:3px">
       <div style="flex:1;min-width:180px"><b>${kEsc(r.label)}</b>${r.enabled ? '' : ' <span style="color:var(--red,#ef4444)">(off)</span>'}
         <input type="text" id="kLk_${r.id}" value="${kEsc(r.keywords.join(', '))}" style="width:100%;margin-top:4px" placeholder="keywords, comma separated"></div>
@@ -153,14 +153,14 @@ function m4Render(){
   if(f==='priced') rows=rows.filter(p=>p.priced); if(f==='unpriced') rows=rows.filter(p=>!p.priced); if(f==='instock') rows=rows.filter(p=>p.inStock);
   document.getElementById('m4Products').innerHTML = rows.length ? `<table class="data-table" style="width:100%"><thead><tr><th>Product</th><th>Category</th><th>Stock</th><th>API cost</th><th>Your price</th><th>Profit</th><th>Show</th><th></th></tr></thead><tbody>`+
     rows.map(p=>`<tr><td><b>${esc(p.name)}</b><br/><input type="text" id="m4t_${p.id}" value="${esc(p.customTitle)}" placeholder="Custom title (optional)" style="margin-top:4px;width:100%"/><input type="text" id="m4d_${p.id}" value="${esc(p.description)}" placeholder="Description (optional)" style="margin-top:4px;width:100%"/><input type="text" id="m4i_${p.id}" value="${esc(p.picture&&!String(p.picture).startsWith('data:')?p.picture:'')}" placeholder="Picture URL (optional)" style="margin-top:4px;width:100%"/></td>
-      <td>${esc(p.category)}</td><td style="color:${p.inStock?'var(--green,#18a0fb)':'var(--red)'}">${p.inStock?p.stock+' available':'Out of stock'}</td>
+      <td>${esc(p.category)}</td><td style="color:${p.inStock?'var(--green,#f32033)':'var(--red)'}">${p.inStock?p.stock+' available':'Out of stock'}</td>
       <td>${m2N(p.cost)}</td><td><input type="number" min="0" id="m4p_${p.id}" value="${p.sellPrice||''}" placeholder="0 = hidden" style="width:110px" oninput="m4Profit(${p.id},${p.cost})"/></td>
-      <td id="m4pr_${p.id}" style="color:${p.profit>0?'var(--green,#18a0fb)':'var(--red)'}">${p.priced?m2N(p.profit):'—'}</td>
+      <td id="m4pr_${p.id}" style="color:${p.profit>0?'var(--green,#f32033)':'var(--red)'}">${p.priced?m2N(p.profit):'—'}</td>
       <td><input type="checkbox" id="m4e_${p.id}" ${p.enabled?'checked':''}/></td>
       <td><button class="btn-sm" type="button" onclick="m4Save(${p.id},${p.cost})">Save</button></td></tr>`).join('')+'</tbody></table>'
     : '<div class="no-items">No products</div>';
 }
-function m4Profit(id,cost){ const v=Number(document.getElementById('m4p_'+id).value||0), el=document.getElementById('m4pr_'+id); el.textContent=v?m2N(v-cost):'—'; el.style.color=v>cost?'var(--green,#18a0fb)':'var(--red)'; }
+function m4Profit(id,cost){ const v=Number(document.getElementById('m4p_'+id).value||0), el=document.getElementById('m4pr_'+id); el.textContent=v?m2N(v-cost):'—'; el.style.color=v>cost?'var(--green,#f32033)':'var(--red)'; }
 async function m4Save(id,cost){
   const price=Number(document.getElementById('m4p_'+id).value||0);
   if(price>0 && price<=cost && !confirm('Your price is not above the API cost — you would lose money. Save anyway? (customers cannot buy it until the price is above cost)')) return;
@@ -173,8 +173,8 @@ async function m4LoadOrders(){
   const el=document.getElementById('m4Orders');
   try { const d=await aFetch('/api/admin/market4/orders'); const t=d.totals;
     m4RenderAttention(d.attention||[]);
-    const badge=s=>`<span style="color:${s==='delivered'?'var(--green,#18a0fb)':(s==='failed'||s==='refunded')?'var(--red)':'var(--gold)'};font-weight:700">${esc(s)}</span>`;
-    el.innerHTML=`<div class="info-box">Orders: <b>${t.count}</b> · Sales: <b>${m2N(t.sales)}</b> · API cost: <b>${m2N(t.cost)}</b> · Profit: <b style="color:var(--green,#18a0fb)">${m2N(t.profit)}</b></div>`+
+    const badge=s=>`<span style="color:${s==='delivered'?'var(--green,#f32033)':(s==='failed'||s==='refunded')?'var(--red)':'var(--gold)'};font-weight:700">${esc(s)}</span>`;
+    el.innerHTML=`<div class="info-box">Orders: <b>${t.count}</b> · Sales: <b>${m2N(t.sales)}</b> · API cost: <b>${m2N(t.cost)}</b> · Profit: <b style="color:var(--green,#f32033)">${m2N(t.profit)}</b></div>`+
       (d.orders.length?`<table class="data-table" style="width:100%"><thead><tr><th>Date</th><th>User</th><th>Product</th><th>Qty</th><th>Paid</th><th>Cost</th><th>Profit</th><th>Status</th><th></th></tr></thead><tbody>`+d.orders.map(o=>`<tr><td>${new Date(o.createdAt).toLocaleString()}</td><td>${esc(o.userEmail)}</td><td>${esc(o.productName)}</td><td>${o.quantity}</td><td>${m2N(o.sellTotal)}</td><td>${m2N(o.costTotal)}</td><td>${m2N(o.profit)}</td><td>${badge(o.status)}</td><td>${(o.status==='delivered'||o.status==='partial')?`<button class="btn-sm" type="button" onclick="m4ShowKeys('${o._id}')">Keys</button>`:''}</td></tr>`).join('')+'</tbody></table>':'<div class="no-items">No sales yet</div>');
   } catch(e){ el.textContent=e.message; }
 }

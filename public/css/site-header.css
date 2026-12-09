@@ -16,7 +16,7 @@
 
 .std-burger {
   width: 36px; height: 36px; border-radius: 11px;
-  border: 1px solid rgba(148, 163, 184, .22); background: rgba(148, 163, 184, .08);
+  border: 1px solid rgba(166, 166, 166, .22); background: rgba(166, 166, 166, .08);
   color: inherit; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
 }
@@ -27,7 +27,7 @@
 
 /* ── Drawer ── */
 .std-overlay {
-  position: fixed; inset: 0; z-index: 950; background: rgba(2, 6, 16, .6);
+  position: fixed; inset: 0; z-index: 950; background: rgba(9, 9, 9, .6);
   opacity: 0; transition: opacity .24s;
 }
 .std-overlay.open { opacity: 1; }
@@ -50,7 +50,7 @@
 .std-drawer-head b { display: block; font-size: 16px; font-weight: 800; }
 .std-drawer-head small { color: #9a9a9a; font-size: 12px; }
 .std-close {
-  width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(148, 163, 184, .22);
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(166, 166, 166, .22);
   background: transparent; color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center;
 }
 .std-close svg { width: 18px; height: 18px; }
@@ -65,14 +65,14 @@
   display: flex; align-items: center; gap: 12px; padding: 9px 10px; margin: 2px 0;
   border-radius: 14px; color: inherit; text-decoration: none; transition: background .15s;
 }
-.std-link:hover, .std-link:active { background: rgba(148, 163, 184, .08); }
+.std-link:hover, .std-link:active { background: rgba(166, 166, 166, .08); }
 .std-link.active { background: rgba(225, 29, 46, .16); }
 .std-link-ico {
   width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
 }
 .std-link-ico svg { width: 19px; height: 19px; }
 .std-link-txt { flex: 1; font-weight: 600; font-size: 15px; }
-.std-link-chev { color: #5d6e8f; display: flex; }
+.std-link-chev { color: #767676; display: flex; }
 .std-link-chev svg { width: 16px; height: 16px; }
 .std-link.active .std-link-txt { color: #ff6b78; }
 
@@ -88,7 +88,7 @@ body.std-menu-open { overflow: hidden; }
 .std-recommended { margin: 4px 0 16px; }
 .std-rec-head { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 16px 8px; }
 .std-rec-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
-.std-rec-head a { font-size: 13px; font-weight: 700; color: #60a5fa; text-decoration: none; }
+.std-rec-head a { font-size: 13px; font-weight: 700; color: #f76370; text-decoration: none; }
 .std-rec-row {
   display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
   padding: 4px 16px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -96,15 +96,15 @@ body.std-menu-open { overflow: hidden; }
 .std-rec-row::-webkit-scrollbar { display: none; }
 .std-rec-card {
   flex: 0 0 158px; scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden;
-  border-radius: 20px; border: 1px solid rgba(148, 163, 184, .16); background: rgba(148, 163, 184, .06);
+  border-radius: 20px; border: 1px solid rgba(166, 166, 166, .16); background: rgba(166, 166, 166, .06);
   color: inherit; text-decoration: none;
 }
-.std-rec-card:hover { border-color: #3b82f6; }
+.std-rec-card:hover { border-color: #f53c4d; }
 .std-rec-art { height: 92px; display: flex; align-items: center; justify-content: center; color: #fff; }
 .std-rec-art svg { width: 38px; height: 38px; }
 .std-rec-body { display: flex; flex-direction: column; gap: 3px; padding: 11px 12px 13px; min-height: 92px; }
 .std-rec-body b { font-size: 14px; font-weight: 700; line-height: 1.25; }
-.std-rec-body small { font-size: 12px; color: #8ea0c2; line-height: 1.3; }
+.std-rec-body small { font-size: 12px; color: #a8a8a8; line-height: 1.3; }
 .std-rec-price { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 800; color: #4ade80; }
 
 /* Pages that use the standard header hide their old top bar */
@@ -124,7 +124,7 @@ body[data-std-recommended]:not(.std-keep-wallet) [aria-label="Wallet balance"],
 body[data-std-recommended]:not(.std-keep-wallet) .std-hide-balance { display: none !important; }
 
 /* Recommended cards that show a listing's own picture */
-.std-rec-img { background: #0b1220; }
+.std-rec-img { background: #161616; }
 .std-rec-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ── Fund wallet page: same width as the other standard pages, room for the bottom bar ── */
@@ -137,23 +137,23 @@ body[data-std-recommended]:not(.std-keep-wallet) .std-hide-balance { display: no
   display: flex; align-items: center; gap: 10px;
   max-width: 720px; margin: 12px auto 0; width: calc(100% - 28px);
   padding: 9px 10px 9px 12px; border-radius: 14px;
-  background: var(--bg-card, #0f1626); border: 1px solid rgba(148, 163, 184, .18);
+  background: var(--bg-card, #1a1a1a); border: 1px solid rgba(166, 166, 166, .18);
 }
-.std-numbal-ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; color: #fff; background: linear-gradient(135deg, #19c1ff, #0084d6); }
+.std-numbal-ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; color: #fff; background: linear-gradient(135deg, #f42437, #cb0b1c); }
 .std-numbal-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .std-numbal-txt { flex: 1; min-width: 0; line-height: 1.2; }
-.std-numbal-txt small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: #8ea0c2; }
+.std-numbal-txt small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: #a8a8a8; }
 .std-numbal-txt b { font-size: 16px; font-weight: 800; white-space: nowrap; }
-.std-numbal-eye { width: 32px; height: 32px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, .22); background: rgba(148, 163, 184, .08); color: inherit; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.std-numbal-eye { width: 32px; height: 32px; border-radius: 10px; border: 1px solid rgba(166, 166, 166, .22); background: rgba(166, 166, 166, .08); color: inherit; display: grid; place-items: center; cursor: pointer; padding: 0; }
 .std-numbal-eye svg { width: 16px; height: 16px; }
-.std-numbal-add { font-size: 12.5px; font-weight: 700; padding: 8px 12px; border-radius: 10px; color: #fff !important; text-decoration: none !important; white-space: nowrap; background: linear-gradient(135deg, #19c1ff, #0084d6); }
+.std-numbal-add { font-size: 12.5px; font-weight: 700; padding: 8px 12px; border-radius: 10px; color: #fff !important; text-decoration: none !important; white-space: nowrap; background: linear-gradient(135deg, #f42437, #cb0b1c); }
 
 /* ── One header on every page: [back] logo ........ hamburger (always right) ── */
 .std-header { gap: 10px; }
 .std-header .std-brand { margin-right: auto; min-width: 0; }
 .std-back {
   flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; padding: 0;
-  border: 1px solid rgba(148, 163, 184, .22); background: rgba(148, 163, 184, .08);
+  border: 1px solid rgba(166, 166, 166, .22); background: rgba(166, 166, 166, .08);
   color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center;
 }
 .std-back svg { width: 20px; height: 20px; }

@@ -31,26 +31,26 @@
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root {
-      --ms-blue: #00b4f8;
-      --ms-blue-dark: #0084d6;
-      --ms-cyan-light: #e6f8ff;
-      --ms-glow: rgba(0, 180, 248, 0.28);
-      --bg: #0b0f19;
-      --card-bg: #131b2e;
-      --card-border: rgba(0, 180, 248, 0.16);
-      --text: #f0f6fc;
-      --text-muted: #8b9bb4;
+      --ms-blue: #ec0c20;
+      --ms-blue-dark: #cb0b1c;
+      --ms-cyan-light: #f3f2f2;
+      --ms-glow: rgba(236, 12, 32, 0.28);
+      --bg: #121212;
+      --card-bg: #202020;
+      --card-border: rgba(236, 12, 32, 0.16);
+      --text: #f6f6f6;
+      --text-muted: #a0a0a0;
       --radius: 16px;
       --radius-sm: 10px;
     }
 
     html[data-theme="light"] {
-      --bg: #f4f8fc;
+      --bg: #f8f8f8;
       --card-bg: #ffffff;
-      --card-border: rgba(0, 180, 248, 0.18);
-      --text: #0e1726;
-      --text-muted: #5e6d82;
-      --ms-cyan-light: #e0f4ff;
+      --card-border: rgba(236, 12, 32, 0.18);
+      --text: #1a1a1a;
+      --text-muted: #707070;
+      --ms-cyan-light: #f0efef;
     }
 
     html, body {
@@ -102,7 +102,7 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #00d2ff, #0084d6);
+      background: linear-gradient(135deg, #f20d21, #cb0b1c);
       color: #fff;
       font-weight: 800;
       display: flex;
@@ -136,8 +136,8 @@
 
     /* ── HERO BALANCE CARD ── */
     .mz-hero {
-      background: linear-gradient(145deg, #0d1e38 0%, #002d57 100%);
-      border: 1px solid rgba(0, 180, 248, 0.35);
+      background: linear-gradient(145deg, #222222 0%, #2c2c2c 100%);
+      border: 1px solid rgba(236, 12, 32, 0.35);
       border-radius: 22px;
       padding: 24px;
       margin-top: 10px;
@@ -154,7 +154,7 @@
       width: 140px;
       height: 140px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 210, 255, 0.4) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(242, 13, 33, 0.4) 0%, transparent 70%);
       pointer-events: none;
     }
     .mz-hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
@@ -163,16 +163,16 @@
       align-items: center;
       gap: 6px;
       padding: 4px 10px;
-      background: rgba(0, 180, 248, 0.2);
-      border: 1px solid rgba(0, 180, 248, 0.4);
+      background: rgba(236, 12, 32, 0.2);
+      border: 1px solid rgba(236, 12, 32, 0.4);
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.5px;
       text-transform: uppercase;
-      color: #7ee2ff;
+      color: #f9848f;
     }
-    .mz-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #00d2ff; }
+    .mz-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #f20d21; }
     .mz-balance-amount {
       font-family: 'Sora', sans-serif;
       font-size: 34px;
@@ -193,9 +193,9 @@
       border-radius: 12px;
       font-weight: 700;
       font-size: 14px;
-      background: linear-gradient(90deg, #00b4f8, #0084d6);
+      background: linear-gradient(90deg, #ec0c20, #cb0b1c);
       color: #fff;
-      box-shadow: 0 4px 14px rgba(0, 180, 248, 0.4);
+      box-shadow: 0 4px 14px rgba(236, 12, 32, 0.4);
       border: none;
       cursor: pointer;
       transition: transform .15s, opacity .15s;
@@ -229,7 +229,7 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(0, 180, 248, 0.15), rgba(0, 132, 214, 0.25));
+      background: linear-gradient(135deg, rgba(236, 12, 32, 0.15), rgba(203, 11, 28, 0.25));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -275,7 +275,7 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: rgba(0, 180, 248, 0.1);
+      background: rgba(236, 12, 32, 0.1);
       color: var(--ms-blue);
       display: flex;
       align-items: center;
@@ -290,7 +290,7 @@
       transform: translateX(-50%);
       width: calc(100% - 32px);
       max-width: 460px;
-      background: rgba(19, 27, 46, 0.94);
+      background: rgba(32, 32, 32, 0.94);
       backdrop-filter: blur(14px);
       border: 1px solid var(--card-border);
       border-radius: 999px;
@@ -322,21 +322,21 @@
     .mz-actions-grid.ms-grid6{grid-template-columns:repeat(4,1fr);gap:10px}
     .ms-grid6 .mz-tile{padding:12px 4px}.ms-grid6 .mz-tile-label{font-size:11.5px}.ms-grid6 .mz-tile-sub{font-size:9.5px}
     .mz-tile{flex-direction:column;text-align:center}
-    .mz-tile-sub{display:block;font-size:10.5px;color:var(--muted,#8b93a7);margin-top:2px}
+    .mz-tile-sub{display:block;font-size:10.5px;color:var(--muted,#999999);margin-top:2px}
     
   </style>
 <style id="mp-wallet-inline">
 /* Wallet card styles are inlined so the dashboard never depends on another file loading. */
 :root{
-  --mp-a:#00b4f8; --mp-a2:#0084d6; --mp-a3:#7ee2ff;
-  --mp-navy:#0b0f19; --mp-navy2:#0d1e38; --mp-navy3:#002d57;
-  --mp-glow:rgba(0,180,248,.28);
+  --mp-a:#ec0c20; --mp-a2:#cb0b1c; --mp-a3:#f9848f;
+  --mp-navy:#121212; --mp-navy2:#222222; --mp-navy3:#2c2c2c;
+  --mp-glow:rgba(236,12,32,.28);
   --mp-radius:20px;
 }
 /* ---------- the credit-card-style wallet (landing + dashboard) ---------- */
 .mp-wallet{position:relative;overflow:hidden;border-radius:26px;padding:26px 26px 22px;color:#fff;max-width:440px;width:100%;margin-inline:auto;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;
-  background:radial-gradient(420px 260px at 105% -10%,rgba(126,226,255,.55),transparent 60%),radial-gradient(360px 240px at -10% 115%,rgba(0,180,248,.45),transparent 60%),linear-gradient(140deg,#0a2a52 0%,#003d73 48%,#0084d6 120%);
-  border:1px solid rgba(126,226,255,.35);box-shadow:0 34px 70px -28px rgba(0,132,214,.8),inset 0 1px 0 rgba(255,255,255,.18)}
+  background:radial-gradient(420px 260px at 105% -10%,rgba(249,132,143,.55),transparent 60%),radial-gradient(360px 240px at -10% 115%,rgba(236,12,32,.45),transparent 60%),linear-gradient(140deg,#2e2e2e 0%,#3a3a3a 48%,#cb0b1c 120%);
+  border:1px solid rgba(249,132,143,.35);box-shadow:0 34px 70px -28px rgba(203,11,28,.8),inset 0 1px 0 rgba(255,255,255,.18)}
 .mp-wallet::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 14px);pointer-events:none}
 .mp-wallet::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-110px;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 38px rgba(255,255,255,.03),0 0 0 78px rgba(255,255,255,.02);pointer-events:none}
 .mp-w-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between}
@@ -356,7 +356,7 @@
 .mp-w-bot{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .mp-w-holder small{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:3px}
 .mp-w-holder b{font:700 14px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.mp-w-add{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#00508f!important;font-weight:800;font-size:13px;padding:10px 16px;border-radius:12px;text-decoration:none!important;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);transition:transform .15s}
+.mp-w-add{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#880713!important;font-weight:800;font-size:13px;padding:10px 16px;border-radius:12px;text-decoration:none!important;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);transition:transform .15s}
 .mp-w-add:hover{transform:translateY(-2px)}
 .mp-w-add svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
 
@@ -365,14 +365,14 @@
 .mz-container{max-width:700px}
 .mz-nav{padding:18px 4px 12px}
 .mz-user-pill{padding:6px 16px 6px 6px}
-.mz-avatar{width:40px;height:40px;background:linear-gradient(135deg,#19c1ff,#0084d6);box-shadow:0 6px 16px -6px rgba(0,180,248,.7)}
+.mz-avatar{width:40px;height:40px;background:linear-gradient(135deg,#f42437,#cb0b1c);box-shadow:0 6px 16px -6px rgba(236,12,32,.7)}
 .mz-hero.mp-wallet{margin:10px auto 6px;max-width:none;border-radius:28px;padding:26px 26px 22px;min-height:236px}
 .mz-hero.mp-wallet::after{display:block}
 .mz-actions-grid{gap:12px;margin:18px 0 22px}
 .mz-tile{padding:16px 6px 14px;border-radius:18px;position:relative;overflow:hidden}
-.mz-tile::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,180,248,.08),transparent 55%);opacity:0;transition:opacity .2s}
+.mz-tile::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(236,12,32,.08),transparent 55%);opacity:0;transition:opacity .2s}
 .mz-tile:hover::before{opacity:1}
-.mz-tile-icon{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,rgba(0,180,248,.2),rgba(0,132,214,.34));box-shadow:inset 0 0 0 1px rgba(0,180,248,.18)}
+.mz-tile-icon{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,rgba(236,12,32,.2),rgba(203,11,28,.34));box-shadow:inset 0 0 0 1px rgba(236,12,32,.18)}
 .mz-tile-label{font-weight:800;font-size:12.5px}
 .mz-section{border-radius:22px}
 @media(max-width:420px){.mz-actions-grid.ms-grid6{gap:8px}.ms-grid6 .mz-tile-sub{display:none}}
@@ -447,13 +447,13 @@
 
     <h3 class="dx-title">Services</h3>
     <div class="mz-actions-grid dx-grid">
-      <a href="/buy-number" class="dx-card" style="--c:#38bdf8">
+      <a href="/buy-number" class="dx-card" style="--c:#f53b4c">
         <span class="dx-card-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
         <span class="dx-card-txt"><b>Buy Numbers</b><small>SMS verification</small></span>
         <svg class="dx-card-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         <svg class="dx-card-wm" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
       </a>
-      <a href="/temp-email" class="dx-card" style="--c:#a78bfa">
+      <a href="/temp-email" class="dx-card" style="--c:#f98c96">
         <span class="dx-card-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
         <span class="dx-card-txt"><b>Temp Mail</b><small>Disposable email codes</small></span>
         <svg class="dx-card-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -489,13 +489,13 @@
         <svg class="dx-card-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         <svg class="dx-card-wm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
       </a>
-      <a href="/tutorials" class="dx-card" style="--c:#60a5fa">
+      <a href="/tutorials" class="dx-card" style="--c:#f76370">
         <span class="dx-card-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></span>
         <span class="dx-card-txt"><b>Tutorials</b><small>Step-by-step guides</small></span>
         <svg class="dx-card-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         <svg class="dx-card-wm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>
       </a>
-      <a href="/tools" class="dx-card" style="--c:#94a3b8">
+      <a href="/tools" class="dx-card" style="--c:#a6a6a6">
         <span class="dx-card-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 015.7 5l-5 5-2.4-2.4-5 5a2 2 0 01-2.8-2.8l5-5-2.4-2.4"/></svg></span>
         <span class="dx-card-txt"><b>Format &amp; tools</b><small>Utilities</small></span>
         <svg class="dx-card-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -507,13 +507,13 @@
         <svg class="dx-card-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         <svg class="dx-card-wm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 9h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg>
       </a>
-      <a href="/referrals" class="dx-card" style="--c:#22d3ee">
+      <a href="/referrals" class="dx-card" style="--c:#ee2234">
         <span class="dx-card-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0M16 8a3 3 0 010 6M18 20a6 6 0 00-3-5"/></svg></span>
         <span class="dx-card-txt"><b>Referrals</b><small>Earn commission</small></span>
         <svg class="dx-card-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         <svg class="dx-card-wm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0M16 8a3 3 0 010 6M18 20a6 6 0 00-3-5"/></svg>
       </a>
-      <a href="/instant-numbers" class="dx-card" style="--c:#818cf8">
+      <a href="/instant-numbers" class="dx-card" style="--c:#f8818c">
         <span class="dx-card-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
         <span class="dx-card-txt"><b>Fast SMS</b><small>SMS verification codes</small></span>
         <svg class="dx-card-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -641,7 +641,7 @@
                   <div style="font-size:11px;color:var(--text-muted)">${new Date(t.createdAt).toLocaleDateString()}</div>
                 </div>
               </div>
-              <div style="font-weight:800;font-size:13px;color:${t.type === 'deposit' ? '#10b981' : '#f0f6fc'}">
+              <div style="font-weight:800;font-size:13px;color:${t.type === 'deposit' ? '#10b981' : '#f6f6f6'}">
                 ${t.type === 'deposit' ? '+' : '-'}₦${Number(t.amount || 0).toLocaleString()}
               </div>
             </div>

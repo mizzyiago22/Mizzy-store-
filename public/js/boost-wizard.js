@@ -2,10 +2,10 @@
 (function () {
   var PLATS = [
     ['Instagram', 'instagram', '#E4405F'], ['TikTok', 'tiktok', '#000000'], ['YouTube', 'youtube', '#FF0000'],
-    ['Facebook', 'facebook', '#1877F2'], ['Telegram', 'telegram', '#26A5E4'], ['Twitter', 'x', '#000000'],
-    ['WhatsApp', 'whatsapp', '#25d366'], ['Snapchat', 'snapchat', '#FFFC00'], ['Spotify', 'spotify', '#1569c1'],
+    ['Facebook', 'facebook', '#1877F2'], ['Telegram', 'telegram', '#E42637'], ['Twitter', 'x', '#000000'],
+    ['WhatsApp', 'whatsapp', '#25d366'], ['Snapchat', 'snapchat', '#FFFC00'], ['Spotify', 'spotify', '#c11524'],
     ['Threads', 'threads', '#000000'], ['LinkedIn', 'linkedin', '#0A66C2'], ['Twitch', 'twitch', '#9146FF'],
-    ['Discord', 'discord', '#5865F2'], ['Pinterest', 'pinterest', '#BD081C'], ['SoundCloud', 'soundcloud', '#FF5500']
+    ['Discord', 'discord', '#F25866'], ['Pinterest', 'pinterest', '#BD081C'], ['SoundCloud', 'soundcloud', '#FF5500']
   ];
   var TYPES = ['Followers', 'Likes', 'Views', 'Comments', 'Subscribers', 'Members', 'Shares', 'Reactions', 'Live', 'Story', 'Saves', 'Plays', 'Votes', 'Reels'];
   var st = { plat: null, type: null, sort: 'price' };
@@ -39,7 +39,7 @@
   }
   function renderPlatforms() {
     var all = api().services();
-    var list = PLATS.concat([['Other', '', '#64748b']]).map(function (p) {
+    var list = PLATS.concat([['Other', '', '#787878']]).map(function (p) {
       return { p: p, n: all.filter(function (s) { return matchPlat(s, p[0]); }).length };
     }).filter(function (x) { return x.n > 0; });
     $('bwPlatforms').innerHTML = list.map(function (x) {

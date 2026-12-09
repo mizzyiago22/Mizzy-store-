@@ -4,37 +4,37 @@
 <script>try{if(localStorage.getItem('ksl_token'))location.replace('/dashboard');}catch(e){}</script>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:#ffffff;color:#0b1b3a;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+body{margin:0;background:#ffffff;color:#222222;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
 a{text-decoration:none;color:inherit}
-.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#ffffff;backdrop-filter:blur(12px);border-bottom:1px solid #dbe6f6}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;color:#18a0fb}
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#ffffff;backdrop-filter:blur(12px);border-bottom:1px solid #e9e8e8}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;color:#f32033}
 .brand img{width:34px;height:34px;border-radius:50%}
 .nav-btns{display:flex;gap:8px}
-.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid #0b7cf5;color:#5cc8ff;background:transparent}
-.btn.fill{background:linear-gradient(115deg,#0b7cf5,#18a0fb);color:#fff;border-color:transparent}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid #f20e22;color:#f76471;background:transparent}
+.btn.fill{background:linear-gradient(115deg,#f20e22,#f32033);color:#fff;border-color:transparent}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
-.hero{text-align:center;padding:44px 0 34px;background:radial-gradient(ellipse at top,rgba(24,160,251,.22),transparent 65%)}
+.hero{text-align:center;padding:44px 0 34px;background:radial-gradient(ellipse at top,rgba(243,32,51,.22),transparent 65%)}
 .hero h1{font-size:30px;line-height:1.2;margin:0 0 12px}
-.hero h1 span{color:#18a0fb}
+.hero h1 span{color:#f32033}
 .hero p{margin:0 auto 22px;opacity:.8;max-width:460px;font-size:15px}
 .hero .btn{margin:4px;padding:13px 22px;font-size:15px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:26px 0 0}
-.stat{border:1px solid #dbe6f6;border-radius:12px;padding:12px 6px;background:rgba(24,160,251,.05)}
-.stat b{display:block;font-size:18px;color:#5cc8ff}.stat small{opacity:.7;font-size:11.5px}
+.stat{border:1px solid #e9e8e8;border-radius:12px;padding:12px 6px;background:rgba(243,32,51,.05)}
+.stat b{display:block;font-size:18px;color:#f76471}.stat small{opacity:.7;font-size:11.5px}
 section{padding:34px 0}
 h2{font-size:22px;margin:0 0 6px;text-align:center}
 .sub{text-align:center;opacity:.7;font-size:14px;margin:0 0 20px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{border:1px solid #dbe6f6;border-radius:14px;background:rgba(255,255,255,.03);padding:16px}
+.card{border:1px solid #e9e8e8;border-radius:14px;background:rgba(255,255,255,.03);padding:16px}
 .card .ic{font-size:26px;margin-bottom:6px}
 .card h3{margin:0 0 4px;font-size:15px}.card p{margin:0;font-size:13px;opacity:.75}
 .steps .card{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
-.num{flex:0 0 36px;height:36px;border-radius:50%;background:#0b7cf5;display:flex;align-items:center;justify-content:center;font-weight:800}
-details{border:1px solid #dbe6f6;border-radius:12px;padding:12px 14px;margin-bottom:8px;background:rgba(255,255,255,.03)}
+.num{flex:0 0 36px;height:36px;border-radius:50%;background:#f20e22;display:flex;align-items:center;justify-content:center;font-weight:800}
+details{border:1px solid #e9e8e8;border-radius:12px;padding:12px 14px;margin-bottom:8px;background:rgba(255,255,255,.03)}
 summary{cursor:pointer;font-weight:700;font-size:14.5px}details p{margin:8px 0 0;font-size:13.5px;opacity:.8}
-.cta{text-align:center;border:1px solid #0b7cf5;border-radius:18px;padding:28px 16px;background:radial-gradient(ellipse at top,rgba(24,160,251,.2),transparent 70%)}
+.cta{text-align:center;border:1px solid #f20e22;border-radius:18px;padding:28px 16px;background:radial-gradient(ellipse at top,rgba(243,32,51,.2),transparent 70%)}
 footer{padding:26px 16px 40px;text-align:center;font-size:12.5px;opacity:.7}
-footer a{color:#5cc8ff;margin:0 8px}
+footer a{color:#f76471;margin:0 8px}
 </style><link rel="stylesheet" href="/css/mys-ui-fixes.css?v=20261022c">
 <link rel="stylesheet" href="/css/mizzy-theme.css?v=1"/>
 <link rel="manifest" href="/manifest.json"/>
@@ -57,7 +57,7 @@ footer a{color:#5cc8ff;margin:0 8px}
 <div class="card"><div class="ic">&#128241;</div><h3>Virtual Numbers</h3><p>Receive verification codes for hundreds of apps and countries.</p></div>
 <div class="card"><div class="ic">&#128640;</div><h3>Social Boosts</h3><p>Grow followers, likes and views on major platforms.</p></div>
 <div class="card"><div class="ic">&#128717;</div><h3>Marketplace</h3><p>Ready-made social accounts, delivered instantly.</p></div>
-<div class="card"><div class="ic">&#128295;</div><h3>Tools</h3><p>Useful tools and resources for your business.</p></div>
+<div class="card"><div class="ic">&#95121e;</div><h3>Tools</h3><p>Useful tools and resources for your business.</p></div>
 </div></section>
 <section><h2>How it works</h2><p class="sub">Start in three simple steps</p>
 <div class="steps">

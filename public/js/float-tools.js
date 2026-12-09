@@ -46,19 +46,19 @@
 
   var css = document.createElement('style');
   css.textContent = '#msFloat{position:fixed;right:14px;bottom:152px;z-index:9000;display:flex;flex-direction:column;gap:12px}' +
-    '#msFloat a,#msFloat button{position:relative;width:52px;height:52px;border-radius:50%;border:1px solid rgba(0,180,248,.35);background:rgba(16,24,39,.92);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.6);backdrop-filter:blur(8px);text-decoration:none}' +
-    '#msFloat svg{width:24px;height:24px;stroke:#00b4f8;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+    '#msFloat a,#msFloat button{position:relative;width:52px;height:52px;border-radius:50%;border:1px solid rgba(236,12,32,.35);background:rgba(28,28,28,.92);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.6);backdrop-filter:blur(8px);text-decoration:none}' +
+    '#msFloat svg{width:24px;height:24px;stroke:#ec0c20;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
     '#msFloat .b{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:999px;background:#ef4444;color:#fff;font:800 11px/19px sans-serif;text-align:center;padding:0 5px}' +
-    '#msSearch{position:fixed;inset:0;z-index:9500;background:rgba(3,8,18,.72);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 14px 14px}' +
-    '#msSearch.on{display:flex}#msSearch .box{width:100%;max-width:560px;background:#101827;color:#f0f6fc;border:1px solid #29394f;border-radius:20px;box-shadow:0 30px 70px -20px #000;overflow:hidden;font-family:"Plus Jakarta Sans",system-ui,sans-serif}' +
-    '#msSearch .top{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #29394f}#msSearch input{flex:1;background:transparent;border:0;outline:0;color:inherit;font-size:16px}' +
-    '#msSearch .x{background:none;border:0;color:#8b9bb4;font-size:22px;cursor:pointer}' +
-    '#msSearch .cur{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(0,180,248,.08);font-size:13px}' +
-    '#msSearch .res{max-height:60vh;overflow:auto;padding:6px}#msSearch .h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8b9bb4;padding:10px 10px 4px}' +
-    '#msSearch .r{display:flex;align-items:center;gap:6px;border-radius:12px}#msSearch .r:hover{background:rgba(0,180,248,.1)}' +
-    '#msSearch .r a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:11px 10px;color:inherit;text-decoration:none;font-weight:600;font-size:14.5px}#msSearch .r a small{display:block;color:#8b9bb4;font-weight:500;font-size:12px}' +
-    '#msSearch .st{background:none;border:0;font-size:20px;cursor:pointer;padding:8px 10px;color:#8b9bb4}#msSearch .st.on{color:#fbbf24}' +
-    '#msSearch .cur button{background:#00b4f8;color:#06121f;border:0;border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer}#msSearch .none{padding:26px;text-align:center;color:#8b9bb4}';
+    '#msSearch{position:fixed;inset:0;z-index:9500;background:rgba(10,10,10,.72);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 14px 14px}' +
+    '#msSearch.on{display:flex}#msSearch .box{width:100%;max-width:560px;background:#1c1c1c;color:#f6f6f6;border:1px solid #3c3c3c;border-radius:20px;box-shadow:0 30px 70px -20px #000;overflow:hidden;font-family:"Plus Jakarta Sans",system-ui,sans-serif}' +
+    '#msSearch .top{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #3c3c3c}#msSearch input{flex:1;background:transparent;border:0;outline:0;color:inherit;font-size:16px}' +
+    '#msSearch .x{background:none;border:0;color:#a0a0a0;font-size:22px;cursor:pointer}' +
+    '#msSearch .cur{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(236,12,32,.08);font-size:13px}' +
+    '#msSearch .res{max-height:60vh;overflow:auto;padding:6px}#msSearch .h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a0a0a0;padding:10px 10px 4px}' +
+    '#msSearch .r{display:flex;align-items:center;gap:6px;border-radius:12px}#msSearch .r:hover{background:rgba(236,12,32,.1)}' +
+    '#msSearch .r a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:11px 10px;color:inherit;text-decoration:none;font-weight:600;font-size:14.5px}#msSearch .r a small{display:block;color:#a0a0a0;font-weight:500;font-size:12px}' +
+    '#msSearch .st{background:none;border:0;font-size:20px;cursor:pointer;padding:8px 10px;color:#a0a0a0}#msSearch .st.on{color:#fbbf24}' +
+    '#msSearch .cur button{background:#ec0c20;color:#121212;border:0;border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer}#msSearch .none{padding:26px;text-align:center;color:#a0a0a0}';
   document.head.appendChild(css);
 
   var bell = '<svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 004 0"/></svg>';
@@ -69,7 +69,7 @@
   document.body.appendChild(wrap);
 
   var ov = document.createElement('div'); ov.id = 'msSearch';
-  ov.innerHTML = '<div class="box"><div class="top">' + mag.replace('<svg', '<svg style="width:20px;height:20px;stroke:#8b9bb4;fill:none;stroke-width:2"') +
+  ov.innerHTML = '<div class="box"><div class="top">' + mag.replace('<svg', '<svg style="width:20px;height:20px;stroke:#a0a0a0;fill:none;stroke-width:2"') +
     '<input id="msQ" type="search" placeholder="Search Facebook, boosts, numbers, accounts, pages..." autocomplete="off"/><button class="x" id="msX" aria-label="Close">&times;</button></div>' +
     '<div class="cur" id="msCur"></div><div class="res" id="msRes"></div></div>';
   document.body.appendChild(ov);

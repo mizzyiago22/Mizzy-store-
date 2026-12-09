@@ -40,7 +40,7 @@ body > .std-burger.std-burger-floating {
   left: max(12px, env(safe-area-inset-left, 0px)) !important;
   right: auto !important;
   z-index: 2147483002 !important;
-  background: var(--bg-card, #0f1626);
+  background: var(--bg-card, #1a1a1a);
   box-shadow: 0 4px 16px rgba(0, 0, 0, .28);
 }
 
@@ -121,7 +121,7 @@ body > .std-burger.std-burger-floating {
 
 .dsh-features-subtitle {
   margin-top: 5px;
-  color: var(--t2, #9aa7ba);
+  color: var(--t2, #aaaaaa);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -129,10 +129,10 @@ body > .std-burger.std-burger-floating {
 .dsh-feature-count {
   flex: 0 0 auto;
   padding: 7px 11px;
-  border: 1px solid var(--glass-border, rgba(148, 163, 184, .2));
+  border: 1px solid var(--glass-border, rgba(166, 166, 166, .2));
   border-radius: 999px;
-  color: var(--t2, #9aa7ba);
-  background: var(--glass-bg, rgba(148, 163, 184, .06));
+  color: var(--t2, #aaaaaa);
+  background: var(--glass-bg, rgba(166, 166, 166, .06));
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .06em;
@@ -148,9 +148,9 @@ body > .std-burger.std-burger-floating {
 
 .dsh-service-group {
   padding: 17px;
-  border: 1px solid var(--glass-border, rgba(148, 163, 184, .18));
+  border: 1px solid var(--glass-border, rgba(166, 166, 166, .18));
   border-radius: 20px;
-  background: var(--glass-bg, rgba(148, 163, 184, .055));
+  background: var(--glass-bg, rgba(166, 166, 166, .055));
   box-shadow: var(--glass-glow, 0 10px 30px rgba(0, 0, 0, .08));
   -webkit-backdrop-filter: blur(10px) saturate(1.15);
   backdrop-filter: blur(10px) saturate(1.15);
@@ -166,7 +166,7 @@ body > .std-burger.std-burger-floating {
 
 .dsh-service-group-head h3 {
   margin: 0;
-  color: var(--t1, #f1f3f7);
+  color: var(--t1, #f4f4f4);
   font-size: 15px;
   font-weight: 850;
   letter-spacing: -.015em;
@@ -174,7 +174,7 @@ body > .std-burger.std-burger-floating {
 
 .dsh-service-group-head p {
   margin: 4px 0 0;
-  color: var(--t2, #9299a6);
+  color: var(--t2, #9c9c9c);
   font-size: 12px;
   line-height: 1.45;
 }
@@ -186,8 +186,8 @@ body > .std-burger.std-burger-floating {
   width: 26px;
   height: 26px;
   border-radius: 9px;
-  background: rgba(120, 184, 232, .14);
-  color: var(--gold, #78b8e8);
+  background: rgba(235, 117, 127, .14);
+  color: var(--gold, #eb757f);
   font-size: 11px;
   font-weight: 900;
 }
@@ -261,7 +261,7 @@ body.std-menu-open #kb-loader {
 .dsh-nav-item:focus-visible,
 .dsh-header .std-burger:focus-visible,
 .dsh-header .dsh-icon-btn:focus-visible {
-  outline: 3px solid var(--gold, #78b8e8);
+  outline: 3px solid var(--gold, #eb757f);
   outline-offset: 3px;
 }
 

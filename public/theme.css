@@ -30,20 +30,20 @@
 
   /* Radius + elevation */
   --mys-r-sm: 8px; --mys-r-md: 12px; --mys-r-lg: 18px; --mys-r-pill: 999px;
-  --mys-shadow-1: 0 1px 2px rgba(8, 10, 22, .06), 0 2px 8px rgba(8, 10, 22, .05);
-  --mys-shadow-2: 0 12px 32px -12px rgba(8, 10, 22, .28);
+  --mys-shadow-1: 0 1px 2px rgba(15, 15, 15, .06), 0 2px 8px rgba(15, 15, 15, .05);
+  --mys-shadow-2: 0 12px 32px -12px rgba(15, 15, 15, .28);
 
   --mys-ease: cubic-bezier(.2, .7, .3, 1);
   --mys-dur: 160ms;
 
   /* Semantic surfaces mapped onto the existing palette */
   --mys-surface: var(--card, #fff);
-  --mys-surface-2: var(--card2, #f5f5fa);
-  --mys-line: var(--border, #e2e2ec);
-  --mys-text: var(--t1, #15151f);
-  --mys-text-muted: var(--t2, #55556e);
-  --mys-accent: var(--gold, #0b7cf5);
-  --mys-success: var(--green, #0b7cf5);
+  --mys-surface-2: var(--card2, #f8f8f8);
+  --mys-line: var(--border, #e7e7e7);
+  --mys-text: var(--t1, #1a1a1a);
+  --mys-text-muted: var(--t2, #626262);
+  --mys-accent: var(--gold, #f20e22);
+  --mys-success: var(--green, #f20e22);
   --mys-danger: var(--red, #e0293f);
 }
 
@@ -221,13 +221,13 @@ p  { line-height: 1.62; max-width: 68ch; }
 /* Consistent mobile dark palette override */
 
 /* Reference-inspired mobile storefront: charcoal surfaces, soft blue accents, fixed app-like navigation. */
-:root{--bg:#0b0c10;--bg2:#111318;--bg3:#171a20;--bg4:#20252d;--card:#171a20;--card2:#1d222a;--border:#252b34;--border2:#303946;--t1:#f1f3f7;--t2:#9299a6;--t3:#626c7a;--gold:#78b8e8;--gold2:#5799ce;--gold3:#a8d8ff;--blue:#78b8e8;--sh:0 8px 28px rgba(0,0,0,.34);--sh2:0 2px 12px rgba(0,0,0,.24)}
-html[data-theme="light"]{--bg:#0b0c10;--bg2:#111318;--bg3:#171a20;--bg4:#20252d;--card:#171a20;--card2:#1d222a;--border:#252b34;--border2:#303946;--t1:#f1f3f7;--t2:#9299a6;--t3:#626c7a;--gold:#78b8e8;--gold2:#5799ce;--gold3:#a8d8ff;--blue:#78b8e8;--green:#1a7ee6}
-body{background:radial-gradient(ellipse at 95% 8%,rgba(54,112,157,.10),transparent 34%),radial-gradient(ellipse at 0% 55%,rgba(255,255,255,0.08),transparent 40%),#ffffff;color:#0b1b3a}
-.navbar{background:#ffffff!important;border-bottom:1px solid #dbe6f6;backdrop-filter:blur(18px)}
-.card,.wo-card,.dsh-card,.dsh-svc-item,.product-card,.market-card{background:linear-gradient(145deg,#ffffff,#ffffff)!important;border-color:#dbe6f6!important;border-radius:20px!important;box-shadow:0 6px 20px rgba(0,0,0,.16)}
-.btn-primary,.btn-gold,.prod-select-btn{background:#78b8e8!important;color:#0b1118!important;border-radius:12px!important}
-@media(max-width:768px){.nav-center{display:none!important}.navbar{position:sticky;top:0;z-index:500}.dsh-bottom-nav{background:#ffffff!important;border:1px solid #dbe6f6!important;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);backdrop-filter:blur(18px)}.dsh-nav-item.active{color:#78b8e8!important}.dsh-nav-item.active:before{background:#78b8e8!important}}
+:root{--bg:#0e0e0e;--bg2:#141414;--bg3:#1c1c1c;--bg4:#272727;--card:#1c1c1c;--card2:#242424;--border:#2c2c2c;--border2:#3b3b3b;--t1:#f4f4f4;--t2:#9c9c9c;--t3:#6e6e6e;--gold:#eb757f;--gold2:#e44150;--gold3:#fbacb3;--blue:#eb757f;--sh:0 8px 28px rgba(0,0,0,.34);--sh2:0 2px 12px rgba(0,0,0,.24)}
+html[data-theme="light"]{--bg:#0e0e0e;--bg2:#141414;--bg3:#1c1c1c;--bg4:#272727;--card:#1c1c1c;--card2:#242424;--border:#2c2c2c;--border2:#3b3b3b;--t1:#f4f4f4;--t2:#9c9c9c;--t3:#6e6e6e;--gold:#eb757f;--gold2:#e44150;--gold3:#fbacb3;--blue:#eb757f;--green:#e61a2c}
+body{background:radial-gradient(ellipse at 95% 8%,rgba(185,26,41,.10),transparent 34%),radial-gradient(ellipse at 0% 55%,rgba(255,255,255,0.08),transparent 40%),#ffffff;color:#222222}
+.navbar{background:#ffffff!important;border-bottom:1px solid #e9e8e8;backdrop-filter:blur(18px)}
+.card,.wo-card,.dsh-card,.dsh-svc-item,.product-card,.market-card{background:linear-gradient(145deg,#ffffff,#ffffff)!important;border-color:#e9e8e8!important;border-radius:20px!important;box-shadow:0 6px 20px rgba(0,0,0,.16)}
+.btn-primary,.btn-gold,.prod-select-btn{background:#eb757f!important;color:#121212!important;border-radius:12px!important}
+@media(max-width:768px){.nav-center{display:none!important}.navbar{position:sticky;top:0;z-index:500}.dsh-bottom-nav{background:#ffffff!important;border:1px solid #e9e8e8!important;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);backdrop-filter:blur(18px)}.dsh-nav-item.active{color:#eb757f!important}.dsh-nav-item.active:before{background:#eb757f!important}}
 /* Games are removed from customer-facing navigation and feature tiles. */
 a[href="/games"],a[href="/games/"],.dsh-svc-item[href="/games"]{display:none!important}
 

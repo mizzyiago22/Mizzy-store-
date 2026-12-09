@@ -39,24 +39,24 @@
   // Menu: one consolidated service directory shared by the header and Services dock.
   var MENU = [
     { title: 'Home', items: [
-      { href: '/dashboard', label: 'Dashboard', icon: 'home', color: '#6366f1' }
+      { href: '/dashboard', label: 'Dashboard', icon: 'home', color: '#f16370' }
     ] },
     { title: 'Marketplace', items: [
       { href: '/marketplace', label: 'Marketplace', icon: 'cart', color: '#10b981' },
       { href: '/marketplace5', label: 'Marketplace 5', icon: 'cart', color: '#10b981' }
     ] },
     { title: 'Numbers & Email', items: [
-      { href: '/buy-number', label: 'Buy Numbers', icon: 'phone', color: '#3b82f6' },
-      { href: '/instant-numbers', label: 'Fast SMS', icon: 'phone', color: '#3b82f6' },
+      { href: '/buy-number', label: 'Buy Numbers', icon: 'phone', color: '#f53c4d' },
+      { href: '/instant-numbers', label: 'Fast SMS', icon: 'phone', color: '#f53c4d' },
       { href: '/rental', label: 'Rentals', icon: 'key', color: '#f59e0b' },
-      { href: '/temp-email', label: 'Temporary Email', icon: 'mail', color: '#8b5cf6' },
-      { href: '/number-history', label: 'Number history', icon: 'clock', color: '#3b82f6' }
+      { href: '/temp-email', label: 'Temporary Email', icon: 'mail', color: '#f65c6a' },
+      { href: '/number-history', label: 'Number history', icon: 'clock', color: '#f53c4d' }
     ] },
     { title: 'Boost & Tools', items: [
       { href: '/boost', label: 'Social Boost', icon: 'rocket', color: '#ec4899' },
       { href: '/boost-services', label: 'Boost Services', icon: 'list', color: '#ec4899' },
       { href: '/tools', label: 'Tools & FMT', icon: 'tool', color: '#10b981' },
-      { href: '/vtu', label: 'Airtime & Data', icon: 'zap', color: '#06b6d4' },
+      { href: '/vtu', label: 'Airtime & Data', icon: 'zap', color: '#cf0b1d' },
       { href: '/working-pics', label: 'Working Pics', icon: 'image', color: '#10b981' }
     ] },
     { title: 'More Services', items: [
@@ -65,19 +65,19 @@
       { href: '/tutorials', label: 'Tutorials', icon: 'book', color: '#a855f7' }
     ] },
     { title: 'Community', items: [
-      { href: '/groups', label: 'Groups', icon: 'users', color: '#6366f1' },
-      { href: '/messages', label: 'Messages', icon: 'chat', color: '#6366f1' }
+      { href: '/groups', label: 'Groups', icon: 'users', color: '#f16370' },
+      { href: '/messages', label: 'Messages', icon: 'chat', color: '#f16370' }
     ] },
     { title: 'Account', items: [
       { href: '/purchases', label: 'My Orders', icon: 'bag', color: '#22c55e' },
       { href: '/deposit', label: 'Wallet / Add Money', icon: 'wallet', color: '#22c55e' },
       { href: '/transactions', label: 'Transactions', icon: 'list', color: '#22c55e' },
       { href: '/referrals', label: 'Referrals & Cashback', icon: 'gift', color: '#84cc16' },
-      { href: '/settings', label: 'My Profile & Settings', icon: 'gear', color: '#64748b' }
+      { href: '/settings', label: 'My Profile & Settings', icon: 'gear', color: '#787878' }
     ] },
     { title: 'Support', items: [
-      { href: '/support', label: 'Support', icon: 'chat', color: '#6366f1' },
-      { href: '/apidocs', label: 'API docs', icon: 'book', color: '#64748b' }
+      { href: '/support', label: 'Support', icon: 'chat', color: '#f16370' },
+      { href: '/apidocs', label: 'API docs', icon: 'book', color: '#787878' }
     ] }
   ];
 
@@ -256,9 +256,9 @@
   // Recommended row: product-style cards that scroll sideways.
   var REC_PAGES = ['/buy-number', '/dashboard', '/boost', '/marketplace'];
   var REC_STYLE = {
-    number: { icon: 'phone', from: '#1d4ed8', to: '#38bdf8' },
+    number: { icon: 'phone', from: '#d81d2e', to: '#f53b4c' },
     boost: { icon: 'trend', from: '#be185d', to: '#f472b6' },
-    email: { icon: 'mail', from: '#6d28d9', to: '#a78bfa' },
+    email: { icon: 'mail', from: '#6d28d9', to: '#f98c96' },
     rental: { icon: 'key', from: '#b45309', to: '#fbbf24' }
   };
   var REC_FALLBACK = [
@@ -370,16 +370,16 @@
     if (BUY_CSS_DONE) return; BUY_CSS_DONE = true;
     var st = document.createElement('style');
     st.textContent = '.srb-row{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}' +
-      '.srb-card{flex:0 0 188px;background:var(--card,#16161f);border:1px solid var(--border,#2a2a40);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;scroll-snap-align:start}' +
+      '.srb-card{flex:0 0 188px;background:var(--card,#1a1a1a);border:1px solid var(--border,#353535);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;scroll-snap-align:start}' +
       '.srb-top{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;min-width:0}' +
       '.srb-ico{flex:0 0 40px;width:40px;height:40px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}' +
       '.srb-ico img{width:100%;height:100%;object-fit:cover}' +
       '.srb-ico svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2}' +
       '.srb-title{font-weight:700;font-size:13px;line-height:1.25;color:var(--t1,#fff);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
-      '.srb-sub{font-size:11.5px;color:var(--t2,#9a9ab0);margin-top:2px}' +
+      '.srb-sub{font-size:11.5px;color:var(--t2,#a5a5a5);margin-top:2px}' +
       '.srb-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}' +
       '.srb-price{font-weight:800;font-size:13px;color:#22c55e;white-space:nowrap}' +
-      '.srb-buy{background:var(--nb-blue,#2f7bf6);color:#fff;border:0;border-radius:9px;padding:7px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}' +
+      '.srb-buy{background:var(--nb-blue,#f43142);color:#fff;border:0;border-radius:9px;padding:7px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}' +
       '.srb-buy:disabled{opacity:.5;cursor:wait}';
     document.head.appendChild(st);
   }
@@ -398,7 +398,7 @@
           art = '<span class="srb-ico" style="background:linear-gradient(135deg,' + brand.from + ',' + brand.to + ')">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true">' + brand.path + '</svg></span>';
         } else {
-          var st = REC_STYLE[k] || { icon: 'zap', from: '#334155', to: '#64748b' };
+          var st = REC_STYLE[k] || { icon: 'zap', from: '#444444', to: '#787878' };
           art = '<span class="srb-ico" style="background:linear-gradient(135deg,' + st.from + ',' + st.to + ')">' + svg(st.icon) + '</span>';
         }
         var price = it.price ? Math.ceil(Number(it.price)).toLocaleString('en-NG') : '';

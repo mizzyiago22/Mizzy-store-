@@ -11,12 +11,12 @@
 .icon{width:1em;height:1em;flex-shrink:0;vertical-align:-0.15em;display:inline-block;color:currentColor}
 .sc-icon .icon{width:24px;height:24px}
 :root{
-  --gold:#2f7bf6;--gold2:#1f5fd1;
-  --bg:#08080f;--bg2:#0d0d18;--bg3:#13131e;--bg4:#1a1a28;
-  --card:#111120;--card2:#181828;
-  --border:#222234;--border2:#2c2c44;
-  --t1:#f5f5fa;--t2:#a8a8cc;--t3:#6a6a8e;
-  --green:#00d46a;--red:#ff4757;--blue:#4a9eff;--purple:#a78bfa;
+  --gold:#f43142;--gold2:#d21e2e;
+  --bg:#0c0c0c;--bg2:#121212;--bg3:#181818;--bg4:#212121;
+  --card:#181818;--card2:#202020;
+  --border:#2b2b2b;--border2:#383838;
+  --t1:#f8f8f8;--t2:#bababa;--t3:#7c7c7c;
+  --green:#00d46a;--red:#ff4757;--blue:#f65362;--purple:#f98c96;
   --r8:8px;--r12:12px;--r16:16px;
 }
 *{box-sizing:border-box}
@@ -29,18 +29,18 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);min-hei
 body,button,input,select,textarea{word-break:normal;overflow-wrap:normal}
 a{color:var(--gold);text-decoration:none}
 input,textarea,select{width:100%;background:var(--bg4);border:1.5px solid var(--border2);border-radius:var(--r8);color:var(--t1);padding:10px 13px;font-size:13px;font-family:inherit;outline:none;transition:border-color .18s}
-input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(47,123,246,.08)}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(244,49,66,.08)}
 input::placeholder,textarea::placeholder{color:var(--t3)}
 textarea{resize:vertical;min-height:70px}
 label{display:block;margin-bottom:5px;font-size:12px;color:var(--t2);font-weight:600}
 .fg{margin-bottom:14px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:620px){.form-row{grid-template-columns:1fr}}
-.dt-current{background:var(--card2,#1c1c2a);border:1px solid var(--border,#2a2a3a);border-radius:10px;padding:12px;margin-bottom:14px;font-size:12px;color:var(--t2)}
+.dt-current{background:var(--card2,#232323);border:1px solid var(--border,#323232);border-radius:10px;padding:12px;margin-bottom:14px;font-size:12px;color:var(--t2)}
 .dt-current img{max-width:100px;border-radius:6px;margin:4px 6px 4px 0}
 .dt-current video{max-width:220px;border-radius:6px;display:block;margin-bottom:8px}
 /* LOCK */
-#lockScreen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg);background-image:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(47,123,246,.1),transparent)}
+#lockScreen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg);background-image:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(244,49,66,.1),transparent)}
 .lock-box{background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:44px 36px;width:100%;max-width:360px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 .lock-role-tabs{display:flex;gap:6px;background:var(--bg4);border-radius:10px;padding:4px;margin:16px 0}
 .lock-role-tab{flex:1;padding:8px;border:none;background:none;color:var(--t2);border-radius:7px;cursor:pointer;font-size:12.5px;font-weight:700;font-family:inherit}
@@ -56,7 +56,7 @@ label{display:block;margin-bottom:5px;font-size:12px;color:var(--t2);font-weight
 .tb-left{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
 .tb-logo{width:34px;height:34px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
 .tb-name{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--gold);font-size:16px;white-space:nowrap}
-.tb-badge{background:rgba(47,123,246,.12);border:1px solid rgba(47,123,246,.2);color:var(--gold);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;margin-left:8px;white-space:nowrap;flex-shrink:0}
+.tb-badge{background:rgba(244,49,66,.12);border:1px solid rgba(244,49,66,.2);color:var(--gold);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;margin-left:8px;white-space:nowrap;flex-shrink:0}
 .tb-right{display:flex;gap:8px;align-items:center;flex-shrink:0}
 @media(max-width:480px){.tb-name{font-size:13px}.tb-badge{margin-left:0;font-size:10px;padding:3px 8px}}
 .btn-sm{background:var(--bg4);border:1px solid var(--border2);color:var(--t2);padding:7px 14px;border-radius:var(--r8);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
@@ -74,9 +74,9 @@ label{display:block;margin-bottom:5px;font-size:12px;color:var(--t2);font-weight
 .sb-label{font-size:9.5px;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1.3px;padding:6px 8px 4px;display:block}
 .sb-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r8);color:var(--t2);font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s,color .15s;border-left:3px solid transparent;user-select:none;line-height:1.25}
 .sb-item:hover{background:var(--bg4);color:var(--t1)}
-.sb-item.active{background:rgba(47,123,246,.12);color:var(--gold);border-left-color:var(--gold)}
+.sb-item.active{background:rgba(244,49,66,.12);color:var(--gold);border-left-color:var(--gold)}
 .sb-item .sb-chev{margin-left:auto;opacity:.35;font-size:12px}
-.sb-item.accent{border:1px solid rgba(99,102,241,.45);background:rgba(99,102,241,.08)}
+.sb-item.accent{border:1px solid rgba(241,99,112,.45);background:rgba(241,99,112,.08)}
 .sb-item.accent-green{border:1px solid rgba(37,211,102,.3);background:rgba(37,211,102,.07)}
 .sb-item.accent-green .sb-icon{color:#25D366}
 .sb-icon{font-size:15px;width:18px;text-align:center;flex-shrink:0}
@@ -85,7 +85,7 @@ label{display:block;margin-bottom:5px;font-size:12px;color:var(--t2);font-weight
 /* STAT ROW */
 .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:22px}
 .stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r16);padding:18px 14px;text-align:center;transition:border-color .2s}
-.stat-card:hover{border-color:rgba(47,123,246,.3)}
+.stat-card:hover{border-color:rgba(244,49,66,.3)}
 .sc-icon{font-size:24px;margin-bottom:7px}
 .sc-val{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:var(--gold)}
 .sc-lbl{font-size:11px;color:var(--t2);margin-top:3px}
@@ -136,15 +136,15 @@ tr:hover td{background:rgba(255,255,255,.035)}
 .badge{display:inline-block;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap}
 .b-green{background:rgba(0,212,106,.12);color:var(--green)}
 .b-red{background:rgba(255,71,87,.12);color:var(--red)}
-.b-gold{background:rgba(47,123,246,.12);color:var(--gold)}
-.b-blue{background:rgba(74,158,255,.12);color:var(--blue)}
-.b-purple{background:rgba(167,139,250,.12);color:var(--purple)}
+.b-gold{background:rgba(244,49,66,.12);color:var(--gold)}
+.b-blue{background:rgba(246,83,98,.12);color:var(--blue)}
+.b-purple{background:rgba(249,140,150,.12);color:var(--purple)}
 .user-avatar-thumb{width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0}
 .user-avatar-fallback{display:flex;align-items:center;justify-content:center;background:var(--bg4);color:var(--t2);font-weight:700;font-size:12px}
 /* ACTION BUTTONS */
 .act{display:flex;gap:5px;flex-wrap:wrap}
-.btn-edit{background:rgba(74,158,255,.1);border:1px solid rgba(74,158,255,.2);color:var(--blue);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
-.btn-edit:hover{background:rgba(74,158,255,.2)}
+.btn-edit{background:rgba(246,83,98,.1);border:1px solid rgba(246,83,98,.2);color:var(--blue);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-edit:hover{background:rgba(246,83,98,.2)}
 .btn-del{background:rgba(255,71,87,.1);border:1px solid rgba(255,71,87,.2);color:var(--red);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
 .btn-del:hover{background:rgba(255,71,87,.2)}
 .btn-cred{background:rgba(0,212,106,.1);border:1px solid rgba(0,212,106,.2);color:var(--green);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
@@ -169,12 +169,12 @@ tr:hover td{background:rgba(255,255,255,.035)}
 .spin{width:22px;height:22px;border:2.5px solid var(--border2);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite;display:inline-block}
 @keyframes sp{to{transform:rotate(360deg)}}
 /* INFO BOX */
-.info-box{background:rgba(74,158,255,.06);border:1px solid rgba(74,158,255,.15);border-radius:8px;padding:11px 14px;font-size:13px;color:var(--blue);margin-bottom:14px}
-.info-box.purple{background:rgba(167,139,250,.06);border-color:rgba(167,139,250,.2);color:var(--purple)}
+.info-box{background:rgba(246,83,98,.06);border:1px solid rgba(246,83,98,.15);border-radius:8px;padding:11px 14px;font-size:13px;color:var(--blue);margin-bottom:14px}
+.info-box.purple{background:rgba(249,140,150,.06);border-color:rgba(249,140,150,.2);color:var(--purple)}
 .info-box.green{background:rgba(0,212,106,.06);border-color:rgba(0,212,106,.2);color:var(--green)}
 .info-box.red{background:rgba(255,71,87,.08);border-color:rgba(255,71,87,.25);color:var(--red)}
 /* USER RESULT BOX */
-.user-found-box{background:linear-gradient(135deg,rgba(0,212,106,.06),rgba(47,123,246,.04));border:1px solid rgba(0,212,106,.2);border-radius:var(--r12);padding:14px 16px;margin-bottom:14px;display:none}
+.user-found-box{background:linear-gradient(135deg,rgba(0,212,106,.06),rgba(244,49,66,.04));border:1px solid rgba(0,212,106,.2);border-radius:var(--r12);padding:14px 16px;margin-bottom:14px;display:none}
 .ufb-name{font-size:15px;font-weight:700}
 .ufb-email{font-size:12px;color:var(--t2);margin-top:2px}
 .ufb-bal{font-size:13px;color:var(--gold);font-weight:700;margin-top:5px}
@@ -183,8 +183,8 @@ tr:hover td{background:rgba(255,255,255,.035)}
 /* TOOL LINK DISPLAY */
 .link-cell{display:flex;align-items:center;gap:6px;max-width:220px}
 .link-text{font-size:12px;color:var(--blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.link-copy-btn{background:rgba(74,158,255,.1);border:1px solid rgba(74,158,255,.2);color:var(--blue);padding:3px 8px;border-radius:5px;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.link-copy-btn:hover{background:rgba(74,158,255,.2)}
+.link-copy-btn{background:rgba(246,83,98,.1);border:1px solid rgba(246,83,98,.2);color:var(--blue);padding:3px 8px;border-radius:5px;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.link-copy-btn:hover{background:rgba(246,83,98,.2)}
 /* MOBILE NAV TABS */
 .adm-hamburger{display:none;align-items:center;gap:7px;background:var(--bg4);border:1px solid var(--border2);color:var(--t1);padding:8px 12px;border-radius:var(--r8);font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
 @media(max-width:900px){.adm-hamburger{display:inline-flex}}
@@ -217,7 +217,7 @@ tr:hover td{background:rgba(255,255,255,.035)}
 body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:13px;-webkit-font-smoothing:antialiased}
 .topbar{background:var(--bg2);box-shadow:0 1px 0 var(--border)}
 .tb-name{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;letter-spacing:-.2px;color:var(--t1)}
-.tb-logo{border-radius:10px;box-shadow:0 2px 10px rgba(59,130,246,.35)}
+.tb-logo{border-radius:10px;box-shadow:0 2px 10px rgba(245,60,77,.35)}
 /* menu */
 .sidebar,.adm-drawer-body{scrollbar-width:thin;scrollbar-color:var(--border2) transparent}
 .sidebar{width:264px;padding:14px 12px 28px;background:var(--bg2)}
@@ -232,7 +232,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,s
 .sb-items{display:flex;flex-direction:column;gap:1px;padding-bottom:6px}
 .sb-item{gap:11px;padding:8px 10px;border-radius:8px;border-left:0;font-size:13px;font-weight:600;color:var(--t2);position:relative}
 .sb-item:hover{background:var(--bg3);color:var(--t1)}
-.sb-item.active{background:rgba(59,130,246,.14);color:#fff}
+.sb-item.active{background:rgba(245,60,77,.14);color:#fff}
 .sb-item.active::before{content:"";position:absolute;left:-12px;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:var(--gold)}
 .sb-icon{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;color:var(--t3)}
 .sb-item:hover .sb-icon,.sb-item.active .sb-icon{color:var(--gold)}
@@ -248,14 +248,14 @@ body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,s
 .sec{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .sec-title{color:var(--t1);font-size:14.5px;font-weight:800;letter-spacing:-.1px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px}
 .sec-title .icon{color:var(--gold)}
-.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.18);color:var(--t2);border-radius:9px;font-size:12.5px;line-height:1.55}
+.info-box{background:rgba(245,60,77,.07);border:1px solid rgba(245,60,77,.18);color:var(--t2);border-radius:9px;font-size:12.5px;line-height:1.55}
 .info-box.green{color:var(--green)}.info-box.red{color:var(--red)}.info-box.purple{color:var(--purple)}
 .stat-card{background:var(--card);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .sc-val{font-family:inherit;font-weight:800;color:var(--t1)}
 /* forms and buttons */
 label{font-size:12px;color:var(--t2);font-weight:700;letter-spacing:.1px}
 input,textarea,select{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:9px 12px;font-size:13px}
-input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,60,77,.15)}
 .btn-primary,.btn-gold{background:var(--gold);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer;transition:background .15s,transform .05s}
 .btn-primary:hover,.btn-gold:hover{background:var(--gold2)}
 .btn-primary:active{transform:translateY(1px)}
@@ -1157,7 +1157,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
             <button class="btn-primary" type="button" onclick="saveNumbers2Config()"><svg class="icon i-save" aria-hidden="true"><use href="#i-save"/></svg> Save all Server 2 settings</button>
           </div>
         </div>
-        <div style="border:1px solid var(--border2,#2a2a40);border-radius:12px;padding:12px 14px">
+        <div style="border:1px solid var(--border2,#353535);border-radius:12px;padding:12px 14px">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
             <div id="n2BalanceBox" style="font-size:15px;font-weight:700">Grizzly balance not loaded yet</div>
             <button class="btn-secondary" type="button" id="n2BalanceBtn" onclick="loadNumbers2Balance()">Check Grizzly balance</button>
@@ -1274,7 +1274,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
         <button class="btn-primary" onclick="saveNumberServerConfig()"><svg class="icon i-save" aria-hidden="true"><use href="#i-save"/></svg> Save Server Settings</button>
         <div id="nscFeedback" class="form-feedback"></div>
         <div id="nscPreview" style="margin-top:14px;font-size:13px;color:var(--t2)"></div>
-        <div style="margin-top:16px;border:1px solid var(--border2,#2a2a40);border-radius:12px;padding:12px 14px">
+        <div style="margin-top:16px;border:1px solid var(--border2,#353535);border-radius:12px;padding:12px 14px">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
             <div id="grizzlyBalanceBox" style="font-size:15px;font-weight:700">Grizzly balance not loaded yet</div>
             <button class="btn-secondary" type="button" id="grizzlyRefreshBtn" onclick="loadGrizzlyBalance()">Refresh balance</button>
@@ -1288,7 +1288,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
         <div class="sec-title"><svg class="icon i-globe" aria-hidden="true"><use href="#i-globe"/></svg> Server Health</div>
         <div class="info-box">Checks Grizzly SMS directly. Red means the provider is unreachable right now — customers see the same indicator on the buy page.</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap" id="admHealthBox">
-          <div style="flex:1 1 220px;border:1px solid var(--border2,#2a2a40);border-radius:12px;padding:12px">Not checked yet</div>
+          <div style="flex:1 1 220px;border:1px solid var(--border2,#353535);border-radius:12px;padding:12px">Not checked yet</div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap">
           <button class="btn-secondary" type="button" id="admHealthBtn" onclick="loadAdminHealth()">Run health check</button>
@@ -1412,7 +1412,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
       </div>
     </div>
     <div id="tab-virtualaccounts" class="tab-panel">
-      <div class="sec" style="border-left:3px solid #2f7bf6">
+      <div class="sec" style="border-left:3px solid #f43142">
  <div class="sec-title"><svg class="icon i-book-open" aria-hidden="true"><use href="#i-book-open"/></svg> Virtual Account Setup Tutorial</div>
         <div class="info-box" style="margin-bottom:12px">
           <b>How this works:</b> Each user can be assigned a permanent Nigerian virtual bank account number (powered by Flutterwave). When anyone sends money to that account number, the user's Nexa Suite wallet is credited automatically — no screenshot needed, no manual approval.
@@ -1484,9 +1484,9 @@ tr:hover td{background:rgba(255,255,255,.025)}
   <p style="opacity:.8;margin:6px 0 10px">Selling price = provider cost in NGN + percentage + fixed amount. Use either one or both (for example 20% and 500 NGN).</p>
   <div style="overflow:auto"><table style="width:100%;font-size:13px;border-collapse:collapse">
     <tr><th align="left">Product</th><th align="left">Percentage (%)</th><th align="left">Fixed amount (NGN)</th></tr>
-    <tr style="border-top:1px solid #252535"><td>Buy Number 2 (all numbers)</td><td><input id="scNumPct" type="number" min="0" step="0.01" style="padding:7px;border-radius:8px;width:110px"></td><td><input id="scNumFlat" type="number" min="0" style="padding:7px;border-radius:8px;width:110px"></td></tr>
-    <tr style="border-top:1px solid #252535"><td>Temp Email</td><td><input id="scEmPct" type="number" min="0" step="0.01" style="padding:7px;border-radius:8px;width:110px"></td><td><input id="scEmFlat" type="number" min="0" style="padding:7px;border-radius:8px;width:110px"></td></tr>
-    <tr style="border-top:1px solid #252535"><td>Rentals</td><td><input id="scRnPct" type="number" min="0" step="0.01" style="padding:7px;border-radius:8px;width:110px"></td><td><input id="scRnFlat" type="number" min="0" style="padding:7px;border-radius:8px;width:110px"></td></tr>
+    <tr style="border-top:1px solid #2d2d2d"><td>Buy Number 2 (all numbers)</td><td><input id="scNumPct" type="number" min="0" step="0.01" style="padding:7px;border-radius:8px;width:110px"></td><td><input id="scNumFlat" type="number" min="0" style="padding:7px;border-radius:8px;width:110px"></td></tr>
+    <tr style="border-top:1px solid #2d2d2d"><td>Temp Email</td><td><input id="scEmPct" type="number" min="0" step="0.01" style="padding:7px;border-radius:8px;width:110px"></td><td><input id="scEmFlat" type="number" min="0" style="padding:7px;border-radius:8px;width:110px"></td></tr>
+    <tr style="border-top:1px solid #2d2d2d"><td>Rentals</td><td><input id="scRnPct" type="number" min="0" step="0.01" style="padding:7px;border-radius:8px;width:110px"></td><td><input id="scRnFlat" type="number" min="0" style="padding:7px;border-radius:8px;width:110px"></td></tr>
   </table></div>
   <button class="btn-primary" type="button" style="margin-top:10px" onclick="scSaveMarkup()">Save markup</button>
   <div class="sec-title" style="margin-top:20px">Fixed prices (exact selling price, overrides the markup)</div>
@@ -1522,7 +1522,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
     tog('scTogNum','Buy Number 2',cfg.enabled);tog('scTogEmail','Temp Email',cfg.emailEnabled);tog('scTogRental','Rentals',cfg.rentalEnabled);
     $('scNumPct').value=cfg.markupPercent||0;$('scNumFlat').value=cfg.markupNgn||0;$('scEmPct').value=cfg.emailMarkupPercent||0;$('scEmFlat').value=cfg.emailMarkupNgn||0;$('scRnPct').value=cfg.rentalMarkupPercent||0;$('scRnFlat').value=cfg.rentalMarkupNgn||0;
     var o=cfg.overrides||[];
-    $('scOvList').innerHTML=o.length?'<table style="width:100%;font-size:13px;border-collapse:collapse"><tr><th align=left>Type</th><th align=left>Name</th><th align=left>Country</th><th align=left>Price</th><th></th></tr>'+o.map(function(x,i){return '<tr style="border-top:1px solid #252535"><td>'+KIND[x.kind]+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.country||'All')+'</td><td>'+ngn(x.price)+'</td><td><button class="btn-primary" type="button" onclick="scDelOv('+i+')">Remove</button></td></tr>';}).join('')+'</table>':'No fixed prices yet.';
+    $('scOvList').innerHTML=o.length?'<table style="width:100%;font-size:13px;border-collapse:collapse"><tr><th align=left>Type</th><th align=left>Name</th><th align=left>Country</th><th align=left>Price</th><th></th></tr>'+o.map(function(x,i){return '<tr style="border-top:1px solid #2d2d2d"><td>'+KIND[x.kind]+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.country||'All')+'</td><td>'+ngn(x.price)+'</td><td><button class="btn-primary" type="button" onclick="scDelOv('+i+')">Remove</button></td></tr>';}).join('')+'</table>':'No fixed prices yet.';
   }
   window.scLoad=async function(){
     try{cfg=await aFetch('/api/admin/otp-suite/status');fill();}catch(e){$('scStatus').textContent='Error: '+e.message;}
@@ -1556,7 +1556,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
   window.scBrCountry=async function(){
     brCty=$('scBrCty').value;var el=$('scBrList');if(!brCty){el.innerHTML='';return;}el.textContent='Loading...';
     try{var d=await aFetch('/api/admin/otp-suite/browse?server='+encodeURIComponent(brSrv)+'&country='+encodeURIComponent(brCty));var r=d.services||[];
-      el.innerHTML=r.length?'<table style="width:100%;font-size:13px;border-collapse:collapse"><tr><th align=left>Service</th><th align=left>Your cost</th><th align=left>Selling price</th><th align=left>Set exact price</th></tr>'+r.map(function(x,i){return '<tr style="border-top:1px solid #252535"><td>'+esc(x.name)+'</td><td>'+ngn(x.costNgn)+'</td><td>'+ngn(x.sellPrice)+(x.override?' <b>(fixed)</b>':'')+'</td><td><input id="scBrP'+i+'" type="number" min="1" style="padding:6px;border-radius:8px;width:90px"> <button class="btn-primary" type="button" onclick="scBrSet('+i+')">Set</button></td></tr>';}).join('')+'</table>':'No services for this country.';
+      el.innerHTML=r.length?'<table style="width:100%;font-size:13px;border-collapse:collapse"><tr><th align=left>Service</th><th align=left>Your cost</th><th align=left>Selling price</th><th align=left>Set exact price</th></tr>'+r.map(function(x,i){return '<tr style="border-top:1px solid #2d2d2d"><td>'+esc(x.name)+'</td><td>'+ngn(x.costNgn)+'</td><td>'+ngn(x.sellPrice)+(x.override?' <b>(fixed)</b>':'')+'</td><td><input id="scBrP'+i+'" type="number" min="1" style="padding:6px;border-radius:8px;width:90px"> <button class="btn-primary" type="button" onclick="scBrSet('+i+')">Set</button></td></tr>';}).join('')+'</table>':'No services for this country.';
       window._scBr=r;
     }catch(e){el.textContent='Error: '+e.message;}
   };
@@ -1571,7 +1571,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
     try{var rows=await aFetch('/api/admin/otp-suite/orders');
       if(!Array.isArray(rows)||!rows.length){el.textContent='No orders yet.';return;}
       el.innerHTML='<table style="width:100%;font-size:13px;border-collapse:collapse"><tr><th align=left>Type</th><th align=left>ID</th><th align=left>Item</th><th align=left>Price</th><th align=left>Status</th><th></th></tr>'+rows.map(function(o){
-        return '<tr style="border-top:1px solid #252535"><td>'+esc(o.type)+'</td><td>'+esc(String(o.id).slice(-6))+'</td><td>'+esc((o.service||'')+' '+(o.number||''))+'</td><td>'+ngn(o.price)+'</td><td>'+esc(o.status)+(o.lastError?' <span style="opacity:.7">('+esc(o.lastError).slice(0,60)+')</span>':'')+'</td><td>'+((o.refunded||o.status==='received'||o.status==='failed'||o.status==='cancelled')?'':'<button class="btn-primary" type="button" onclick="scRefund(\''+esc(o.id)+'\')">Refund</button>')+'</td></tr>';}).join('')+'</table>';
+        return '<tr style="border-top:1px solid #2d2d2d"><td>'+esc(o.type)+'</td><td>'+esc(String(o.id).slice(-6))+'</td><td>'+esc((o.service||'')+' '+(o.number||''))+'</td><td>'+ngn(o.price)+'</td><td>'+esc(o.status)+(o.lastError?' <span style="opacity:.7">('+esc(o.lastError).slice(0,60)+')</span>':'')+'</td><td>'+((o.refunded||o.status==='received'||o.status==='failed'||o.status==='cancelled')?'':'<button class="btn-primary" type="button" onclick="scRefund(\''+esc(o.id)+'\')">Refund</button>')+'</td></tr>';}).join('')+'</table>';
     }catch(e){el.textContent='Error: '+e.message;}
   }
   window.scRefund=async function(id){
@@ -1745,7 +1745,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
       <div class="sec">
  <div class="sec-title"><svg class="icon i-phone" aria-hidden="true"><use href="#i-phone"/></svg> Contact &amp; Links Settings</div>
  <div class="info-box"><svg class="icon i-pin" aria-hidden="true"><use href="#i-pin"/></svg> These settings are used everywhere across the site — the floating community button, Support page, footer, and buy prompts. Changes take effect immediately across all pages. Fields can be saved individually — you don't need to fill all three at once.</div>
-        <div style="background:var(--card2,#1a1a2e);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
+        <div style="background:var(--card2,#242424);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
  <div style="font-weight:700;font-size:.95rem;margin-bottom:4px;color:var(--accent)"><svg class="icon i-phone" aria-hidden="true"><use href="#i-phone"/></svg> Admin WhatsApp Number</div>
           <div style="font-size:.82rem;color:var(--t2);margin-bottom:12px">This is the number users contact for support. Used in all WhatsApp chat links (wa.me/...). Enter digits only — no +, spaces, or dashes.</div>
           <div class="form-row" style="margin-bottom:10px">
@@ -1762,7 +1762,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
           </div>
           <div id="slNumberFb" class="fb" style="margin-top:8px"></div>
         </div>
-        <div style="background:var(--card2,#1a1a2e);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
+        <div style="background:var(--card2,#242424);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
  <div style="font-weight:700;font-size:.95rem;margin-bottom:4px;color:var(--accent)"><svg class="icon i-smartphone" aria-hidden="true"><use href="#i-smartphone"/></svg> Admin Contact Phone (Support Page)</div>
           <div style="font-size:.82rem;color:var(--t2);margin-bottom:12px">Separate from the WhatsApp community number above. This is the direct admin contact shown on the Support &amp; Contact page. Digits only — no +, spaces, or dashes. <b>Cannot be removed, only changed.</b></div>
           <div class="form-row" style="margin-bottom:10px">
@@ -1779,7 +1779,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
           </div>
           <div id="slAdminPhoneFb" class="fb" style="margin-top:8px"></div>
         </div>
-        <div style="background:var(--card2,#1a1a2e);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
+        <div style="background:var(--card2,#242424);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
  <div style="font-weight:700;font-size:.95rem;margin-bottom:4px;color:var(--accent)"><svg class="icon i-users" aria-hidden="true"><use href="#i-users"/></svg> WhatsApp Community / Group Link</div>
           <div style="font-size:.82rem;color:var(--t2);margin-bottom:12px">The group link shown on the Community button and Support page. Must start with https://chat.whatsapp.com/</div>
           <div class="form-row" style="margin-bottom:10px">
@@ -1794,7 +1794,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
           </div>
           <div id="slGroupFb" class="fb" style="margin-top:8px"></div>
         </div>
-        <div style="background:var(--card2,#1a1a2e);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
+        <div style="background:var(--card2,#242424);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
           <div style="font-weight:700;font-size:.95rem;margin-bottom:4px;color:var(--accent)"><svg class="icon i-megaphone" aria-hidden="true"><use href="#i-megaphone"/></svg> WhatsApp Channel Link</div>
           <div style="font-size:.82rem;color:var(--t2);margin-bottom:12px">The broadcast channel link used in the channel follow button and footer. Must start with https://whatsapp.com/channel/</div>
           <div class="form-row" style="margin-bottom:10px">
@@ -1809,7 +1809,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
           </div>
           <div id="slChannelFb" class="fb" style="margin-top:8px"></div>
         </div>
-        <div style="background:var(--card2,#1a1a2e);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
+        <div style="background:var(--card2,#242424);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
           <div style="font-weight:700;font-size:.95rem;margin-bottom:4px;color:var(--accent)"><svg class="icon i-message-circle" aria-hidden="true"><use href="#i-message-circle"/></svg> Telegram &amp; WhatsApp contact (support dock)</div>
           <div style="font-size:.82rem;color:var(--t2);margin-bottom:12px">These power the floating Telegram + WhatsApp buttons shown on every page and every “Contact admin” link. Change them any time — no redeploy needed.</div>
           <div class="form-row" style="margin-bottom:10px">
@@ -1826,7 +1826,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
           </div>
           <div id="slContactFb" class="fb" style="margin-top:8px"></div>
         </div>
-        <div style="background:var(--card2,#1a1a2e);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
+        <div style="background:var(--card2,#242424);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
           <div style="font-weight:700;font-size:.95rem;margin-bottom:4px;color:var(--accent)">"Before you buy a number" notice</div>
           <div style="font-size:.82rem;color:var(--t2);margin-bottom:12px">Customers see this banner as soon as they open a Buy Number page (before they fund their wallet or start a purchase) and must tap "I understand, continue" first. First line = title. Lines starting with 1. 2. 3. show as numbered steps.</div>
           <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="bnOn"/> Show this notice to customers</label>
@@ -1837,7 +1837,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
           </div>
           <div id="bnFb" class="fb" style="margin-top:8px"></div>
         </div>
-        <div style="background:var(--card2,#1a1a2e);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
+        <div style="background:var(--card2,#242424);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
           <div style="font-weight:700;font-size:.95rem;margin-bottom:4px;color:var(--accent)">Deposit page guide ("How to fund your wallet")</div>
           <div style="font-size:.82rem;color:var(--t2);margin-bottom:12px">Customers see this guide as soon as they open the Deposit page, BEFORE the Virtual Account / Payment Link options, and must tap "I understand, continue" first. First line = title. Lines ending with a colon (:) show as section headings. Lines starting with 1. 2. 3. show as numbered steps.</div>
           <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="dgOn"/> Show this guide to customers</label>
@@ -1848,7 +1848,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
           </div>
           <div id="dgFb" class="fb" style="margin-top:8px"></div>
         </div>
-        <div style="background:var(--card2,#1a1a2e);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
+        <div style="background:var(--card2,#242424);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
           <div style="font-weight:700;font-size:.95rem;margin-bottom:4px;color:var(--accent)">Contact visibility &amp; welcome banner</div>
           <div style="font-size:.82rem;color:var(--t2);margin-bottom:12px">Pick ONE contact channel. The floating contact icon shows that app's icon and opens its contact menu; the other app is hidden from customers. The banner appears at the top of the site and dashboard.</div>
           <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px">
@@ -1868,7 +1868,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
           <button class="btn-primary" onclick="saveVisibility()">Save</button>
           <div id="slVisFb" class="fb" style="margin-top:8px"></div>
         </div>
-        <div style="background:var(--card2,#1a1a2e);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
+        <div style="background:var(--card2,#242424);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
           <div style="font-weight:700;font-size:.95rem;margin-bottom:4px;color:var(--accent)">Welcome pop-up (join WhatsApp channel)</div>
           <div style="font-size:.82rem;color:var(--t2);margin-bottom:12px">A separate pop-up with a "Join now" button. It is not connected to the contact settings above. It has its own Save button.</div>
           <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="wlcOn"/> Show the welcome pop-up</label>
@@ -3006,7 +3006,7 @@ function edAlertHealth(p){
   const fail = p.lastFailure
     ? '<div style="margin-top:6px;color:#b91c1c">Last send failure ('+finEsc(p.lastFailure.provider||'')+', '+new Date(p.lastFailure.at).toLocaleString()+'): '+finEsc(p.lastFailure.error||'')+'</div>'
     : '';
-  return '<div class="muted" style="margin-top:12px;padding:10px;border:1px solid var(--line,#e2e8f0);border-radius:10px">'
+  return '<div class="muted" style="margin-top:12px;padding:10px;border:1px solid var(--line,#eae8e8);border-radius:10px">'
     + '<b>Sending health</b><div style="margin-top:4px">From: <b>'+finEsc(p.from)+'</b> · '+keys.join(' · ')+'</div>'
     + '<div style="margin-top:4px">The From domain (<b>'+finEsc(p.fromDomain||'')+'</b>) must be verified inside Resend, otherwise every alert email is rejected.</div>'
     + fail + '</div>';
@@ -4804,16 +4804,16 @@ async function loadAdminHealth() {
   const meta = document.getElementById('admHealthMeta');
   const btn = document.getElementById('admHealthBtn');
   if (btn) { btn.disabled = true; btn.textContent = 'Checking…'; }
-  box.innerHTML = '<div style="flex:1 1 220px;border:1px solid var(--border2,#2a2a40);border-radius:12px;padding:12px;opacity:.7">Checking both servers…</div>';
+  box.innerHTML = '<div style="flex:1 1 220px;border:1px solid var(--border2,#353535);border-radius:12px;padding:12px;opacity:.7">Checking both servers…</div>';
   try {
     const h = await aFetch('/api/admin/numbers/health');
     box.innerHTML = (h.servers || []).map(s => {
-      const color = !s.enabled ? '#94a3b8' : s.online ? '#22c55e' : '#ef4444';
+      const color = !s.enabled ? '#a6a6a6' : s.online ? '#22c55e' : '#ef4444';
       const label = !s.enabled ? 'Switched off' : s.online ? 'Online' : 'Unavailable';
       const bal = s.balance !== null && s.balance !== undefined
         ? (s.id === 'server2' ? `Balance $${Number(s.balance).toFixed(2)} (≈₦${Number(s.balanceNgn || 0).toLocaleString('en-NG')})` : `Balance ₦${Number(s.balance).toLocaleString('en-NG')}`)
         : '';
-      return `<div style="flex:1 1 220px;border:1px solid var(--border2,#2a2a40);border-radius:12px;padding:12px">
+      return `<div style="flex:1 1 220px;border:1px solid var(--border2,#353535);border-radius:12px;padding:12px">
         <b style="color:${color}">●</b> <b>${esc(s.name)}</b> — ${label}
         <div style="font-size:12px;color:var(--t2);margin-top:5px;line-height:1.6">
           ${s.latencyMs != null ? `${s.latencyMs} ms<br>` : ''}${bal ? esc(bal) + '<br>' : ''}${esc(s.message || '')}
@@ -4821,7 +4821,7 @@ async function loadAdminHealth() {
     }).join('');
     if (meta) meta.textContent = `Checked ${new Date(h.checkedAt).toLocaleTimeString('en-NG')}`;
   } catch (e) {
-    box.innerHTML = `<div style="flex:1 1 220px;border:1px solid var(--border2,#2a2a40);border-radius:12px;padding:12px;color:var(--red,#ef4444)">Health check failed: ${esc(e.message)}</div>`;
+    box.innerHTML = `<div style="flex:1 1 220px;border:1px solid var(--border2,#353535);border-radius:12px;padding:12px;color:var(--red,#ef4444)">Health check failed: ${esc(e.message)}</div>`;
     if (meta) meta.textContent = 'Press "Run health check" to retry.';
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = 'Run health check'; }
@@ -6755,14 +6755,14 @@ function m2Render(){
   if(f==='priced') rows=rows.filter(p=>p.priced); if(f==='unpriced') rows=rows.filter(p=>!p.priced); if(f==='instock') rows=rows.filter(p=>p.inStock);
   document.getElementById('m2Products').innerHTML = rows.length ? `<table class="data-table" style="width:100%"><thead><tr><th>Product</th><th>Category</th><th>Stock</th><th>API cost</th><th>Your price</th><th>Profit</th><th>Show</th><th></th></tr></thead><tbody>`+
     rows.map(p=>`<tr><td><b>${esc(p.name)}</b><br/><input type="text" id="m2t_${p.id}" value="${esc(p.customTitle)}" placeholder="Custom title (optional)" style="margin-top:4px;width:100%"/><input type="text" id="m2d_${p.id}" value="${esc(p.description)}" placeholder="Description (optional)" style="margin-top:4px;width:100%"/></td>
-      <td>${esc(p.category)}</td><td style="color:${p.inStock?'var(--green,#18a0fb)':'var(--red)'}">${p.inStock?p.stock+' available':'Out of stock'}</td>
+      <td>${esc(p.category)}</td><td style="color:${p.inStock?'var(--green,#f32033)':'var(--red)'}">${p.inStock?p.stock+' available':'Out of stock'}</td>
       <td>${m2N(p.cost)}</td><td><input type="number" min="0" id="m2p_${p.id}" value="${p.sellPrice||''}" placeholder="0 = hidden" style="width:110px" oninput="m2Profit(${p.id},${p.cost})"/></td>
-      <td id="m2pr_${p.id}" style="color:${p.profit>0?'var(--green,#18a0fb)':'var(--red)'}">${p.priced?m2N(p.profit):'—'}</td>
+      <td id="m2pr_${p.id}" style="color:${p.profit>0?'var(--green,#f32033)':'var(--red)'}">${p.priced?m2N(p.profit):'—'}</td>
       <td><input type="checkbox" id="m2e_${p.id}" ${p.enabled?'checked':''}/></td>
       <td><button class="btn-sm" type="button" onclick="m2Save(${p.id},${p.cost})">Save</button></td></tr>`).join('')+'</tbody></table>'
     : '<div class="no-items">No products</div>';
 }
-function m2Profit(id,cost){ const v=Number(document.getElementById('m2p_'+id).value||0), el=document.getElementById('m2pr_'+id); el.textContent=v?m2N(v-cost):'—'; el.style.color=v>cost?'var(--green,#18a0fb)':'var(--red)'; }
+function m2Profit(id,cost){ const v=Number(document.getElementById('m2p_'+id).value||0), el=document.getElementById('m2pr_'+id); el.textContent=v?m2N(v-cost):'—'; el.style.color=v>cost?'var(--green,#f32033)':'var(--red)'; }
 async function m2Save(id,cost){
   const price=Number(document.getElementById('m2p_'+id).value||0);
   if(price>0 && price<=cost && !confirm('Your price is not above the API cost — you would lose money. Save anyway? (customers cannot buy it until the price is above cost)')) return;
@@ -6774,7 +6774,7 @@ async function m2Save(id,cost){
 async function m2LoadOrders(){
   const el=document.getElementById('m2Orders');
   try { const d=await aFetch('/api/admin/market2/orders'); const t=d.totals;
-    el.innerHTML=`<div class="info-box">Orders: <b>${t.count}</b> · Sales: <b>${m2N(t.sales)}</b> · API cost: <b>${m2N(t.cost)}</b> · Profit: <b style="color:var(--green,#18a0fb)">${m2N(t.profit)}</b></div>`+
+    el.innerHTML=`<div class="info-box">Orders: <b>${t.count}</b> · Sales: <b>${m2N(t.sales)}</b> · API cost: <b>${m2N(t.cost)}</b> · Profit: <b style="color:var(--green,#f32033)">${m2N(t.profit)}</b></div>`+
       (d.orders.length?`<table class="data-table" style="width:100%"><thead><tr><th>Date</th><th>User</th><th>Product</th><th>Qty</th><th>Paid</th><th>Cost</th><th>Profit</th></tr></thead><tbody>`+d.orders.map(o=>`<tr><td>${new Date(o.createdAt).toLocaleString()}</td><td>${esc(o.userEmail)}</td><td>${esc(o.productName)}</td><td>${o.quantity}</td><td>${m2N(o.sellTotal)}</td><td>${m2N(o.costTotal)}</td><td>${m2N(o.profit)}</td></tr>`).join('')+'</tbody></table>':'<div class="no-items">No sales yet</div>');
   } catch(e){ el.textContent=e.message; }
 }

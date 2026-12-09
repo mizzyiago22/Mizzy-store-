@@ -294,7 +294,7 @@ try{if(localStorage.getItem('ksl_token'))document.documentElement.classList.add(
   function overlay(t){
     var o=document.createElement('div');
     o.style.cssText='position:fixed;inset:0;z-index:100000;background:var(--ms-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--ms-t1);font:600 15px system-ui';
-    o.innerHTML='<div style="width:54px;height:54px;border-radius:50%;border:3px solid rgba(24,160,251,.25);border-top-color:#18a0fb;animation:kshsp 1s linear infinite"></div><div>'+t+'</div><style>@keyframes kshsp{to{transform:rotate(360deg)}}</style>';
+    o.innerHTML='<div style="width:54px;height:54px;border-radius:50%;border:3px solid rgba(243,32,51,.25);border-top-color:#f32033;animation:kshsp 1s linear infinite"></div><div>'+t+'</div><style>@keyframes kshsp{to{transform:rotate(360deg)}}</style>';
     document.body.appendChild(o);
   }
   document.addEventListener('click',function(ev){

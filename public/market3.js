@@ -69,7 +69,7 @@ function m3Card(item) {
       <div class="prod-desc" style="white-space:pre-line;max-height:72px;overflow:hidden;text-overflow:ellipsis">${esc(item.description || 'Instant delivery after purchase.')}</div>
       <div class="prod-footer">
         <div class="prod-price">${out ? '<span style="color:var(--red)">Sold Out</span>' : P(item.price)}</div>
-        <div class="prod-meta"><div class="prod-qty" style="color:${out ? 'var(--red)' : 'var(--green,#18a0fb)'}">${out ? 'Sold Out' : item.stock + ' available'}</div></div>
+        <div class="prod-meta"><div class="prod-qty" style="color:${out ? 'var(--red)' : 'var(--green,#f32033)'}">${out ? 'Sold Out' : item.stock + ' available'}</div></div>
       </div>
       <button class="prod-select-btn" ${out ? 'disabled style="opacity:.5;cursor:not-allowed"' : ''} onclick="m3Open(${item.id})">${out ? 'Sold Out' : '<svg class="icon i-cart" aria-hidden="true"><use href="#i-cart"/></svg> Buy Now'}</button>
     </div></div></div>`;
@@ -136,7 +136,7 @@ function m3ShowKeys(r, id, qty) {
   const partial = r.partial ? `<p style="font-size:13px;color:var(--gold);margin:0 0 8px">Only ${r.quantity} of the ${qty} you ordered were available. The difference was refunded to your balance.</p>` : '';
   const unsaved = r.saved === false ? `<p style="font-size:13px;color:var(--red);margin:0 0 8px"><b>Copy your details now.</b> They are still being added to My Purchases.</p>` : '';
   document.getElementById('m3Result').innerHTML = `<div class="pc-details-wrap" style="margin-top:16px">
-      <p style="color:var(--green,#18a0fb);font-weight:700;margin:0 0 8px">Purchase successful — ${P(r.amountPaid)}</p>
+      <p style="color:var(--green,#f32033);font-weight:700;margin:0 0 8px">Purchase successful — ${P(r.amountPaid)}</p>
       ${partial}${unsaved}
       <pre id="m3Keys" class="pc-details">${esc(keys || 'Delivered')}</pre>
       <button class="copy-details-btn" onclick="navigator.clipboard.writeText(document.getElementById('m3Keys').textContent);showToast('Copied','ok')">Copy Details</button>

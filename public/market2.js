@@ -73,7 +73,7 @@ function m2Card(item) {
       <div class="prod-desc" style="white-space:pre-line;max-height:72px;overflow:hidden;text-overflow:ellipsis">${esc(item.description || 'Instant delivery after purchase.')}</div>
       <div class="prod-footer">
         <div class="prod-price">${out ? '<span style="color:var(--red)">Sold Out</span>' : P(item.price)}</div>
-        <div class="prod-meta"><div class="prod-qty" style="color:${out ? 'var(--red)' : 'var(--green,#18a0fb)'}">${out ? 'Sold Out' : item.stock + ' available'}</div></div>
+        <div class="prod-meta"><div class="prod-qty" style="color:${out ? 'var(--red)' : 'var(--green,#f32033)'}">${out ? 'Sold Out' : item.stock + ' available'}</div></div>
       </div>
       <button class="prod-select-btn" ${out ? 'disabled style="opacity:.5;cursor:not-allowed"' : ''} onclick="m2Open(${item.id})">${out ? 'Sold Out' : '<svg class="icon i-cart" aria-hidden="true"><use href="#i-cart"/></svg> Buy Now'}</button>
     </div></div></div>`;
@@ -131,7 +131,7 @@ async function m2Buy(id) {
     const r = await req('/api/market2/buy', 'POST', { productId: item.productKey, quantity, clientRef: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10) }, true);
     if (r.pending) {
       document.getElementById('m2Result').innerHTML = `<div class="pc-details-wrap" style="margin-top:16px">
-        <p style="color:var(--green,#18a0fb);font-weight:700;margin:0 0 8px">Payment received — ${P(r.amountPaid)}</p>
+        <p style="color:var(--green,#f32033);font-weight:700;margin:0 0 8px">Payment received — ${P(r.amountPaid)}</p>
         <p style="font-size:13px;color:var(--t2);margin:0">${esc(r.message || 'Your credentials are being finalised and will appear in My Purchases shortly. Please do not buy again.')}</p>
         <p style="font-size:12px;color:var(--t2);margin-top:8px"><a href="/purchases">Open My Purchases</a></p></div>`;
       btn.style.display = 'none';
@@ -141,7 +141,7 @@ async function m2Buy(id) {
     }
     const keys = (r.keys || []).join('\n');
     document.getElementById('m2Result').innerHTML = `<div class="pc-details-wrap" style="margin-top:16px">
-      <p style="color:var(--green,#18a0fb);font-weight:700;margin:0 0 8px">Purchase successful — ${P(r.amountPaid)}</p>
+      <p style="color:var(--green,#f32033);font-weight:700;margin:0 0 8px">Purchase successful — ${P(r.amountPaid)}</p>
       <pre id="m2Keys" class="pc-details">${esc(keys || 'Delivered')}</pre>
       <button class="copy-details-btn" onclick="navigator.clipboard.writeText(document.getElementById('m2Keys').textContent);showToast('Copied','ok')">Copy Details</button>
       <p style="font-size:12px;color:var(--t2);margin-top:8px">You can view this again anytime in <a href="/purchases">My Purchases</a>.</p></div>`;
