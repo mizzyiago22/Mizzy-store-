@@ -83,6 +83,7 @@ select.search{appearance:auto}
 /* buy bar */
 .buybar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
 body.has-ms-dock .buybar{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+body.has-ms-dock .sheet .sheet-box{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 html body.has-ms-dock.bn1{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}
 .buybar .wrap{display:flex;align-items:center;gap:12px}
 .total{flex:1;min-width:0}
@@ -117,7 +118,7 @@ h2.sec{font-size:17px;font-weight:800;margin:26px 0 4px}
 .more{display:block;text-align:center;margin:12px 0;font-weight:700}
 
 /* dialog + toast */
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center;z-index:2147483100}
 .sheet.open{display:flex}
 .sheet-box{background:var(--surface);color:var(--text);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));border-top:3px solid var(--red)}
 .sheet-box h3{margin:0 0 12px;font-size:18px}
