@@ -26,16 +26,22 @@
   } catch (e) {}
 
   var memPass = '', memStaff = '';
+  /* the login that last showed the "session ended" box; a different login is needed to clear it */
+  var blockedLogin = null;
   /* the admin page sends its login here (see sendAdminAuthTo in admin.html) */
   window.addEventListener('message', function (e) {
     try {
       if (!window.parent || e.source !== window.parent || e.origin !== location.origin) return;
       var d = e.data; if (!d || d.type !== 'ksl-admin-auth') return;
       var had = !!(memPass || memStaff || sessionStorage.getItem(KEY) || sessionStorage.getItem(KEY_STAFF));
+      var box = document.getElementById('admExpired');
+      var boxOn = !!(box && box.style.display === 'block');
       if (d.pass) { memPass = d.pass; try { sessionStorage.setItem(KEY, d.pass); } catch (x) {} }
       if (d.staff) { memStaff = d.staff; try { sessionStorage.setItem(KEY_STAFF, JSON.stringify({ token: d.staff, account: d.account || null })); } catch (x) {} }
       /* the section loaded before the login arrived: start it again, now with the login in place */
       if (!had && (memPass || memStaff)) location.reload();
+      /* the section already showed "session ended" (login was missing), and a new login has now arrived: reload it so it works */
+      else if (boxOn && (memPass || memStaff) && (d.pass || d.staff) !== blockedLogin) location.reload();
     } catch (x) {}
   });
 
@@ -91,6 +97,7 @@
     var text = document.getElementById('admExpiredMsg');
     var btn = document.getElementById('admExpiredBtn');
     if (kind === 'expired') {
+      blockedLogin = cred().pass || cred().staff || '';
       title.textContent = 'Your admin session has ended';
       text.textContent = 'Please log in to the admin panel again.';
       btn.textContent = 'Log in again';

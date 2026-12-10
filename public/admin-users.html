@@ -124,6 +124,7 @@ html.embed .top { display: none; }
 
   async function api(path, opts) {
     opts = opts || {};
+    if (!pass) { try { pass = sessionStorage.getItem(KEY) || ''; } catch (e) {} }
     var headers = { 'x-admin-passcode': pass };
     if (opts.body) headers['Content-Type'] = 'application/json';
     var r = await fetch(path, { method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
