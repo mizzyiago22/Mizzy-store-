@@ -5,6 +5,37 @@ const DEFAULT_AVATAR_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 let token = localStorage.getItem('ksl_token');
 let currentUser = JSON.parse(localStorage.getItem('ksl_user') || 'null');
 let allMarketLogs = [];
+
+// ── PURCHASE SAFETY NETS ────────────────────────────────────────
+// mzAsk() lives in js/mz-banner.js, which many standalone pages (tools, index, purchases...)
+// never load. Calling it there threw a ReferenceError inside the async buy handlers, so the
+// Buy button silently did nothing once the wallet had enough money. This fallback keeps every
+// page working; mz-banner.js still replaces it with the styled dialog where it is loaded.
+if (typeof window.mzAsk !== 'function') {
+  window.mzAsk = function (message) { return Promise.resolve(window.confirm(String(message == null ? '' : message))); };
+}
+// Sends the buyer to the wallet page. Standalone pages have no #page-deposit, so showPage()
+// would just stay put — go to the real /deposit page instead.
+function goDeposit() {
+  try { document.getElementById('itemModal')?.classList.remove('open'); } catch (e) {}
+  if (document.getElementById('page-deposit')) showPage('deposit');
+  else window.location.href = '/deposit';
+}
+// The balance cached in localStorage goes stale after funding the wallet on another page.
+// Always ask the server right before a purchase so a freshly funded wallet is recognised.
+async function freshBalance() {
+  if (!token) return 0;
+  try {
+    const me = await req('/api/user/me', 'GET', null, true, false, true);
+    if (me && typeof me.balance === 'number') {
+      currentUser = Object.assign(currentUser || {}, { balance: me.balance });
+      localStorage.setItem('ksl_user', JSON.stringify(currentUser));
+      if (typeof updateNav === 'function') { try { updateNav(); } catch (e) {} }
+      return me.balance;
+    }
+  } catch (e) { /* fall back to the cached value below */ }
+  return (currentUser && currentUser.balance) || 0;
+}
 let currentPage = null;
 // If the browser restores a page from its back/forward cache (bfcache) — e.g. tapping the
 // browser's back button — the DOM snapshot can briefly show stale data (old balance, old name)
@@ -1887,7 +1918,7 @@ async function openModal(id) {
  Buy Now — ${P(item.price)}
       </button>
       <div class="m-bal-note">Your balance: ${P2(currentUser?.balance||0)}
-        ${(currentUser?.balance||0)<item.price?` — <a href="#" onclick="closeModal();showPage('deposit')" style="color:var(--gold)">Deposit funds</a>`:''}
+        ${(currentUser?.balance||0)<item.price?` — <a href="/deposit" onclick="event.preventDefault();goDeposit()" style="color:var(--gold)">Deposit funds</a>`:''}
       </div>`;
     }
     const reviews = isTool ? '' : buildReviewsHtml(item);
@@ -1942,10 +1973,9 @@ function closeModal(e) {
 // ── BUY ────────────────────────────────────────────────────────
 async function buySubAccount(logId, subId, price) {
   if (!token) { closeModal(); showPage('login'); return; }
-  if ((currentUser.balance||0) < price) {
+  if ((await freshBalance()) < price) {
     showToast('Insufficient balance! Deposit funds first.','err');
-    document.getElementById('itemModal').classList.remove('open');
-    showPage('deposit'); return;
+    goDeposit(); return;
   }
   if (!await mzAsk(`Are you ready to make this purchase? ${P(price)} will be deducted from your wallet.`)) return;
   const btn=document.getElementById('subBuyBtnBottom');
@@ -2094,10 +2124,9 @@ async function buySelectedSubAccounts() {
   const items = [..._selectedSubAccounts.values()];
   const itemId = items[0].itemId;
   const total = items.reduce((s, i) => s + i.price, 0);
-  if ((currentUser.balance||0) < total) {
+  if ((await freshBalance()) < total) {
     showToast('Insufficient balance! Deposit funds first.','err');
-    document.getElementById('itemModal').classList.remove('open');
-    showPage('deposit'); return;
+    goDeposit(); return;
   }
   if (!await mzAsk(`Buy ${items.length} account${items.length>1?'s':''} for ${P(total)} total? This will be deducted from your wallet.`)) return;
   const btn = document.getElementById('subBuyBtnBottom');
@@ -2126,12 +2155,14 @@ async function buySelectedSubAccounts() {
 }
 async function buyItem(id) {
   if (!token) { closeModal(); showPage('login'); return; }
-  const item=modalCache[id];
-  if (!item) return;
-  if ((currentUser.balance||0)<item.price) {
+  let item=modalCache[id];
+  if (!item) {
+    try { item = modalCache[id] = await req(`/api/logs/${id}`,'GET',null,true); }
+    catch (e) { showToast(e.message || 'Could not load this item — please refresh.','err'); return; }
+  }
+  if ((await freshBalance())<item.price) {
     showToast('Insufficient balance! Deposit funds first.','err');
-    document.getElementById('itemModal').classList.remove('open');
-    showPage('deposit'); return;
+    goDeposit(); return;
   }
   if (!await mzAsk(`Are you ready to make this purchase? ${P(item.price)} will be deducted from your wallet.`)) return;
   const btn=document.getElementById('mbuyBtn');
