@@ -82,6 +82,8 @@ select.search{appearance:auto}
 
 /* buy bar */
 .buybar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+body.has-ms-dock .buybar{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+html body.has-ms-dock.bn1{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}
 .buybar .wrap{display:flex;align-items:center;gap:12px}
 .total{flex:1;min-width:0}
 .total b{display:block;font-size:20px;font-weight:800}
@@ -132,7 +134,7 @@ h2.sec{font-size:17px;font-weight:800;margin:26px 0 4px}
 </style>
 <link rel="stylesheet" href="/css/site-header.css?v=1"/>
 </head>
-<body>
+<body class="bn1">
 <header class="top">
   <div class="wrap">
     <a class="back" href="/buy-number" aria-label="Back to number services">‹</a>
