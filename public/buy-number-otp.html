@@ -212,7 +212,7 @@ async function refreshOne(id,silent=false){
   }catch(e){if(!silent)notice(e.message)}
 }
 async function cancelOrder(id){
-  if(!confirm('Cancel this number? A refund is only issued after the provider confirms cancellation.'))return;
+  if(!(await MizzyUI.confirm('A refund is only issued after the provider confirms cancellation.',{title:'Cancel this number?',okText:'Yes, cancel',cancelText:'Keep number'})))return;
   try{
     const d=await api(OTP+'/cancel/'+encodeURIComponent(id),{method:'POST',body:'{}'});
     const i=orders.findIndex(o=>o.id===id); if(i>=0&&d.order)orders[i]=d.order;
