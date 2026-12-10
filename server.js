@@ -6279,7 +6279,12 @@ app.post('/api/numbers/buy', auth, async (req, res) => {
 app.get('/api/numbers/status/:orderId', auth, async (req, res) => {
  try {
  let listing = await NumberListing.findOne({ _id: req.params.orderId, soldTo: req.user._id });
- if (!listing) return res.status(404).json({ error: 'Order not found' });
+ if (!listing) {
+ // Not a Buy Number 1 listing: it may be a Buy Number 2 order, which the History page opens the same way.
+ const otpOrder = app.locals.buyNumber2Detail ? await app.locals.buyNumber2Detail(req.user._id, req.params.orderId) : null;
+ if (otpOrder) return res.json(otpOrder);
+ return res.status(404).json({ error: 'Order not found' });
+ }
  if (listing.status === 'sold' && !listing.code) {
  try {
  const code = await fetchCodeFromProvider(listing);
@@ -6391,6 +6396,34 @@ app.get('/api/numbers/my-orders/search', auth, async (req, res) => {
  else filter.$and.push({ status });
  }
 
+ const toRow = (l) => ({
+ id: l._id, provider: l.provider, country: l.country, phoneNumber: l.phoneNumber,
+ status: l.code ? 'delivered' : l.status === 'sold' ? 'pending' : l.status,
+ code: l.code, expiresAt: l.expiresAt, createdAt: l.soldAt || l.createdAt, sellPrice: l.sellPrice,
+ server: l.server || 'server1',
+ codeAddedAt: l.codeAddedAt || null, cancelledAt: l.cancelledAt || null, expiredAt: l.expiredAt || null, operator: l.operator || '', providerCancelled: !!l.providerCancelled,
+ refunded: l.status === 'expired' || l.status === 'cancelled' ? l.sellPrice : null
+ });
+
+ // Buy Number 2 orders are stored separately (SmsCoolOrder), so on the Buy Number 2 tab they are merged into this list.
+ const otpRows = server === 'server1' && app.locals.buyNumber2History
+ ? await app.locals.buyNumber2History(req.user._id, { q, status, from: (from && !isNaN(from)) ? from : null, to: (to && !isNaN(to)) ? to : null })
+ : [];
+
+ if (otpRows.length) {
+ const listings = await NumberListing.find(filter).sort({ soldAt: -1, createdAt: -1 }).limit(2000);
+ for (const l of listings) await expireStaleNumberOrder(l);
+ const merged = [...listings.map(toRow), ...otpRows]
+ .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+ const total = merged.length;
+ const pages = Math.max(1, Math.ceil(total / limit));
+ const safePage = Math.min(page, pages);
+ return res.json({
+ server, page: safePage, pages, limit, total,
+ orders: merged.slice((safePage - 1) * limit, safePage * limit)
+ });
+ }
+
  const total = await NumberListing.countDocuments(filter);
  const pages = Math.max(1, Math.ceil(total / limit));
  const safePage = Math.min(page, pages);
@@ -6402,14 +6435,7 @@ app.get('/api/numbers/my-orders/search', auth, async (req, res) => {
 
  res.json({
  server, page: safePage, pages, limit, total,
- orders: rows.map(l => ({
- id: l._id, provider: l.provider, country: l.country, phoneNumber: l.phoneNumber,
- status: l.code ? 'delivered' : l.status === 'sold' ? 'pending' : l.status,
- code: l.code, expiresAt: l.expiresAt, createdAt: l.soldAt || l.createdAt, sellPrice: l.sellPrice,
- server: l.server || 'server1',
- codeAddedAt: l.codeAddedAt || null, cancelledAt: l.cancelledAt || null, expiredAt: l.expiredAt || null, operator: l.operator || '', providerCancelled: !!l.providerCancelled,
- refunded: l.status === 'expired' || l.status === 'cancelled' ? l.sellPrice : null
- }))
+ orders: rows.map(toRow)
  });
  } catch (e) { res.status(500).json({ error: 'Failed to search orders' }); }
 });
