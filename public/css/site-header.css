@@ -160,5 +160,5 @@ body[data-std-recommended]:not(.std-keep-wallet) .std-hide-balance { display: no
 .std-header .std-burger { margin-left: auto; flex: 0 0 44px; }
 #kslBackBar, .app-backbar { display: none !important; }
 
-/* Recommended row removed everywhere */
-.std-recommended, .std-rec-head, .std-rec-row { display: none !important; }
+/* Recommended row: dashboard only (the dashboard body has class dx-page) */
+body:not(.dx-page) .std-recommended, body:not(.dx-page) .std-rec-head, body:not(.dx-page) .std-rec-row { display: none !important; }
