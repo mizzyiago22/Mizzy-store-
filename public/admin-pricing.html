@@ -88,9 +88,10 @@ button:disabled{opacity:.5}
   </div>
 
   <div class="card">
-    <h2><span class="step">4</span>Products — search and set one price</h2>
-    <p class="hint">Type part of a product name. Type your own price and press Save.</p>
-    <div class="row"><input id="q" placeholder="Search products…" style="flex:1 1 220px"/><label class="hint" style="margin:0"><input type="checkbox" id="allCats"/> search all categories</label></div>
+    <h2><span class="step">4</span>Products in this category — edit any price</h2>
+    <p class="hint">Every product in the category you picked in step 3 is listed below. Change a price and press Save on that product. Use the search box to narrow the list.</p>
+    <div class="row"><input id="q" placeholder="Search within this category…" style="flex:1 1 220px"/><label class="hint" style="margin:0"><input type="checkbox" id="allCats"/> search all categories</label></div>
+    <div id="prodCount" class="hint" style="margin:8px 0"></div>
     <div id="prods" class="hint">Loading…</div>
   </div>
 
@@ -239,9 +240,10 @@ button:disabled{opacity:.5}
       var t = norm(i.title + ' ' + i.label); return q.every(function (w) { return t.indexOf(w) > -1; });
     }).sort(function (a, b) { return a.title.localeCompare(b.title); });
     var box = $('prods');
+    var pc = $('prodCount'); if (pc) pc.textContent = rows.length ? (all ? 'All categories' : cat) + ': ' + rows.length + ' product' + (rows.length === 1 ? '' : 's') : '';
     if (!rows.length) { box.className = 'hint'; box.textContent = st.items.length ? 'No product matches.' : 'No products.'; return; }
     box.className = '';
-    var shown = rows.slice(0, 60);
+    var shown = rows;   // the whole category is listed, no cap
     box.innerHTML = shown.map(function (i, n) {
       var rule = st.mk !== 'm1' ? ruleFor(st.mk, i.category) : null;
       var whole = st.mk !== 'm1' ? st.whole[st.mk] : null, parts = [];
@@ -252,7 +254,7 @@ button:disabled{opacity:.5}
       var line = parts.join(' → ') + ' → Customers pay <b>' + naira(i.live) + '</b>' + (i.priced === false ? ' · hidden (no price)' : '') + (i.enabled === false ? ' · switched off' : '');
       return '<div class="prod' + (i.enabled === false ? ' isoff' : '') + '" data-n="' + n + '"><div class="nm"><b>' + esc(i.title) + (i.label ? ' — ' + esc(i.label) : '') + '</b><small>' + esc(i.category) + ' · ' + line + '</small></div>' +
         '<div class="ctl">' + (st.mk !== 'm1' ? '<button type="button" class="tg ' + (i.enabled === false ? 'off' : 'on') + '" data-tg="1" title="Show or hide this product from customers">' + (i.enabled === false ? 'OFF' : 'ON') + '</button>' : '') + '<input type="number" min="1" step="any" value="' + (i.base > 0 ? Math.round(i.base) : '') + '" placeholder="Your price"/><button>Save</button><span class="msg"></span></div></div>';
-    }).join('') + (rows.length > 60 ? '<div class="hint">Showing the first 60 of ' + rows.length + ' — type more of the name to narrow it down.</div>' : '');
+    }).join('');
     box._rows = shown;
   }
   var tmr; $('q').addEventListener('input', function () { clearTimeout(tmr); tmr = setTimeout(drawProds, 200); });
