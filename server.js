@@ -1710,6 +1710,9 @@ const anyAdminAuth = async (req, res, next) => {
 };
 // Admin → Features tab: feature and category switches
 FF.routes(app, { anyAdminAuth });
+// Promo codes (admin-created discounts used in the Order Summary popup) — see lib/promos.js.
+// Registered BEFORE the marketplace / logs / working-pics buy routes so it can wrap them.
+require('./lib/promos').register(app, { mongoose, User, Transaction, auth, anyAdminAuth });
 // Marketplace 2 (Sameeha Social Hub API) + marketplace on/off switches — see lib/market2.js
 require('./lib/market2').register(app, { mongoose, User, Transaction, auth, anyAdminAuth, sendAdminEmail });
 // Marketplace 5 (Spencer Store API) — see lib/market5.js
