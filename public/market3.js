@@ -184,17 +184,19 @@ async function m3Buy(id) {
   if (typeof token === 'undefined' || !token) { showToast('Please log in to buy', 'err'); setTimeout(() => { window.location.href = '/login'; }, 800); return; }
   const item = m3Items.find(i => i.id === id);
   if (!item?.productKey) { showToast('Refresh the marketplace and choose the product again.', 'err'); return; }
+  let promoCode = '';
   if (window.mzOrderSummary) {
     const sum = await window.mzOrderSummary({ title: item.title, unitPrice: item.price, qty: parseInt(document.getElementById('m3Qty').value, 10) || 1, maxQty: Math.min(item.stock || 1, 100) });
     if (!sum) return;
     document.getElementById('m3Qty').value = sum.qty;
+    promoCode = sum.promoCode || '';
   }
   const btn = document.getElementById('m3BuyBtn');
   const quantity = Math.max(1, parseInt(document.getElementById('m3Qty').value, 10) || 1);
   const ref = m3Ref || (m3Ref = m3NewRef());
   btn.disabled = true; btn.textContent = 'Processing…';
   try {
-    const r = await req('/api/market3/buy', 'POST', { productId: item.productKey, quantity, clientRef: ref }, true);
+    const r = await req('/api/market3/buy', 'POST', { productId: item.productKey, quantity, clientRef: ref, promoCode }, true);
     m3Ref = m3NewRef();
     if (r.pending) return m3ShowPending(r, id, quantity);
     m3ShowKeys(r, id, quantity);

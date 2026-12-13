@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head><style id="mzEarlyBlack">html,body{background:#000!important;color-scheme:dark}</style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Promo codes · Admin</title>
+<style>
+:root{--bg:#161616;--card:#202020;--line:#363636;--txt:#efeeee;--mut:#a0a0a0;--blue:#f53c4d;--green:#22c55e;--red:#ef4444;--amber:#f59e0b}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f8f8f8;--card:#fff;--line:#e8e7e7;--txt:#1c1c1c;--mut:#787878}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top b{font-size:17px}
+.wrap{max-width:820px;margin:0 auto;padding:14px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 8px}
+label{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
+input,select{width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--txt);font:inherit}
+select{background:var(--card)}
+button{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--txt);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+button.good{border-color:var(--green);color:var(--green)}
+button.bad{border-color:var(--red);color:var(--red)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dur{display:grid;grid-template-columns:1fr 110px;gap:8px}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+.mut{color:var(--mut);font-size:12.5px}
+.msg{font-size:13px;min-height:18px;margin-top:8px}.msg.err{color:var(--red)}.msg.ok{color:var(--green)}
+.gate{max-width:360px;margin:12vh auto;padding:0 16px}
+.hidden{display:none!important}
+.pr{padding:12px 0;border-bottom:1px solid var(--line)}.pr:last-child{border-bottom:0}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.code{font:800 17px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:800;border:1px solid var(--line);margin-left:8px;vertical-align:middle}
+.pill.active{color:var(--green);border-color:var(--green)}.pill.off,.pill.expired,.pill.full{color:var(--red);border-color:var(--red)}.pill.scheduled{color:var(--amber);border-color:var(--amber)}
+.meta{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 10px}
+.meta span{font-size:13px}.meta b{font-weight:800}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.uses{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+.uses div{padding:4px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.uses div:last-child{border-bottom:0}
+html.embed .top{display:none}
+</style>
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+</head>
+<body>
+<div class="top"><b>Promo codes</b><button type="button" id="lockBtn">Lock</button></div>
+
+<div id="gate" class="gate hidden">
+  <div class="card">
+    <form id="gateForm" autocomplete="off">
+      <input id="passIn" type="password" placeholder="Admin passcode" required/>
+      <div style="height:10px"></div>
+      <button class="on" type="submit" style="width:100%">Open</button>
+      <div class="msg err" id="gateMsg"></div>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="wrap hidden">
+  <div class="card">
+    <h2>Create a promo code</h2>
+    <p class="mut" style="margin:0 0 10px">The customer types the code in the Order Summary popup when buying from the marketplace, tools or working pictures. The discount is taken off that order and each customer can use a code once.</p>
+    <form id="newForm" autocomplete="off">
+      <div class="grid">
+        <label>Code (leave empty to generate one)<input id="fCode" maxlength="24" placeholder="e.g. WELCOME100" style="text-transform:uppercase"/></label>
+        <label>Discount amount (₦)<input id="fAmount" type="number" min="1" step="1" placeholder="e.g. 100" required/></label>
+        <label>Number of users who can use it (0 = unlimited)<input id="fUsers" type="number" min="0" step="1" value="50"/></label>
+        <label>Duration (0 = never expires)
+          <span class="dur"><input id="fDur" type="number" min="0" step="1" value="7"/>
+          <select id="fUnit"><option value="1">Hours</option><option value="24" selected>Days</option></select></span>
+        </label>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap">
+        <span class="msg" id="newMsg" style="margin:0"></span>
+        <button class="on" type="submit">Create promo code</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Your promo codes</h2>
+    <div id="list"><p class="mut">Loading…</p></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  if (window.top !== window.self) document.documentElement.classList.add('embed');
+  var KEY = 'ksl_admin_pass', pass = '';
+  try { pass = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function naira(n) { return '\u20A6' + Math.round(Number(n) || 0).toLocaleString('en-NG'); }
+  function msg(id, t, ok) { var e = $(id); e.textContent = t || ''; e.className = 'msg ' + (ok ? 'ok' : 'err'); }
+
+  async function api(path, opts) {
+    opts = opts || {};
+    var h = { 'x-admin-passcode': pass };
+    if (opts.body) h['Content-Type'] = 'application/json';
+    var r = await fetch(path, { method: opts.method || 'GET', headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined });
+    var d = {}; try { d = await r.json(); } catch (e) {}
+    if (!r.ok) throw new Error(d.error || ('Request failed (' + r.status + ')'));
+    return d;
+  }
+  function showGate(err) { $('app').classList.add('hidden'); $('gate').classList.remove('hidden'); msg('gateMsg', err || '', false); $('passIn').focus(); }
+  function showApp() { $('gate').classList.add('hidden'); $('app').classList.remove('hidden'); load(); }
+
+  $('gateForm').addEventListener('submit', async function (e) {
+    e.preventDefault(); pass = $('passIn').value.trim();
+    try { await api('/api/admin/promos'); try { sessionStorage.setItem(KEY, pass); } catch (x) {} showApp(); }
+    catch (err) { pass = ''; showGate('Wrong passcode.'); }
+  });
+  $('lockBtn').addEventListener('click', function () { pass = ''; try { sessionStorage.removeItem(KEY); } catch (e) {} showGate(''); });
+
+  var LABEL = { active: 'Active', off: 'Switched off', expired: 'Expired', full: 'User limit reached', scheduled: 'Not started' };
+  function when(d) {
+    if (!d) return 'Never expires';
+    var t = new Date(d), left = t.getTime() - Date.now();
+    var s = t.toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' });
+    if (left <= 0) return 'Expired ' + s;
+    var h = Math.floor(left / 3600000), days = Math.floor(h / 24);
+    return 'Ends ' + s + ' (' + (days >= 1 ? days + 'd ' + (h % 24) + 'h' : h + 'h') + ' left)';
+  }
+
+  async function load() {
+    try {
+      var rows = await api('/api/admin/promos');
+      $('list').innerHTML = rows.length ? rows.map(function (p) {
+        return '<div class="pr" data-id="' + p.id + '">' +
+          '<div class="ph"><div><span class="code">' + esc(p.code) + '</span><span class="pill ' + p.status + '">' + LABEL[p.status] + '</span></div>' +
+          '<div class="acts"><button type="button" data-a="uses">Who used it</button>' +
+          '<button type="button" data-a="toggle" class="' + (p.active ? 'bad' : 'good') + '">' + (p.active ? 'Switch off' : 'Switch on') + '</button>' +
+          '<button type="button" data-a="del" class="bad">Delete</button></div></div>' +
+          '<div class="meta"><span>Discount: <b>' + naira(p.amount) + '</b></span>' +
+          '<span>Used: <b>' + p.used + ' / ' + (p.maxUses > 0 ? p.maxUses : '\u221E') + '</b></span>' +
+          '<span>' + esc(when(p.expiresAt)) + '</span></div>' +
+          '<div class="uses hidden"></div></div>';
+      }).join('') : '<p class="mut">No promo codes yet. Create your first one above.</p>';
+    } catch (err) { $('list').innerHTML = '<p class="msg err">' + esc(err.message) + '</p>'; }
+  }
+
+  $('newForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var hrs = (Number($('fDur').value) || 0) * Number($('fUnit').value);
+    try {
+      var p = await api('/api/admin/promos', { method: 'POST', body: { code: $('fCode').value, amount: $('fAmount').value, maxUses: $('fUsers').value, durationHours: hrs } });
+      msg('newMsg', 'Created ' + p.code + '.', true);
+      $('fCode').value = ''; $('fAmount').value = '';
+      load();
+    } catch (err) { msg('newMsg', err.message, false); }
+  });
+
+  $('list').addEventListener('click', async function (e) {
+    var b = e.target.closest('button[data-a]'); if (!b) return;
+    var box = b.closest('.pr'), id = box.getAttribute('data-id'), a = b.getAttribute('data-a');
+    try {
+      if (a === 'toggle') { await api('/api/admin/promos/' + id, { method: 'PUT', body: { active: b.classList.contains('good') } }); load(); }
+      else if (a === 'del') {
+        if (!confirm('Delete this promo code? Customers will no longer be able to use it.')) return;
+        await api('/api/admin/promos/' + id, { method: 'DELETE' }); load();
+      } else if (a === 'uses') {
+        var u = box.querySelector('.uses');
+        if (!u.classList.contains('hidden')) { u.classList.add('hidden'); return; }
+        var rows = await api('/api/admin/promos/' + id + '/uses');
+        u.innerHTML = rows.length ? rows.map(function (r) {
+          return '<div><span>' + esc(r.name || r.email) + ' <span class="mut">' + esc(r.name ? r.email : '') + '</span></span><span>' + naira(r.amount) + ' · ' + new Date(r.at).toLocaleDateString('en-NG') + '</span></div>';
+        }).join('') : '<span class="mut">Nobody has used this code yet.</span>';
+        u.classList.remove('hidden');
+      }
+    } catch (err) { alert(err.message); }
+  });
+
+  if (pass) { api('/api/admin/promos').then(showApp).catch(function () { pass = ''; showGate(''); }); } else showGate('');
+})();
+</script>
+</body>
+</html>

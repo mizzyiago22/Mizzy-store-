@@ -65,9 +65,9 @@ async function checkOne(id,silent){try{const d=await api('/api/temp-email/code/'
 async function cancelOne(id){if(!(await MizzyUI.confirm('Cancel this email and get a refund?',{title:'Cancel & refund',okText:'Cancel email'})))return;try{const d=await api('/api/temp-email/cancel/'+encodeURIComponent(id),{method:'POST',body:'{}'});const i=orders.findIndex(o=>o.id===id);if(i>=0)orders[i]=d.order;renderOrders();notice('Cancelled — your refund was added to your wallet.')}catch(e){notice(e.message)}}
 if(!token())location.href='/login?next=/temp-email';else{loadOptions();loadOrders()}
 </script>
-<script src="/js/mz-banner.js?v=9" defer></script>
+<script src="/js/mz-banner.js?v=10" defer></script>
 <script src="/js/mz-select.js?v=1" defer></script>
 <script src="/js/app-shell.js?v=6" defer></script>
-<script src="/js/site-header.js?v=9" defer></script>
+<script src="/js/site-header.js?v=10" defer></script>
 <script src="/js/mys-dock.js?v=2" defer></script>
 <script src="/js/feature-gate.js?v=2" defer></script></body></html>

@@ -124,16 +124,18 @@ async function m2Buy(id) {
   if (typeof token === 'undefined' || !token) { showToast('Please log in to buy', 'err'); setTimeout(() => { window.location.href = '/login'; }, 800); return; }
   const item = m2Items.find(i => i.id === id);
   if (!item?.productKey) { showToast('Refresh the marketplace and choose the product again.', 'err'); return; }
+  let promoCode = '';
   if (window.mzOrderSummary) {
     const sum = await window.mzOrderSummary({ title: item.title, unitPrice: item.price, qty: parseInt(document.getElementById('m2Qty').value, 10) || 1, maxQty: Math.min(item.stock || 1, 100) });
     if (!sum) return;
     document.getElementById('m2Qty').value = sum.qty;
+    promoCode = sum.promoCode || '';
   }
   const btn = document.getElementById('m2BuyBtn');
   const quantity = Math.max(1, parseInt(document.getElementById('m2Qty').value, 10) || 1);
   btn.disabled = true; btn.textContent = 'Processing…';
   try {
-    const r = await req('/api/market2/buy', 'POST', { productId: item.productKey, quantity, clientRef: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10) }, true);
+    const r = await req('/api/market2/buy', 'POST', { productId: item.productKey, quantity, clientRef: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10), promoCode }, true);
     if (r.pending) {
       document.getElementById('m2Result').innerHTML = `<div class="pc-details-wrap" style="margin-top:16px">
         <p style="color:var(--green,#f32033);font-weight:700;margin:0 0 8px">Payment received — ${P(r.amountPaid)}</p>

@@ -68,8 +68,8 @@
   </nav>
   <div id="view"><p class="note">Loading…</p></div>
 </main>
-<script src="/js/mz-banner.js?v=9"></script>
-<script src="/js/site-header.js?v=9" defer></script>
+<script src="/js/mz-banner.js?v=10"></script>
+<script src="/js/site-header.js?v=10" defer></script>
 <script>
 (function () {
   'use strict';
@@ -245,7 +245,7 @@
       fetch('/api/market4/buy', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
-        body: JSON.stringify({ productId: parseInt(p.id, 10), quantity: sum.qty, clientRef: ref })
+        body: JSON.stringify({ productId: parseInt(p.id, 10), quantity: sum.qty, clientRef: ref, promoCode: sum.promoCode || '' })
       })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {

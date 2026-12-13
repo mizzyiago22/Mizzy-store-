@@ -790,6 +790,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
 <div id="tab-instantadm" class="tab-panel"><iframe class="adm-embed" src="/admin-instant.html" title="Fast SMS"></iframe></div>
 <div id="tab-pricingcenter" class="tab-panel"><iframe class="adm-embed" src="/admin-pricing.html?v=1" title="Marketplace prices"></iframe></div>
 <div id="tab-pricesadm" class="tab-panel"><iframe class="adm-embed" src="/admin-prices.html?v=3" title="Prices"></iframe></div>
+<div id="tab-promosadm" class="tab-panel"><iframe class="adm-embed" src="/admin-promos.html?v=1" title="Promo codes"></iframe></div>
 <div id="tab-features" class="tab-panel">
   <div class="sec">
     <h2 style="margin-top:0">Features: turn on / off</h2>
@@ -2417,6 +2418,7 @@ const ADMIN_NAV = [
     { tab:"instantadm", icon:"i-smartphone", label:"Fast SMS pricing", keywords:"instant fast sms numbers tiger markup percent fixed price profit hide countries services Fast SMS: prices & markup" },
     { tab:"numbers2", icon:"i-smartphone", label:"Number pricing & stock", owner:true, keywords:"Number pricing & stock" },
     { tab:"pricesadm", icon:"i-smartphone", label:"Service price adjustments", owner:true, keywords:"price prices adjust add minus subtract increase decrease marketplace rentals temp email buy number boosting percent naira Number, email, rental & boost price adjust" },
+    { tab:"promosadm", icon:"i-gift", label:"Promo codes", owner:true, keywords:"promo code coupon discount voucher users limit duration expire Promo codes: discount, users & duration" },
   ]},
   { group:"Marketplaces", owner:true, items:[
     { tab:"logs", icon:"i-package", label:"Marketplace 1: listings", owner:true, keywords:"Logs" },
@@ -6559,7 +6561,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(pollNumberAlerts, 120000);
 });
 </script>
-<script src="/js/mz-banner.js?v=9"></script>
+<script src="/js/mz-banner.js?v=10"></script>
 <script src="js/i18n.js?v=20260910a" defer></script>
 <script src="js/country-select.js?v=20260910a" defer></script>
 <script src="js/global-pay.js?v=20260910a" defer></script>

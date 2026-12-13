@@ -14,11 +14,11 @@
 </div>
 <div id="mspToast"></div>
 <script src="/js/site-banner.js"></script>
-<script src="/js/mz-banner.js?v=9"></script>
+<script src="/js/mz-banner.js?v=10"></script>
 <script>
 var TOKEN=localStorage.getItem('ksl_token'); if(!TOKEN) location.href='/login';
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function api(u,m){return fetch(u,{method:m||'GET',headers:{Authorization:'Bearer '+TOKEN}}).then(function(r){return r.json().then(function(d){if(r.status===401){location.href='/login'}if(!r.ok)throw new Error(d.error||'Something went wrong');return d})})}
+function api(u,m,b){var h={Authorization:'Bearer '+TOKEN};if(b)h['Content-Type']='application/json';return fetch(u,{method:m||'GET',headers:h,body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(d){if(r.status===401){location.href='/login'}if(!r.ok)throw new Error(d.error||'Something went wrong');return d})})}
 function toast(t){var e=document.getElementById('mspToast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none'},2600)}
 function money(n){return '\u20a6'+Number(n||0).toLocaleString()}
 function logo(u,t){return u?'<img class="msp-logo" src="'+esc(u)+'" alt="">':'<div class="msp-logo" style="display:grid;place-items:center;font-weight:800">'+esc((t||'?')[0])+'</div>'}
@@ -58,7 +58,7 @@ function buy(id,btn,title,price){
   (window.mzOrderSummary?mzOrderSummary({title:title,unitPrice:price,maxQty:1}):Promise.resolve(confirm('Buy '+title+'?')?{qty:1}:null)).then(function(ok){
     if(!ok)return;
     btn.disabled=true;
-    api('/api/working-pics/'+id+'/buy','POST').then(function(r){mzBanner(title+' — '+money(price)+' paid. Your details are below.','ok',{title:'Purchase successful'});bal();var o=r.order;
+    api('/api/working-pics/'+id+'/buy','POST',ok&&ok.promoCode?{promoCode:ok.promoCode}:null).then(function(r){mzBanner(title+' — '+money(Math.max(0,price-(r.promoDiscount||0)))+' paid. Your details are below.','ok',{title:'Purchase successful'});bal();var o=r.order;
       var host=btn.closest('.wp-body')||btn.closest('.wp-card')||btn.closest('.msp-card');host.insertAdjacentHTML('beforeend',delivered(o));btn.innerHTML='Purchased';
     }).catch(function(e){mzBanner(e.message,'err',{title:'Purchase failed'});btn.disabled=false;shop()});
   });
@@ -74,6 +74,6 @@ function tab(t){document.getElementById('list').classList.toggle('msp-two',t==='
 document.getElementById('list').classList.add('msp-two');bal();shop();
 </script><script src="/js/float-tools.js" defer></script>
 <script src="/js/support-dock.js?v=1" defer></script>
-<script src="/js/site-header.js?v=9" defer></script>
+<script src="/js/site-header.js?v=10" defer></script>
 <script src="/js/mys-dock.js?v=2" defer></script>
 <script src="/js/feature-gate.js?v=2" defer></script></body></html>

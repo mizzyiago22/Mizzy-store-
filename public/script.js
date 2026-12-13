@@ -1973,17 +1973,18 @@ function closeModal(e) {
 // ── BUY ────────────────────────────────────────────────────────
 async function buySubAccount(logId, subId, price) {
   if (!token) { closeModal(); showPage('login'); return; }
-  if ((await freshBalance()) < price) {
+  let _promo='', _disc=0;
+  { const _t=((document.querySelector('#modalBody .m-title')||{}).textContent||'').trim()||'Account purchase';
+    if (window.mzOrderSummary) { const _s=await mzOrderSummary({ title:_t, unitPrice:price, maxQty:1 }); if (!_s) return; _promo=_s.promoCode||''; _disc=_s.discount||0; }
+    else if (!await mzAsk(`Are you ready to make this purchase? ${P(price)} will be deducted from your wallet.`)) return; }
+  if ((await freshBalance()) < price - _disc) {
     showToast('Insufficient balance! Deposit funds first.','err');
     goDeposit(); return;
   }
-  { const _t=((document.querySelector('#modalBody .m-title')||{}).textContent||'').trim()||'Account purchase';
-    if (window.mzOrderSummary) { if (!await mzOrderSummary({ title:_t, unitPrice:price, maxQty:1 })) return; }
-    else if (!await mzAsk(`Are you ready to make this purchase? ${P(price)} will be deducted from your wallet.`)) return; }
   const btn=document.getElementById('subBuyBtnBottom');
   if (btn) { btn.disabled=true; btn.textContent='Processing...'; }
   try {
-    const data=await req(`/api/logs/buy/${logId}`,'POST',{ subAccountId: subId },true);
+    const data=await req(`/api/logs/buy/${logId}`,'POST',{ subAccountId: subId, promoCode:_promo },true);
     currentUser.balance=data.newBalance;
     localStorage.setItem('ksl_user',JSON.stringify(currentUser));
     updateNav(); delete modalCache[logId]; allMarketLogs=[];
@@ -2162,16 +2163,17 @@ async function buyItem(id) {
     try { item = modalCache[id] = await req(`/api/logs/${id}`,'GET',null,true); }
     catch (e) { showToast(e.message || 'Could not load this item — please refresh.','err'); return; }
   }
-  if ((await freshBalance())<item.price) {
+  let _promo='', _disc=0;
+  if (window.mzOrderSummary) { const _s=await mzOrderSummary({ title:item.title, unitPrice:item.price, maxQty:1 }); if (!_s) return; _promo=_s.promoCode||''; _disc=_s.discount||0; }
+  else if (!await mzAsk(`Are you ready to make this purchase? ${P(item.price)} will be deducted from your wallet.`)) return;
+  if ((await freshBalance())<item.price-_disc) {
     showToast('Insufficient balance! Deposit funds first.','err');
     goDeposit(); return;
   }
-  if (window.mzOrderSummary) { if (!await mzOrderSummary({ title:item.title, unitPrice:item.price, maxQty:1 })) return; }
-  else if (!await mzAsk(`Are you ready to make this purchase? ${P(item.price)} will be deducted from your wallet.`)) return;
   const btn=document.getElementById('mbuyBtn');
   if (btn) { btn.disabled=true; btn.textContent='Processing...'; }
   try {
-    const data=await req(`/api/logs/buy/${id}`,'POST',{},true);
+    const data=await req(`/api/logs/buy/${id}`,'POST',{ promoCode:_promo },true);
     currentUser.balance=data.newBalance;
     localStorage.setItem('ksl_user',JSON.stringify(currentUser));
     updateNav(); delete modalCache[id]; allMarketLogs=[];
