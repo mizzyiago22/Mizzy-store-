@@ -5,7 +5,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Marketplace 2 | Nexa Suite</title>
-  <link rel="stylesheet" href="/css/site-header.css?v=1"/>
+  <link rel="stylesheet" href="/css/site-header.css?v=9"/>
   <link rel="stylesheet" href="/css/mizzy-unified.css?v=2"/>
   <style>
     .seg { display:flex; gap:8px; margin:6px 0 16px; }
@@ -68,8 +68,8 @@
   </nav>
   <div id="view"><p class="note">Loading…</p></div>
 </main>
-<script src="/js/mz-banner.js?v=3"></script>
-<script src="/js/site-header.js?v=3" defer></script>
+<script src="/js/mz-banner.js?v=9"></script>
+<script src="/js/site-header.js?v=9" defer></script>
 <script>
 (function () {
   'use strict';
@@ -235,17 +235,17 @@
 
   function buy(p) {
     var ref = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random());
-    var ask = window.mzConfirm
-      ? window.mzConfirm({ type: 'info', title: 'Buy ' + (p.title || 'this product') + '?', message: 'About ' + money(p.price) + ' will be taken from your wallet.', description: p.description || '', confirmText: 'Buy now', cancelText: 'Cancel' })
-      : Promise.resolve(window.confirm('Buy ' + (p.title || 'this product') + ' for ' + money(p.price) + '?'));
-    ask.then(function (ok) {
-      if (!ok) return;
+    var ask = window.mzOrderSummary
+      ? window.mzOrderSummary({ title: p.title || 'this product', unitPrice: p.price, maxQty: Math.max(1, Math.min(Number(p.stock) || 1, 100)) })
+      : Promise.resolve(window.confirm('Buy ' + (p.title || 'this product') + ' for ' + money(p.price) + '?') ? { qty: 1 } : null);
+    ask.then(function (sum) {
+      if (!sum) return;
       var t = token();
       if (!t) { toast('Please sign in first.', 'err'); return; }
       fetch('/api/market4/buy', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
-        body: JSON.stringify({ productId: parseInt(p.id, 10), quantity: 1, clientRef: ref })
+        body: JSON.stringify({ productId: parseInt(p.id, 10), quantity: sum.qty, clientRef: ref })
       })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {

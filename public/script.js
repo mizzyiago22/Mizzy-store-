@@ -1977,7 +1977,9 @@ async function buySubAccount(logId, subId, price) {
     showToast('Insufficient balance! Deposit funds first.','err');
     goDeposit(); return;
   }
-  if (!await mzAsk(`Are you ready to make this purchase? ${P(price)} will be deducted from your wallet.`)) return;
+  { const _t=((document.querySelector('#modalBody .m-title')||{}).textContent||'').trim()||'Account purchase';
+    if (window.mzOrderSummary) { if (!await mzOrderSummary({ title:_t, unitPrice:price, maxQty:1 })) return; }
+    else if (!await mzAsk(`Are you ready to make this purchase? ${P(price)} will be deducted from your wallet.`)) return; }
   const btn=document.getElementById('subBuyBtnBottom');
   if (btn) { btn.disabled=true; btn.textContent='Processing...'; }
   try {
@@ -2164,7 +2166,8 @@ async function buyItem(id) {
     showToast('Insufficient balance! Deposit funds first.','err');
     goDeposit(); return;
   }
-  if (!await mzAsk(`Are you ready to make this purchase? ${P(item.price)} will be deducted from your wallet.`)) return;
+  if (window.mzOrderSummary) { if (!await mzOrderSummary({ title:item.title, unitPrice:item.price, maxQty:1 })) return; }
+  else if (!await mzAsk(`Are you ready to make this purchase? ${P(item.price)} will be deducted from your wallet.`)) return;
   const btn=document.getElementById('mbuyBtn');
   if (btn) { btn.disabled=true; btn.textContent='Processing...'; }
   try {

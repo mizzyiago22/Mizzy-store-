@@ -4,7 +4,7 @@
 <script>try{var t=localStorage.getItem('ksl_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <title>Working Pics | Nexa Suite</title><link rel="stylesheet" href="/css/smooth.css?v=3"/>
 <script src="/js/smooth-nav.js?v=3" defer></script>
-  <link rel="stylesheet" href="/css/site-header.css?v=2"/>
+  <link rel="stylesheet" href="/css/site-header.css?v=9"/>
 <link rel="stylesheet" href="/css/mizzy-contrast-fix.css?v=1">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2"><link rel="icon" type="image/png" href="/favicon.png?v=2"><link rel="shortcut icon" href="/favicon.png?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="stylesheet" id="mzRedBlackCss" href="/css/mizzy-redblack.css?v=2"></head><body data-std-recommended>
 <div class="msp">
@@ -14,7 +14,7 @@
 </div>
 <div id="mspToast"></div>
 <script src="/js/site-banner.js"></script>
-<script src="/js/mz-banner.js?v=2"></script>
+<script src="/js/mz-banner.js?v=9"></script>
 <script>
 var TOKEN=localStorage.getItem('ksl_token'); if(!TOKEN) location.href='/login';
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -55,7 +55,7 @@ function shop(){
   }).catch(function(e){document.getElementById('list').innerHTML='<div class="msp-empty">'+esc(e.message)+'</div>'});
 }
 function buy(id,btn,title,price){
-  mzConfirm({type:'info',title:'Buy working picture?',message:title+'\n'+money(price)+' will be deducted from your wallet now.',confirmText:'Buy now',cancelText:'Not now'}).then(function(ok){
+  (window.mzOrderSummary?mzOrderSummary({title:title,unitPrice:price,maxQty:1}):Promise.resolve(confirm('Buy '+title+'?')?{qty:1}:null)).then(function(ok){
     if(!ok)return;
     btn.disabled=true;
     api('/api/working-pics/'+id+'/buy','POST').then(function(r){mzBanner(title+' — '+money(price)+' paid. Your details are below.','ok',{title:'Purchase successful'});bal();var o=r.order;
@@ -74,6 +74,6 @@ function tab(t){document.getElementById('list').classList.toggle('msp-two',t==='
 document.getElementById('list').classList.add('msp-two');bal();shop();
 </script><script src="/js/float-tools.js" defer></script>
 <script src="/js/support-dock.js?v=1" defer></script>
-<script src="/js/site-header.js?v=5" defer></script>
+<script src="/js/site-header.js?v=9" defer></script>
 <script src="/js/mys-dock.js?v=2" defer></script>
 <script src="/js/feature-gate.js?v=2" defer></script></body></html>
