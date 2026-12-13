@@ -138,4 +138,99 @@
     var bad = /error|fail|invalid|cannot|can't|couldn't|unable|denied|not |wrong|insufficient|expired/i.test(m);
     window.mzBanner(m, bad ? 'err' : 'ok');
   };
+  /* ── mzOrderSummary(opts) → Promise<{qty:number}|null> ─────────────────────────────
+     "Order Summary" confirmation popup used for marketplace, tools and working-picture purchases.
+       opts: { title, unitPrice, qty, maxQty, confirmText }
+     maxQty <= 1 hides the quantity stepper (item is bought one at a time).
+     Resolves {qty} on confirm, null on cancel. Colours come from the site theme variables. */
+  var osCss = document.createElement('style');
+  osCss.textContent =
+    '.os-ov{position:fixed;inset:0;z-index:100002;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .2s;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}' +
+    '.os-ov.show{opacity:1}' +
+    '.os-box{width:100%;max-width:420px;max-height:92vh;overflow:auto;background:var(--card,#fff);color:var(--t1,#1a1a1a);border:1px solid var(--border2,#dbd7d7);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.5);transform:translateY(16px) scale(.98);transition:transform .22s}' +
+    '.os-ov.show .os-box{transform:none}' +
+    '.os-head{display:flex;align-items:center;gap:14px;padding:16px 18px;background:linear-gradient(135deg,var(--gold,#e11d2e),var(--gold2,#b91c1c));color:#fff}' +
+    '.os-ic{flex:0 0 46px;height:46px;border-radius:13px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}' +
+    '.os-ic svg,.os-lock svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+    '.os-ht{flex:1;min-width:0}.os-ht b{display:block;font-size:18px;font-weight:800;line-height:1.2}.os-ht span{font-size:13px;opacity:.88}' +
+    '.os-x{flex:0 0 36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:20px;line-height:1;cursor:pointer}' +
+    '.os-body{padding:16px 18px 18px}' +
+    '.os-item{padding:14px;border-radius:14px;background:var(--bg4,#f5f5f5);border:1px solid var(--border,#eae8e8);font-weight:700;font-size:15px;line-height:1.4;word-wrap:break-word}' +
+    '.os-item small{display:block;margin-top:6px;font-weight:600;font-size:13px;color:var(--t2,#666)}' +
+    '.os-item small b{color:var(--gold,#e11d2e)}' +
+    '.os-lab{margin:18px 0 8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--t2,#666)}' +
+    '.os-qty{display:flex;align-items:center;gap:10px}' +
+    '.os-qty button{width:48px;height:46px;border-radius:12px;border:1px solid var(--border2,#dbd7d7);background:var(--bg4,#f5f5f5);color:inherit;font-size:22px;font-weight:700;cursor:pointer}' +
+    '.os-qty button:disabled{opacity:.4;cursor:not-allowed}' +
+    '.os-qty input{width:88px;height:46px;text-align:center;border-radius:12px;border:1px solid var(--border2,#dbd7d7);background:var(--bg,#fff);color:inherit;font-size:17px;font-weight:700;-moz-appearance:textfield}' +
+    '.os-qty input::-webkit-outer-spin-button,.os-qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}' +
+    '.os-max{font-size:13px;color:var(--t2,#666)}' +
+    '.os-sum{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--bg4,#f5f5f5);border:1px solid var(--border,#eae8e8)}' +
+    '.os-row{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--t2,#666)}' +
+    '.os-row+.os-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--border2,#dbd7d7);color:var(--t1,#1a1a1a);font-weight:800;font-size:16px}' +
+    '.os-row+.os-row b{color:var(--gold,#e11d2e);font-size:18px}' +
+    '.os-go{margin-top:18px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--gold,#e11d2e),var(--gold2,#b91c1c));color:#fff;font:800 16px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28)}' +
+    '.os-go:active{transform:scale(.99)}' +
+    '.os-lock{display:inline-flex}.os-lock svg{width:18px;height:18px}' +
+    '.os-note{margin:12px 0 0;text-align:center;font-size:12.5px;color:var(--t2,#666)}';
+  document.head.appendChild(osCss);
+
+  window.mzOrderSummary = function (opts) {
+    opts = opts || {};
+    var unit = Math.max(0, Number(opts.unitPrice) || 0);
+    var max = Math.max(1, Math.min(parseInt(opts.maxQty, 10) || 1, 1000));
+    var qty = Math.max(1, Math.min(parseInt(opts.qty, 10) || 1, max));
+    function money(n) { return '\u20A6' + (Math.round(n * 100) / 100).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    return new Promise(function (resolve) {
+      var ov = document.createElement('div'); ov.className = 'os-ov';
+      ov.innerHTML =
+        '<div class="os-box" role="dialog" aria-modal="true" aria-label="Order Summary">' +
+          '<div class="os-head"><div class="os-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6"/></svg></div>' +
+          '<div class="os-ht"><b>Order Summary</b><span>Review before purchasing</span></div>' +
+          '<button type="button" class="os-x" aria-label="Close">\u00D7</button></div>' +
+          '<div class="os-body">' +
+            '<div class="os-item"><span class="os-t"></span><small>Unit price: <b class="os-u"></b></small></div>' +
+            '<div class="os-qwrap"><div class="os-lab">Quantity</div>' +
+              '<div class="os-qty"><button type="button" class="os-m" aria-label="Decrease">\u2212</button>' +
+              '<input class="os-q" type="number" inputmode="numeric" min="1"/>' +
+              '<button type="button" class="os-p" aria-label="Increase">+</button><span class="os-max"></span></div></div>' +
+            '<div class="os-sum"><div class="os-row"><span>Subtotal</span><span class="os-s"></span></div>' +
+            '<div class="os-row"><span>Total</span><b class="os-tot"></b></div></div>' +
+            '<button type="button" class="os-go"><span class="os-lock"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="os-gt"></span></button>' +
+            '<p class="os-note">Your wallet will be debited. This action cannot be undone.</p>' +
+          '</div></div>';
+      var $ = function (c) { return ov.querySelector(c); };
+      $('.os-t').textContent = opts.title || 'this item';
+      $('.os-u').textContent = money(unit);
+      $('.os-gt').textContent = opts.confirmText || 'Confirm Purchase';
+      var qi = $('.os-q'); qi.max = String(max);
+      if (max <= 1) { $('.os-qwrap').style.display = 'none'; } else { $('.os-max').textContent = 'Max: ' + max; }
+      function paint() {
+        qi.value = qty;
+        $('.os-s').textContent = money(unit * qty);
+        $('.os-tot').textContent = money(unit * qty);
+        $('.os-m').disabled = qty <= 1; $('.os-p').disabled = qty >= max;
+      }
+      $('.os-m').onclick = function () { if (qty > 1) { qty--; paint(); } };
+      $('.os-p').onclick = function () { if (qty < max) { qty++; paint(); } };
+      qi.oninput = function () { var v = parseInt(qi.value, 10); if (!isNaN(v)) { qty = Math.max(1, Math.min(v, max)); $('.os-s').textContent = money(unit * qty); $('.os-tot').textContent = money(unit * qty); $('.os-m').disabled = qty <= 1; $('.os-p').disabled = qty >= max; } };
+      qi.onblur = paint;
+      paint();
+      var done = false;
+      function finish(v) {
+        if (done) return; done = true;
+        document.removeEventListener('keydown', onKey);
+        ov.classList.remove('show');
+        setTimeout(function () { ov.remove(); }, 200);
+        resolve(v);
+      }
+      function onKey(e) { if (e.key === 'Escape') finish(null); }
+      document.addEventListener('keydown', onKey);
+      $('.os-x').onclick = function () { finish(null); };
+      ov.addEventListener('click', function (e) { if (e.target === ov) finish(null); });
+      $('.os-go').onclick = function () { finish({ qty: qty }); };
+      document.body.appendChild(ov);
+      requestAnimationFrame(function () { ov.classList.add('show'); });
+    });
+  };
 })();

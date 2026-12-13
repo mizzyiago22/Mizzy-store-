@@ -187,7 +187,7 @@
   }
 
   // Recommended row: product-style cards that scroll sideways.
-  var REC_PAGES = ['/buy-number', '/dashboard', '/boost', '/marketplace'];
+  var REC_PAGES = ['/dashboard'];   // the Recommended row shows on the dashboard only
   var REC_STYLE = {
     number: { icon: 'phone', from: '#d81d2e', to: '#f53b4c' },
     boost: { icon: 'trend', from: '#be185d', to: '#f472b6' },
@@ -360,9 +360,9 @@
     var mk = btn.getAttribute('data-mk'), id = btn.getAttribute('data-id');
     var label = btn.getAttribute('data-label') || 'this item';
     var price = Number(btn.getAttribute('data-price')) || 0;
-    var ask = window.mzConfirm
-      ? window.mzConfirm({ type: 'info', title: 'Buy ' + label + '?', message: 'About ₦' + Math.ceil(price).toLocaleString('en-NG') + ' will be taken from your wallet. Your item appears in Purchase history.', confirmText: 'Buy now', cancelText: 'Cancel' })
-      : Promise.resolve(confirm('Buy ' + label + '?'));
+    var ask = window.mzOrderSummary
+      ? window.mzOrderSummary({ title: label, unitPrice: price, maxQty: 1 })
+      : Promise.resolve(confirm('Buy ' + label + '?') ? { qty: 1 } : null);
     ask.then(function (ok) {
       if (!ok) return;
       var url, body;
@@ -526,7 +526,8 @@
     if (keepWallet) document.body.classList.add('std-keep-wallet');
     buildHeader();
     if (!keepWallet) { hideBalanceCards(); setTimeout(hideBalanceCards, 1500); }
-    // Recommended row removed on every page.
+    // Recommended row: dashboard only.
+    if (REC_PAGES.indexOf(path) > -1) buildRecommended();
     // Last, so the balance strip sits directly under the header, above everything else.
     if (/^\/buy-number/.test(path)) buildNumberBalance();
   }
