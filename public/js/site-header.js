@@ -365,13 +365,14 @@
       : Promise.resolve(confirm('Buy ' + label + '?') ? { qty: 1 } : null);
     ask.then(function (ok) {
       if (!ok) return;
-      var url, body;
+      var url, body, promoCode = ok.promoCode || '';
       if (mk === 'm1') { url = '/api/logs/buy/' + encodeURIComponent(id); body = {}; }
       else if (mk === 'm2') { url = '/api/market2/buy'; body = { productId: id, quantity: 1, clientRef: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random()) }; }
       else if (mk === 'm5') { url = '/api/market5/buy'; body = { productId: id, quantity: 1, clientRef: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random()) }; }
       else if (mk === 'm3') { url = '/api/market3/buy'; body = { productId: parseInt(id, 10), quantity: 1 }; }
       else if (mk === 'm4') { url = '/api/market4/buy'; body = { productId: parseInt(id, 10), quantity: 1, clientRef: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random()) }; }
       else return;
+      if (promoCode) body.promoCode = promoCode;
       var old = btn.textContent; btn.disabled = true; btn.textContent = 'Buying…';
       fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })

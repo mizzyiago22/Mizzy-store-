@@ -165,6 +165,11 @@
     '.os-qty input{width:88px;height:46px;text-align:center;border-radius:12px;border:1px solid var(--border2,#dbd7d7);background:var(--bg,#fff);color:inherit;font-size:17px;font-weight:700;-moz-appearance:textfield}' +
     '.os-qty input::-webkit-outer-spin-button,.os-qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}' +
     '.os-max{font-size:13px;color:var(--t2,#666)}' +
+    '.os-promo{display:flex;gap:8px}' +
+    '.os-promo input{flex:1;min-width:0;height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--border2,#dbd7d7);background:var(--bg,#fff);color:inherit;font:600 15px system-ui,sans-serif;text-transform:uppercase}' +
+    '.os-promo button{flex:0 0 auto;height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--border2,#dbd7d7);background:var(--bg4,#f5f5f5);color:inherit;font:800 14px system-ui,sans-serif;cursor:pointer}' +
+    '.os-pmsg{margin:7px 2px 0;font-size:12.5px;font-weight:600;min-height:0}.os-pmsg.ok{color:#16a34a}.os-pmsg.err{color:#dc2626}' +
+    '.os-disc{color:#16a34a !important}' +
     '.os-sum{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--bg4,#f5f5f5);border:1px solid var(--border,#eae8e8)}' +
     '.os-row{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--t2,#666)}' +
     '.os-row+.os-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--border2,#dbd7d7);color:var(--t1,#1a1a1a);font-weight:800;font-size:16px}' +
@@ -194,7 +199,11 @@
               '<div class="os-qty"><button type="button" class="os-m" aria-label="Decrease">\u2212</button>' +
               '<input class="os-q" type="number" inputmode="numeric" min="1"/>' +
               '<button type="button" class="os-p" aria-label="Increase">+</button><span class="os-max"></span></div></div>' +
+            '<div class="os-pwrap"><div class="os-lab">Promo code (optional)</div>' +
+              '<div class="os-promo"><input class="os-pc" type="text" placeholder="ENTER CODE..." maxlength="24" autocomplete="off" autocapitalize="characters"/>' +
+              '<button type="button" class="os-pa">Apply</button></div><div class="os-pmsg"></div></div>' +
             '<div class="os-sum"><div class="os-row"><span>Subtotal</span><span class="os-s"></span></div>' +
+            '<div class="os-row os-drow os-disc" style="display:none;margin-top:10px;padding-top:0;border-top:0;font-weight:700;font-size:15px"><span class="os-dl">Promo discount</span><span class="os-d"></span></div>' +
             '<div class="os-row"><span>Total</span><b class="os-tot"></b></div></div>' +
             '<button type="button" class="os-go"><span class="os-lock"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="os-gt"></span></button>' +
             '<p class="os-note">Your wallet will be debited. This action cannot be undone.</p>' +
@@ -205,15 +214,42 @@
       $('.os-gt').textContent = opts.confirmText || 'Confirm Purchase';
       var qi = $('.os-q'); qi.max = String(max);
       if (max <= 1) { $('.os-qwrap').style.display = 'none'; } else { $('.os-max').textContent = 'Max: ' + max; }
+      var promo = null;   // { code, amount } once a code has been checked
+      function totals() {
+        var sub = unit * qty, d = promo ? Math.min(promo.amount, sub) : 0;
+        $('.os-s').textContent = money(sub);
+        $('.os-drow').style.display = promo ? 'flex' : 'none';
+        if (promo) { $('.os-dl').textContent = 'Promo ' + promo.code; $('.os-d').textContent = '\u2212' + money(d); }
+        $('.os-tot').textContent = money(Math.max(0, sub - d));
+        return d;
+      }
       function paint() {
         qi.value = qty;
-        $('.os-s').textContent = money(unit * qty);
-        $('.os-tot').textContent = money(unit * qty);
+        totals();
         $('.os-m').disabled = qty <= 1; $('.os-p').disabled = qty >= max;
       }
       $('.os-m').onclick = function () { if (qty > 1) { qty--; paint(); } };
       $('.os-p').onclick = function () { if (qty < max) { qty++; paint(); } };
-      qi.oninput = function () { var v = parseInt(qi.value, 10); if (!isNaN(v)) { qty = Math.max(1, Math.min(v, max)); $('.os-s').textContent = money(unit * qty); $('.os-tot').textContent = money(unit * qty); $('.os-m').disabled = qty <= 1; $('.os-p').disabled = qty >= max; } };
+      qi.oninput = function () { var v = parseInt(qi.value, 10); if (!isNaN(v)) { qty = Math.max(1, Math.min(v, max)); totals(); $('.os-m').disabled = qty <= 1; $('.os-p').disabled = qty >= max; } };
+      // Promo code: checked with the server first (it is only used when the purchase goes through).
+      var pc = $('.os-pc'), pm = $('.os-pmsg'), pa = $('.os-pa');
+      function pmsg(t, ok) { pm.textContent = t || ''; pm.className = 'os-pmsg' + (t ? (ok ? ' ok' : ' err') : ''); }
+      pc.oninput = function () { if (promo) { promo = null; totals(); } pmsg(''); pa.textContent = 'Apply'; };
+      pa.onclick = function () {
+        var code = pc.value.trim();
+        if (!code) { pmsg('Enter a promo code.', false); return; }
+        var tk = null; try { tk = localStorage.getItem('ksl_token'); } catch (e) {}
+        if (!tk) { pmsg('Please log in to use a promo code.', false); return; }
+        pa.disabled = true; pa.textContent = '...';
+        fetch('/api/promo/check', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk }, body: JSON.stringify({ code: code }) })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (res) {
+            if (res.ok && res.d.ok) { promo = { code: res.d.code, amount: Number(res.d.amount) || 0 }; totals(); pmsg('Promo applied: ' + money(promo.amount) + ' off.', true); pa.textContent = 'Applied'; }
+            else { promo = null; totals(); pmsg((res.d && res.d.error) || 'This promo code is not valid.', false); pa.textContent = 'Apply'; }
+          })
+          .catch(function () { pmsg('Could not check the code. Try again.', false); pa.textContent = 'Apply'; })
+          .then(function () { pa.disabled = false; });
+      };
       qi.onblur = paint;
       paint();
       var done = false;
@@ -228,7 +264,7 @@
       document.addEventListener('keydown', onKey);
       $('.os-x').onclick = function () { finish(null); };
       ov.addEventListener('click', function (e) { if (e.target === ov) finish(null); });
-      $('.os-go').onclick = function () { finish({ qty: qty }); };
+      $('.os-go').onclick = function () { if (pc.value.trim() && !promo) { pmsg('Tap Apply to use this code, or clear the box.', false); return; } finish({ qty: qty, promoCode: promo ? promo.code : '', discount: promo ? Math.min(promo.amount, unit * qty) : 0 }); };
       document.body.appendChild(ov);
       requestAnimationFrame(function () { ov.classList.add('show'); });
     });
