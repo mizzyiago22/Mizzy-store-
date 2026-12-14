@@ -527,7 +527,7 @@
     if (keepWallet) document.body.classList.add('std-keep-wallet');
     buildHeader();
     // Welcome pop-up (join WhatsApp channel): load it on every standard page, once.
-    if (!document.getElementById('msWpLoader')) { try { var wp = document.createElement('script'); wp.id = 'msWpLoader'; wp.src = '/js/welcome-popup.js?v=2'; wp.defer = true; document.head.appendChild(wp); } catch (e) {} }
+    if (!document.getElementById('msWpLoader')) { try { var wp = document.createElement('script'); wp.id = 'msWpLoader'; wp.src = '/js/welcome-popup.js?v=3'; wp.defer = true; document.head.appendChild(wp); } catch (e) {} }
     if (!keepWallet) { hideBalanceCards(); setTimeout(hideBalanceCards, 1500); }
     // Recommended row: dashboard only.
     if (REC_PAGES.indexOf(path) > -1) buildRecommended();
