@@ -59,6 +59,7 @@
     { title: 'Buy Number', items: [
       { href: '/buy-number-app?server=server1', label: 'Buy Number 1', icon: 'phone', color: '#f53c4d' },
       { href: '/buy-number-app?server=server2', label: 'Buy Number 2', icon: 'phone', color: '#f53c4d' },
+      { href: '/proxies', label: 'Proxies', icon: 'cart', color: '#84cc16' },
       { href: '/instant-numbers', label: 'Fast SMS', icon: 'phone', color: '#f53c4d' },
       { href: '/rental', label: 'Rentals', icon: 'key', color: '#f59e0b' },
       { href: '/temp-email', label: 'Temp email', icon: 'mail', color: '#f65c6a' },
@@ -74,7 +75,6 @@
     { title: 'More services', items: [
       { href: '/vtu', label: 'Airtime & data', icon: 'zap', color: '#cf0b1d' },
       { href: '/games', label: 'Games', icon: 'game', color: '#f97316' },
-      { href: '/proxies', label: 'Proxies', icon: 'cart', color: '#84cc16' },
       { href: '/groups', label: 'Groups', icon: 'users', color: '#f16370' },
       { href: '/messages', label: 'Messages', icon: 'chat', color: '#f16370' }
     ] },
