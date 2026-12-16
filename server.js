@@ -1426,20 +1426,6 @@ const adSchema = new mongoose.Schema({
  active: { type: Boolean, default: true },
  createdAt: { type: Date, default: Date.now }
 });
-const giveawaySchema = new mongoose.Schema({
- title: { type: String, required: true },
- description: { type: String, default: '' },
- category: { type: String, default: '' }, // e.g. "Gmail", "Netflix" — cosmetic label only
- credentials: { type: String, required: true }, // the actual login/password revealed to the winner
- imageUrl: { type: String, default: '' },
- startsAt: { type: Date, default: Date.now }, // claiming is blocked server-side until this time
- status: { type: String, enum: ['active', 'claimed'], default: 'active' },
- winnerId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
- winnerName: { type: String, default: '' },
- winnerProfilePicture: { type: String, default: '' },
- claimedAt: { type: Date },
- createdAt: { type: Date, default: Date.now }
-});
 const systemErrorSchema = new mongoose.Schema({
  source: { type: String, required: true }, // e.g. 'ultramsg'
  message: { type: String, required: true },
@@ -1533,7 +1519,6 @@ const Support = mongoose.model('Support', supportSchema);
 const VisitorStats = mongoose.model('VisitorStats', visitorStatsSchema);
 const VisitorLog = mongoose.model('VisitorLog', visitorLogSchema);
 const Ad = mongoose.model('Ad', adSchema);
-const Giveaway = mongoose.model('Giveaway', giveawaySchema);
 const weeklyRewardSchema = new mongoose.Schema({
  weekKey: { type: String, required: true, unique: true },
  winnerId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
@@ -1723,6 +1708,10 @@ try {
 require('./lib/market3').register(app, { mongoose, User, Transaction, auth, anyAdminAuth, sendAdminEmail });
 // Marketplace 4 (Novasolution Logs API, whitelisted categories) — see lib/market4.js
 require('./lib/market4').register(app, { mongoose, User, Transaction, auth, anyAdminAuth, sendAdminEmail });
+// Proxies (ShopVerify API), replaces Giveaways — see lib/shopverify.js
+try {
+  require('./lib/shopverify').register(app, { mongoose, User, Transaction, auth, anyAdminAuth, sendAdminEmail });
+} catch (pxErr) { console.error('[proxies] failed to load:', pxErr.message); }
 // "Before you buy a number" notice (editable in admin) — see lib/buy-notice.js
 require('./lib/buy-notice').register(app, { mongoose, anyAdminAuth });
 // "How to fund your wallet" guide shown before the Deposit page (editable in admin) — see lib/deposit-guide.js
@@ -7577,49 +7566,6 @@ app.post('/api/admin/payment-methods/:method', adminAuth, async (req, res) => {
  res.json(doc);
  } catch (e) { res.status(500).json({ error: 'Failed to update payment method: ' + e.message }); }
 });
-app.get('/api/admin/giveaways', adminAuth, async (req, res) => {
- res.json(await Giveaway.find().sort({ createdAt: -1 }));
-});
-app.post('/api/admin/giveaways', adminAuth, upload.single('image'), async (req, res) => {
- try {
- const { title, description, category, credentials, startsInMinutes } = req.body;
- if (!title || !credentials) return res.status(400).json({ error: 'Title and credentials are required' });
- const imageUrl = req.file ? fileUrl(req.file) : (req.body.imageUrl || '');
- const minutes = parseFloat(startsInMinutes) || 0;
- const startsAt = new Date(Date.now() + Math.max(0, minutes) * 60 * 1000);
- const giveaway = await Giveaway.create({ title, description: description || '', category: category || '', credentials, imageUrl, startsAt });
- res.json(giveaway);
- } catch (e) { res.status(500).json({ error: 'Failed to create giveaway: ' + e.message }); }
-});
-app.delete('/api/admin/giveaways/:id', adminAuth, async (req, res) => {
- await Giveaway.findByIdAndDelete(req.params.id);
- res.json({ message: 'Giveaway removed' });
-});
-app.get('/api/giveaways', optionalAuth, async (req, res) => {
- const all = await Giveaway.find().sort({ createdAt: -1 }).limit(100);
- res.json(all.map(g => ({
- _id: g._id, title: g.title, description: g.description, category: g.category,
- imageUrl: g.imageUrl, status: g.status, startsAt: g.startsAt, winnerName: g.winnerName,
- winnerProfilePicture: g.winnerProfilePicture, claimedAt: g.claimedAt, createdAt: g.createdAt
- })));
-});
-app.post('/api/giveaways/:id/claim', auth, async (req, res) => {
- try {
- const giveaway = await Giveaway.findById(req.params.id);
- if (!giveaway) return res.status(404).json({ error: 'Giveaway not found' });
- if (giveaway.startsAt && giveaway.startsAt.getTime() > Date.now()) {
- return res.status(403).json({ error: 'This giveaway hasn\'t started yet — hang tight!', startsAt: giveaway.startsAt });
- }
- const user = await User.findById(req.user._id);
- const won = await Giveaway.findOneAndUpdate(
- { _id: req.params.id, status: 'active', startsAt: { $lte: new Date() } },
- { status: 'claimed', winnerId: user._id, winnerName: user.name, winnerProfilePicture: user.profilePicture || '', claimedAt: new Date() },
- { new: true }
- );
- if (!won) return res.status(409).json({ error: 'Too slow! Someone already claimed this giveaway.' });
- res.json({ message: ' You won!', credentials: won.credentials, title: won.title });
- } catch (e) { res.status(500).json({ error: 'Failed to claim giveaway: ' + e.message }); }
-});
 app.get('/api/admin/visits', adminAuth, async (req, res) => {
  const stats = await VisitorStats.findOne({ key: 'global' });
  res.json({ visitors: stats?.visitors || 0 });
@@ -7701,7 +7647,8 @@ app.get('/admin.html', (req, res) => {
 });
 app.get('/dashboard', (req, res) => (res.set('Cache-Control', 'no-cache'), res.sendFile(path.join(__dirname, 'public', 'dashboard.html'))));
 app.get('/games', (req, res) => (res.set('Cache-Control', 'no-cache'), res.sendFile(path.join(__dirname, 'public', 'game.html'))));
-app.get('/giveaways', (req, res) => (res.set('Cache-Control', 'no-cache'), res.sendFile(path.join(__dirname, 'public', 'giveaway.html'))));
+app.get('/proxies', (req, res) => (res.set('Cache-Control', 'no-cache'), res.sendFile(path.join(__dirname, 'public', 'proxies.html'))));
+app.get('/giveaways', (req, res) => res.redirect(301, '/proxies'));   // old links
 // /buy-number is the hub (buy-number.html). Buy Number 1 = Grizzly page, Buy Number 2 = OTP Suite page.
 const sendPublic = file => (req, res) => (res.set('Cache-Control', 'no-cache'), res.sendFile(path.join(__dirname, 'public', file)));
 app.get('/buy-number', sendPublic('buy-number.html'));

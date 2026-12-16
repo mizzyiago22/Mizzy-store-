@@ -32,6 +32,7 @@ Nexa Suite is a Node.js, Express, and MongoDB application. This guide describes 
 | Marketplace 4 | No provider integration mounted | The `marketplace4` page route exists, but the reviewed `server.js` does not mount a Marketplace 4 provider API. Do not treat it as a working provider integration until one is added. |
 | Boosting 1 | Really Simple Social | Active integration mounted from `lib/boost.js`; uses `BOOST_API_KEY` and `BOOST_API_URL`, with admin-managed settings. |
 | Boosting 2 | NovaSolution | Active integration mounted from `lib/boost2.js`; uses the same `NOVA_API_KEY` and `NOVA_BASE_URL` as Buy Number 3. |
+| Proxies (replaces Giveaways) | ShopVerify | `lib/shopverify.js`; key saved in Admin → Proxies (or `SHOPVERIFY_API_KEY`). The server's outbound address must be on ShopVerify's allowed list. |
 
 **OTP Suite and NovaSolution are different active providers.** OTP Suite is Buy Number 2. NovaSolution is used for Buy Number 3 and Boosting 2. A stale source comment claiming Boosting 2 was removed has been corrected; `lib/boost2.js` is mounted by `server.js`.
 
