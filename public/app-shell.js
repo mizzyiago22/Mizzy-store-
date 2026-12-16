@@ -228,6 +228,7 @@
           '<a href="/dashboard"><span class="hm-g-ico">' + ico('i-grid') + '</span>Dashboard</a>' +
           '<a href="/marketplace"><span class="hm-g-ico">' + ico('i-cart') + '</span>Logs</a>' +
           '<a href="/buy-number"><span class="hm-g-ico">' + ico('i-smartphone') + '</span>Numbers</a>' +
+          '<a href="/proxies"><span class="hm-g-ico">' + ico('i-package') + '</span>Proxies</a>' +
           '<a href="/temp-email"><span class="hm-g-ico">' + ico('i-mail') + '</span>Temp Mail</a>' +
           '<a href="/rental"><span class="hm-g-ico">' + ico('i-smartphone') + '</span>Rentals</a>' +
           '<a href="/vtu"><span class="hm-g-ico">' + ico('i-smartphone') + '</span>Airtime &amp; Data</a>' +
@@ -236,7 +237,6 @@
           '<a href="/tutorials"><span class="hm-g-ico">' + ico('i-video') + '</span>Tutorials</a>' +
           '<a href="/tools"><span class="hm-g-ico">' + ico('i-wrench') + '</span>Format &amp; tools</a>' +
           '<a href="/games"><span class="hm-g-ico">' + ico('i-gamepad') + '</span>Games</a>' +
-          '<a href="/proxies"><span class="hm-g-ico">' + ico('i-package') + '</span>Proxies</a>' +
           '<a href="/referrals"><span class="hm-g-ico">' + ico('i-link') + '</span>Referrals</a>' +
           '<a href="/instant-numbers"><span class="hm-g-ico">' + ico('i-smartphone') + '</span>Fast SMS</a>' +
           '<a href="/settings"><span class="hm-g-ico">' + ico('i-settings') + '</span>Settings</a>' +

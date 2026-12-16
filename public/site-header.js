@@ -47,6 +47,7 @@
     ] },
     { title: 'Numbers & Email', items: [
       { href: '/buy-number', label: 'Buy Numbers', icon: 'phone', color: '#f53c4d' },
+      { href: '/proxies', label: 'Proxies', icon: 'cart', color: '#84cc16' },
       { href: '/instant-numbers', label: 'Fast SMS', icon: 'phone', color: '#f53c4d' },
       { href: '/rental', label: 'Rentals', icon: 'key', color: '#f59e0b' },
       { href: '/temp-email', label: 'Temporary Email', icon: 'mail', color: '#f65c6a' },
@@ -61,7 +62,6 @@
     ] },
     { title: 'More Services', items: [
       { href: '/games', label: 'Games', icon: 'game', color: '#f97316' },
-      { href: '/proxies', label: 'Proxies', icon: 'cart', color: '#84cc16' },
       { href: '/tutorials', label: 'Tutorials', icon: 'book', color: '#a855f7' }
     ] },
     { title: 'Community', items: [
