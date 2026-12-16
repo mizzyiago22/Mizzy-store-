@@ -159,6 +159,13 @@
     .px-pay-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
     .px-pay-row a{color:var(--gold);font-weight:700;text-decoration:none;font-size:14px}
     .px-pay #pxWarn{display:block;margin-top:6px}
+    .px-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10000}
+    .px-modal-box{background:var(--card);border:1px solid var(--border2,var(--border));border-radius:16px;padding:20px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5);box-sizing:border-box}
+    .px-modal-box h4{margin:0 0 8px;font-size:17px;color:var(--t1)}
+    .px-modal-box p{margin:0 0 18px;color:var(--t2);font-size:14.5px;line-height:1.5}
+    .px-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .px-modal-actions .px-btn{margin:0}
+    .px-modal-actions .px-btn.ghost{margin-top:0}
 
 </style>
 </head>
@@ -448,6 +455,17 @@
         </div>
       </div>
 
+      <div id="pxConfirm" class="px-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pxConfirmTitle">
+        <div class="px-modal-box">
+          <h4 id="pxConfirmTitle">Confirm purchase</h4>
+          <p id="pxConfirmText"></p>
+          <div class="px-modal-actions">
+            <button class="px-btn ghost" id="pxConfirmNo" type="button">Cancel</button>
+            <button class="px-btn" id="pxConfirmYes" type="button">Buy now</button>
+          </div>
+        </div>
+      </div>
+
       <div id="pxOrdersTab" hidden>
         <section class="px-card">
           <h3>My proxy orders</h3>
@@ -707,10 +725,26 @@
     }, 350);
   }
 
+  // Site-styled confirmation instead of the browser's pop-up.
+  function pxConfirm(text) {
+    return new Promise(resolve => {
+      const box = $px('pxConfirm');
+      $px('pxConfirmText').textContent = text;
+      box.hidden = false;
+      const done = (v) => {
+        box.hidden = true;
+        $px('pxConfirmYes').onclick = null; $px('pxConfirmNo').onclick = null; box.onclick = null;
+        resolve(v);
+      };
+      $px('pxConfirmYes').onclick = () => done(true);
+      $px('pxConfirmNo').onclick = () => done(false);
+      box.onclick = (e) => { if (e.target === box) done(false); };
+    });
+  }
   async function buyPx() {
     const qty = pxReadQty();
     const total = PX.unit * qty;
-    if (!confirm(`Buy ${qty} for ${pxNaira(total)} from your wallet?`)) return;
+    if (!(await pxConfirm(`Buy ${qty} for ${pxNaira(total)} from your wallet?`))) return;
     const buy = $px('pxBuy'), msg = $px('pxMsg');
     buy.disabled = true;
     msg.className = 'px-msg'; msg.textContent = 'Processing… this can take a minute.';
