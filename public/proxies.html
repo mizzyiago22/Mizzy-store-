@@ -102,6 +102,61 @@
     .px-pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:var(--bg4);color:var(--t2)}
     .px-pill.delivered{color:#22c55e}
     .px-pill.review{color:#f59e0b}
+    .px-tabs{display:flex;gap:6px;border-bottom:1px solid var(--border2,var(--border));overflow-x:auto}
+    .px-tab{background:none;border:none;color:var(--t2);font:inherit;font-weight:700;padding:10px 12px;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+    .px-tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+    .px-search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border2,var(--border));border-radius:12px;padding:0 14px;color:var(--t2)}
+    .px-search input{flex:1;min-width:0;background:none;border:none;color:var(--t1);font:inherit;padding:12px 0;outline:none}
+    .px-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+    .px-chip{border:1px solid var(--border2,var(--border));background:var(--card);color:var(--t1);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+    .px-chip.on{background:var(--gold);color:#15150a;border-color:var(--gold)}
+    .px-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+    .px-total{color:var(--t2);font-size:14px}
+    .px-total b{color:var(--t1)}
+    .px-views{display:flex;border:1px solid var(--border2,var(--border));border-radius:10px;overflow:hidden}
+    .px-view{background:var(--card);border:none;color:var(--t2);padding:8px 12px;cursor:pointer;font-size:16px}
+    .px-view.on{background:var(--gold);color:#15150a}
+    .px-sort{display:flex;flex-direction:column;font-size:11.5px;color:var(--t2);gap:2px;min-width:160px}
+    .px-sort select{padding:8px 10px;border-radius:10px;border:1px solid var(--border2,var(--border));background:var(--card);color:var(--t1);font:inherit}
+    .px-cards{display:flex;flex-direction:column;gap:10px}
+    .px-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--border2,var(--border));border-radius:14px;padding:12px;color:var(--t1);font:inherit;cursor:pointer}
+    .px-thumb{flex:0 0 72px;width:72px;height:56px;border-radius:10px;background:var(--bg4);display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:800;color:var(--gold);font-size:20px}
+    .px-thumb img{width:100%;height:100%;object-fit:cover}
+    .px-row-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+    .px-badge{align-self:flex-start;background:#22c55e;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;margin-bottom:2px}
+    .px-row-txt b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .px-row-txt small{color:var(--t2);font-size:12.5px}
+    .px-from{text-align:right;display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+    .px-from small{color:var(--t2);font-size:12px}
+    .px-from b{font-size:14.5px}
+    .px-cards.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .px-cards.grid .px-row{flex-direction:column;align-items:stretch}
+    .px-cards.grid .px-thumb{flex:none;width:100%;height:110px}
+    .px-cards.grid .px-from{text-align:left}
+    .px-close{background:var(--card);border:1px solid var(--border2,var(--border));color:var(--t1);border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;margin-bottom:12px}
+    .px-hero{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border2,var(--border));border-radius:14px;overflow:hidden;margin-bottom:14px}
+    .px-hero-img{height:170px;display:flex;align-items:center;justify-content:center;background:var(--bg4);font-size:56px;font-weight:800;color:var(--gold);overflow:hidden}
+    .px-hero-img img{width:100%;height:100%;object-fit:cover}
+    .px-hero-info{padding:14px 16px}
+    .px-hero-info h2{margin:0 0 10px;font-size:18px;color:var(--t1)}
+    .px-hero-meta{display:flex;justify-content:space-between;gap:12px}
+    .px-hero-meta small{display:block;color:var(--t2);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+    .px-hero-meta b{font-size:15px;color:var(--t1)}
+    .px-h{font-size:15.5px;margin:16px 0 10px;color:var(--t1)}
+    .px-pkgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+    .px-qty{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+    .px-qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--border2,var(--border));background:var(--bg4);color:var(--t1);font-size:20px;cursor:pointer}
+    .px-qty input{width:64px;text-align:center;font-size:18px;font-weight:700;padding:8px;border-radius:10px;border:1px solid var(--border2,var(--border));background:var(--bg4);color:var(--t1)}
+    .px-info{display:flex;flex-direction:column;border:1px solid var(--border2,var(--border));border-radius:12px;overflow:hidden;background:var(--bg4)}
+    .px-info>div{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--border2,var(--border))}
+    .px-info>div:last-child{border-bottom:none}
+    .px-info span{color:var(--t2)}
+    .px-info b{text-align:right}
+    .px-pay{margin-top:14px;border:1px solid var(--border2,var(--border));border-radius:12px;padding:12px 14px;background:var(--bg4)}
+    .px-pay>small{color:var(--t2)}
+    .px-pay-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
+    .px-pay-row a{color:var(--gold);font-weight:700;text-decoration:none;font-size:14px}
+    .px-pay #pxWarn{display:block;margin-top:6px}
 
 </style>
 </head>
@@ -302,47 +357,101 @@
 <div class="page active" id="page-proxies">
   <div class="page-hero">
     <div class="ph-chip"><svg class="icon i-package" aria-hidden="true"><use href="#i-package"/></svg> Proxies</div>
-    <h1>Buy proxies</h1>
-    <p>Pick a type, a package and a country. You pay from your wallet and your proxies appear here as soon as they are ready.</p>
+    <h1>Proxies</h1>
+    <p id="pxHeroSub">Pay from your balance and get your proxy details here.</p>
   </div>
 
   <div class="section-wrap">
     <div class="px-wrap">
       <div id="pxNotice" class="px-card px-notice" hidden></div>
 
-      <section class="px-card" id="pxTypeSec">
-        <h3>1 · Proxy type</h3>
-        <div id="pxTypes" class="px-grid"><div class="spin" style="margin:24px auto;grid-column:1/-1"></div></div>
-      </section>
+      <div class="px-tabs" role="tablist">
+        <button class="px-tab on" data-tab="buy" type="button">Buy proxies</button>
+        <button class="px-tab" data-tab="orders" type="button">Order history</button>
+      </div>
 
-      <section class="px-card" id="pxPkgSec" hidden>
-        <div class="px-head"><h3 id="pxPkgTitle">2 · Package</h3><button class="px-btn ghost" id="pxBackType" type="button">← Change category</button></div>
-        <div id="pxPkgs" class="px-grid"></div>
-      </section>
-
-      <section class="px-card" id="pxBuySec" hidden>
-        <div class="px-head"><h3>3 · Options and checkout</h3><button class="px-btn ghost" id="pxBackPkg" type="button">← Change product</button></div>
-        <div class="px-form">
-          <label id="pxCountryWrap" hidden>Country<select id="pxCountry"></select></label>
-          <label id="pxIpWrap" hidden>IP address<select id="pxIp"></select></label>
-          <label id="pxIpTypeWrap" hidden>IP type<select id="pxIpType"></select></label>
-          <label>Quantity<input type="number" id="pxQty" min="1" value="1"/></label>
+      <div id="pxBuyTab">
+        <div id="pxListView">
+          <div class="px-search">
+            <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input id="pxSearch" type="search" placeholder="Search proxies" autocomplete="off"/>
+          </div>
+          <div class="px-chips" id="pxChips"></div>
+          <div class="px-toolbar">
+            <span class="px-total">Total: <b id="pxTotal">0</b></span>
+            <div class="px-views">
+              <button class="px-view on" id="pxViewList" type="button" aria-label="List view">☰</button>
+              <button class="px-view" id="pxViewGrid" type="button" aria-label="Grid view">▦</button>
+            </div>
+            <label class="px-sort"><span>Sort by</span>
+              <select id="pxSort">
+                <option value="popular">Popular</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+                <option value="name">Name A–Z</option>
+              </select>
+            </label>
+          </div>
+          <div id="pxTypes" class="px-cards"><div class="spin" style="margin:24px auto"></div></div>
         </div>
-        <div class="px-summary" id="pxSummary"></div>
-        <button class="px-btn" id="pxBuy" disabled>Buy now</button>
-        <div class="px-msg" id="pxMsg"></div>
-      </section>
 
-      <section class="px-card" id="pxResult" hidden>
-        <h3>Your proxies</h3>
-        <textarea id="pxItems" class="px-items" readonly rows="8"></textarea>
-        <button class="px-btn ghost" id="pxCopy">Copy all</button>
-      </section>
+        <div id="pxDetailView" hidden>
+          <button class="px-close" id="pxBackType" type="button">✕ Close</button>
+          <div class="px-hero">
+            <div class="px-hero-img" id="pxHeroThumb"></div>
+            <div class="px-hero-info">
+              <h2 id="pxPkgTitle"></h2>
+              <div class="px-hero-meta">
+                <div><small>Type</small><b id="pxHeroType"></b></div>
+                <div><small>From</small><b id="pxHeroFrom"></b></div>
+              </div>
+            </div>
+          </div>
+          <h3 class="px-h">Choose a package</h3>
+          <div id="pxPkgs" class="px-pkgs"></div>
 
-      <section class="px-card">
-        <h3>My proxy orders</h3>
-        <div id="pxOrders"></div>
-      </section>
+          <section id="pxBuySec" hidden>
+            <h3 class="px-h">Quantity</h3>
+            <div class="px-qty">
+              <button type="button" id="pxMinus" aria-label="Less">−</button>
+              <input type="number" id="pxQty" min="1" value="1" readonly/>
+              <button type="button" id="pxPlus" aria-label="More">+</button>
+              <span class="px-hint">Up to <b id="pxMax">10</b></span>
+            </div>
+            <div class="px-form">
+              <label id="pxCountryWrap" hidden>Country<select id="pxCountry"></select></label>
+              <label id="pxIpWrap" hidden>IP address<select id="pxIp"></select></label>
+              <label id="pxIpTypeWrap" hidden>IP type<select id="pxIpType"></select></label>
+            </div>
+            <h3 class="px-h">Additional information</h3>
+            <div class="px-info">
+              <div><span>You get</span><b>Proxy details</b></div>
+              <div><span>Delivery</span><b>Here and in My proxies</b></div>
+            </div>
+            <div class="px-pay">
+              <small>Pay with</small>
+              <div class="px-pay-row"><b>Wallet: <span id="pxWallet">₦0</span></b><a href="/deposit">Add money</a></div>
+              <small class="px-bad" id="pxWarn" hidden></small>
+            </div>
+            <div class="px-summary" id="pxSummary"></div>
+            <button class="px-btn" id="pxBuy" disabled>Buy now</button>
+            <div class="px-msg" id="pxMsg"></div>
+          </section>
+
+          <section class="px-card" id="pxResult" hidden>
+            <h3>Your proxies</h3>
+            <textarea id="pxItems" class="px-items" readonly rows="8"></textarea>
+            <button class="px-btn ghost" id="pxCopy">Copy all</button>
+          </section>
+        </div>
+      </div>
+
+      <div id="pxOrdersTab" hidden>
+        <section class="px-card">
+          <h3>My proxy orders</h3>
+          <div id="pxOrders"></div>
+        </section>
+      </div>
     </div>
   </div>
 </div>
@@ -434,56 +543,100 @@
     return { countryId: cid, ipCountry: c.code || c.name || '', ip: $px('pxIp').value, ipType: $px('pxIpType').value };
   }
 
+  PX.types = []; PX.filter = 'all'; PX.sort = 'popular'; PX.view = 'list'; PX.balance = 0;
   function pxGo(id) {
     const el = $px(id);
     if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  // Close button: back to the list of proxy types.
   function pxBackToTypes() {
-    $px('pxPkgSec').hidden = true; $px('pxBuySec').hidden = true; $px('pxResult').hidden = true;
-    $px('pxTypeSec').hidden = false;
-    pxGo('pxTypeSec');
-  }
-  function pxBackToPkgs() {
     $px('pxBuySec').hidden = true; $px('pxResult').hidden = true;
-    $px('pxPkgSec').hidden = false;
-    pxGo('pxPkgSec');
+    $px('pxDetailView').hidden = true;
+    $px('pxListView').hidden = false;
+    pxGo('pxListView');
   }
-  $px('pxBackType').onclick = pxBackToTypes;
-  $px('pxBackPkg').onclick = pxBackToPkgs;
-
+  function pxWalletCheck(amountDue) {
+    const w = $px('pxWarn'), buy = $px('pxBuy');
+    if (PX.balance < amountDue) {
+      w.textContent = 'Your balance is below the total. Add money to continue.';
+      w.hidden = false; buy.disabled = true;
+    } else { w.hidden = true; }
+  }
+  async function pxRefreshBalance() {
+    try { PX.balance = Number(await freshBalance()) || 0; } catch (e) { PX.balance = 0; }
+    $px('pxWallet').textContent = pxNaira(PX.balance);
+  }
+  function pxRenderTypes() {
+    const q = ($px('pxSearch').value || '').trim().toLowerCase();
+    let list = PX.types.filter(t => (PX.filter === 'all' || String(t.id) === PX.filter) && (!q || String(t.name).toLowerCase().includes(q)));
+    if (PX.sort === 'low') list = list.slice().sort((a, b) => a.fromPrice - b.fromPrice);
+    else if (PX.sort === 'high') list = list.slice().sort((a, b) => b.fromPrice - a.fromPrice);
+    else if (PX.sort === 'name') list = list.slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    $px('pxTotal').textContent = list.length;
+    const box = $px('pxTypes');
+    box.className = PX.view === 'grid' ? 'px-cards grid' : 'px-cards';
+    if (!PX.types.length) { box.innerHTML = '<div class="px-empty">No proxy types are on sale right now. Check back soon.</div>'; return; }
+    if (!list.length) { box.innerHTML = '<div class="px-empty">Nothing matches your search.</div>'; return; }
+    box.innerHTML = list.map(t => `
+      <button class="px-row" data-type="${t.id}" type="button">
+        <span class="px-thumb">${t.logo ? `<img src="${pxEsc(t.logo)}" alt=""/>` : pxEsc(String(t.name || '?').charAt(0))}</span>
+        <span class="px-row-txt"><span class="px-badge">${(Number(t.packages) || 0) + (Number(t.packages) === 1 ? ' plan' : ' plans')}</span><b>${pxEsc(t.name)}</b><small>Pay from your balance</small></span>
+        <span class="px-from"><small>From</small><b>${pxNaira(t.fromPrice)}</b></span>
+      </button>`).join('');
+    box.querySelectorAll('.px-row').forEach(b => b.onclick = () => pickPxType(Number(b.dataset.type)));
+  }
+  function pxWireList() {
+    $px('pxSearch').oninput = pxRenderTypes;
+    $px('pxSort').onchange = () => { PX.sort = $px('pxSort').value; pxRenderTypes(); };
+    $px('pxViewList').onclick = () => { PX.view = 'list'; $px('pxViewList').classList.add('on'); $px('pxViewGrid').classList.remove('on'); pxRenderTypes(); };
+    $px('pxViewGrid').onclick = () => { PX.view = 'grid'; $px('pxViewGrid').classList.add('on'); $px('pxViewList').classList.remove('on'); pxRenderTypes(); };
+    document.querySelectorAll('.px-tab').forEach(b => b.onclick = () => {
+      const orders = b.dataset.tab === 'orders';
+      document.querySelectorAll('.px-tab').forEach(x => x.classList.toggle('on', x === b));
+      $px('pxBuyTab').hidden = orders; $px('pxOrdersTab').hidden = !orders;
+      if (orders) loadPxOrders();
+    });
+    $px('pxBackType').onclick = pxBackToTypes;
+  }
   async function pxInit() {
     try {
       const st = await req('/api/proxies/status', 'GET', null, true);
       PX.max = st.maxQuantity || 10;
-      $px('pxQty').max = PX.max;
+      $px('pxQty').max = PX.max; $px('pxMax').textContent = PX.max;
       if (!st.enabled) { pxNotice(st.maintenanceMessage || 'Proxies are under maintenance.'); pxLock(); }
     } catch (e) { pxNotice(e.message); }
     loadPxTypes();
-    loadPxOrders();
   }
-
   async function loadPxTypes() {
-    const box = $px('pxTypes');
     try {
-      const list = await req('/api/proxies/types', 'GET', null, true);
-      if (!list.length) { box.innerHTML = '<div class="px-empty">No proxy types are on sale right now. Check back soon.</div>'; return; }
-      box.innerHTML = list.map(t => `<button class="px-tile" data-type="${t.id}">${t.logo ? `<img class="px-logo" src="${pxEsc(t.logo)}" alt=""/>` : ''}<b>${pxEsc(t.name)}</b><small>From ${pxNaira(t.fromPrice)}</small></button>`).join('');
-      box.querySelectorAll('.px-tile').forEach(b => b.onclick = () => pickPxType(Number(b.dataset.type), b));
+      PX.types = await req('/api/proxies/types', 'GET', null, true);
+      $px('pxHeroSub').textContent = PX.types.length + ' proxy plans. Pay from your balance and get your proxy details here.';
+      const chips = [['all', 'All'], ...PX.types.map(t => [String(t.id), t.name])];
+      $px('pxChips').innerHTML = chips.map(([v, t]) => `<button class="px-chip${PX.filter === v ? ' on' : ''}" type="button" data-f="${pxEsc(v)}">${pxEsc(t)}</button>`).join('');
+      $px('pxChips').querySelectorAll('.px-chip').forEach(b => b.onclick = () => {
+        PX.filter = b.dataset.f;
+        $px('pxChips').querySelectorAll('.px-chip').forEach(x => x.classList.toggle('on', x === b));
+        pxRenderTypes();
+      });
+      pxRenderTypes();
     } catch (e) {
-      box.innerHTML = `<div class="px-empty px-bad">${pxEsc(e.message)}</div>`;
+      $px('pxTypes').innerHTML = `<div class="px-empty px-bad">${pxEsc(e.message)}</div>`;
     }
   }
-
-  async function pickPxType(id, btn) {
-    pxMarkSel(btn);
+  async function pickPxType(id) {
+    const t = PX.types.find(x => Number(x.id) === Number(id)) || {};
     PX.type = id; PX.pkg = null;
-    $px('pxTypeSec').hidden = true;
+    $px('pxPkgTitle').textContent = t.name || '';
+    $px('pxHeroType').textContent = (Number(t.packages) || 0) + (Number(t.packages) === 1 ? ' plan' : ' plans');
+    $px('pxHeroFrom').textContent = pxNaira(t.fromPrice);
+    $px('pxHeroThumb').innerHTML = t.logo ? `<img src="${pxEsc(t.logo)}" alt=""/>` : pxEsc(String(t.name || '?').charAt(0));
+    $px('pxListView').hidden = true;
+    $px('pxDetailView').hidden = false;
     $px('pxBuySec').hidden = true; $px('pxResult').hidden = true;
-    $px('pxPkgSec').hidden = false;
-    $px('pxPkgTitle').textContent = '2 · Package: ' + (btn.querySelector('b') ? btn.querySelector('b').textContent : '');
-    pxGo('pxPkgSec');
     const box = $px('pxPkgs');
     box.innerHTML = pxSpin;
+    pxGo('pxDetailView');
+    pxRefreshBalance();
     try {
       const list = await req(`/api/proxies/types/${id}/packages`, 'GET', null, true);
       if (!list.length) { box.innerHTML = '<div class="px-empty">No packages for this type right now.</div>'; return; }
@@ -493,21 +646,20 @@
       box.innerHTML = `<div class="px-empty px-bad">${pxEsc(e.message)}</div>`;
     }
   }
-
   async function pickPxPackage(btn) {
     pxMarkSel(btn);
     PX.pkg = Number(btn.dataset.pkg);
     PX.unit = Number(btn.dataset.price) || 0;
     try { PX.ipTypes = JSON.parse(btn.dataset.ips || '[]'); } catch (e) { PX.ipTypes = []; }
-    $px('pxPkgSec').hidden = true;
     $px('pxBuySec').hidden = false;
     $px('pxResult').hidden = true;
     $px('pxMsg').textContent = '';
-    pxGo('pxBuySec');
+    $px('pxQty').value = 1;
     pxFill('pxIpType', 'pxIpTypeWrap', PX.ipTypes.map(v => [v, v]));
     $px('pxCountry').innerHTML = '';
     $px('pxCountryWrap').hidden = true;
     $px('pxIpWrap').hidden = true;
+    pxGo('pxBuySec');
     try {
       PX.countries = await req(`/api/proxies/types/${PX.type}/countries?package=${PX.pkg}`, 'GET', null, true);
     } catch (e) { PX.countries = []; }
@@ -546,6 +698,7 @@
         const q = await req(`/api/proxies/types/${PX.type}/quote?${qs}`, 'GET', null, true);
         sum.innerHTML = `${q.quantity} × ${pxNaira(q.unitPrice)} = <b>${pxNaira(q.amountDue)}</b> <span class="px-hint px-ok">In stock</span>`;
         PX.ok = true; buy.disabled = false;
+        pxWalletCheck(q.amountDue);
       } catch (e) {
         sum.innerHTML = `${qty} × ${pxNaira(PX.unit)} = <b>${pxNaira(total)}</b> <span class="px-hint px-bad">${pxEsc(e.message)}</span>`;
       }
@@ -582,6 +735,7 @@
       msg.textContent = e.message;
     }
     updatePxSummary();
+    pxRefreshBalance();
   }
 
   async function loadPxOrders() {
@@ -609,6 +763,9 @@
     $px('pxQty').oninput = updatePxSummary;
     $px('pxBuy').onclick = buyPx;
     $px('pxCopy').onclick = () => navigator.clipboard?.writeText($px('pxItems').value).then(() => showToast('Copied!', 'ok'));
+    pxWireList();
+    $px('pxMinus').onclick = () => { $px('pxQty').value = Math.max(1, pxReadQty() - 1); updatePxSummary(); };
+    $px('pxPlus').onclick = () => { $px('pxQty').value = Math.min(PX.max, pxReadQty() + 1); updatePxSummary(); };
     pxInit();
   });
 </script>
