@@ -236,7 +236,7 @@
           '<a href="/tutorials"><span class="hm-g-ico">' + ico('i-video') + '</span>Tutorials</a>' +
           '<a href="/tools"><span class="hm-g-ico">' + ico('i-wrench') + '</span>Format &amp; tools</a>' +
           '<a href="/games"><span class="hm-g-ico">' + ico('i-gamepad') + '</span>Games</a>' +
-          '<a href="/giveaways"><span class="hm-g-ico">' + ico('i-gift') + '</span>Giveaways</a>' +
+          '<a href="/proxies"><span class="hm-g-ico">' + ico('i-package') + '</span>Proxies</a>' +
           '<a href="/referrals"><span class="hm-g-ico">' + ico('i-link') + '</span>Referrals</a>' +
           '<a href="/instant-numbers"><span class="hm-g-ico">' + ico('i-smartphone') + '</span>Fast SMS</a>' +
           '<a href="/settings"><span class="hm-g-ico">' + ico('i-settings') + '</span>Settings</a>' +

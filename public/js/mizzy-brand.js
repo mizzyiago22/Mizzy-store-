@@ -63,7 +63,7 @@ try{if(location.pathname==='/'&&localStorage.getItem('ksl_token'))location.repla
     var p=(location.pathname||'/').toLowerCase();
     if(p==='/' || p.endsWith('/index.html') || p==='/login' || p==='/register') return 'kb-bg-wave';
     if(/buy-number|number-history|virtual-account|deposit|wallet|transactions|purchases|referral|settings/.test(p)) return 'kb-bg-phone';
-    if(/boost|marketplace|tools|game|groups|giveaway|data-bill/.test(p)) return 'kb-bg-speed';
+    if(/boost|marketplace|tools|game|groups|proxies|data-bill/.test(p)) return 'kb-bg-speed';
     return 'kb-bg-wave';
   }
   function apply(){

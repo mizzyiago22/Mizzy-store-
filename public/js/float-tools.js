@@ -18,7 +18,7 @@
     ['Transactions', '/transactions', 'transactions history payments deposits'],
     ['Number history', '/number-history', 'number history codes received sms'],
     ['Referrals', '/referrals', 'referral invite earn commission link'],
-    ['Giveaways', '/giveaways', 'giveaway win reward prize'],
+    ['Proxies', '/proxies', 'proxy proxies ip buy'],
     ['Games', '/games', 'games play score'],
     ['Chat groups', '/groups', 'chat community group'],
     ['Messages', '/messages', 'messages direct chat dm'],

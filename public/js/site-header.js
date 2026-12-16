@@ -74,7 +74,7 @@
     { title: 'More services', items: [
       { href: '/vtu', label: 'Airtime & data', icon: 'zap', color: '#cf0b1d' },
       { href: '/games', label: 'Games', icon: 'game', color: '#f97316' },
-      { href: '/giveaways', label: 'Giveaways', icon: 'gift', color: '#84cc16' },
+      { href: '/proxies', label: 'Proxies', icon: 'cart', color: '#84cc16' },
       { href: '/groups', label: 'Groups', icon: 'users', color: '#f16370' },
       { href: '/messages', label: 'Messages', icon: 'chat', color: '#f16370' }
     ] },
