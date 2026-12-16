@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="/style.css?v=20260910a"/>
   <link rel="stylesheet" href="/theme.css?v=20260910a"/>
   <link rel="stylesheet" href="/css/layout-polish.css?v=20260910a"/>
- <rect width='100' height='100' rx='22' fill='%232f7bf6'/><text y='72' x='50' font-size='58' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='800'>M</text></svg>"/>
   <meta name="theme-color" content="#000000"/>
   <script>
     (function(){
@@ -79,6 +78,10 @@
     .px-tile b{font-size:14.5px}
     .px-tile small{color:var(--t2);font-size:12.5px}
     .px-tile.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+    .px-tile .px-logo{width:40px;height:40px;object-fit:contain;border-radius:10px;margin-bottom:4px}
+    .px-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .px-head h3{margin:0}
+    .px-card{scroll-margin-top:90px}
     .px-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
     .px-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--t2)}
     .px-form select,.px-form input{padding:10px;border-radius:10px;border:1px solid var(--border2,var(--border));background:var(--bg4);color:var(--t1);font:inherit}
@@ -307,18 +310,18 @@
     <div class="px-wrap">
       <div id="pxNotice" class="px-card px-notice" hidden></div>
 
-      <section class="px-card">
+      <section class="px-card" id="pxTypeSec">
         <h3>1 · Proxy type</h3>
         <div id="pxTypes" class="px-grid"><div class="spin" style="margin:24px auto;grid-column:1/-1"></div></div>
       </section>
 
       <section class="px-card" id="pxPkgSec" hidden>
-        <h3>2 · Package</h3>
+        <div class="px-head"><h3 id="pxPkgTitle">2 · Package</h3><button class="px-btn ghost" id="pxBackType" type="button">← Change category</button></div>
         <div id="pxPkgs" class="px-grid"></div>
       </section>
 
       <section class="px-card" id="pxBuySec" hidden>
-        <h3>3 · Options and checkout</h3>
+        <div class="px-head"><h3>3 · Options and checkout</h3><button class="px-btn ghost" id="pxBackPkg" type="button">← Change product</button></div>
         <div class="px-form">
           <label id="pxCountryWrap" hidden>Country<select id="pxCountry"></select></label>
           <label id="pxIpWrap" hidden>IP address<select id="pxIp"></select></label>
@@ -394,17 +397,6 @@
  <script src="/js/announcements.js"></script>
 
 <script>
-  /* Remove stray markup fragments (e.g. a leftover 'M"/>' string) that can leak
-     into the page near the navbar. Best-effort, runs once the page is parsed. */
-  (function () {
-    try {
-      var bad = /^\s*M"\s*\/?>\s*$/;
-      var nodes = [];
-      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      while (walker.nextNode()) { if (bad.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode); }
-      nodes.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
-    } catch (e) {}
-  })();
   // Proxies page: type → package → country/IP → stock check → pay from wallet.
   // Prices shown are the site's prices in ₦. The supplier's own prices are never shown.
   if (!localStorage.getItem('ksl_token')) { location.replace('/login'); }
@@ -442,6 +434,23 @@
     return { countryId: cid, ipCountry: c.code || c.name || '', ip: $px('pxIp').value, ipType: $px('pxIpType').value };
   }
 
+  function pxGo(id) {
+    const el = $px(id);
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function pxBackToTypes() {
+    $px('pxPkgSec').hidden = true; $px('pxBuySec').hidden = true; $px('pxResult').hidden = true;
+    $px('pxTypeSec').hidden = false;
+    pxGo('pxTypeSec');
+  }
+  function pxBackToPkgs() {
+    $px('pxBuySec').hidden = true; $px('pxResult').hidden = true;
+    $px('pxPkgSec').hidden = false;
+    pxGo('pxPkgSec');
+  }
+  $px('pxBackType').onclick = pxBackToTypes;
+  $px('pxBackPkg').onclick = pxBackToPkgs;
+
   async function pxInit() {
     try {
       const st = await req('/api/proxies/status', 'GET', null, true);
@@ -458,7 +467,7 @@
     try {
       const list = await req('/api/proxies/types', 'GET', null, true);
       if (!list.length) { box.innerHTML = '<div class="px-empty">No proxy types are on sale right now. Check back soon.</div>'; return; }
-      box.innerHTML = list.map(t => `<button class="px-tile" data-type="${t.id}"><b>${pxEsc(t.name)}</b><small>From ${pxNaira(t.fromPrice)}</small></button>`).join('');
+      box.innerHTML = list.map(t => `<button class="px-tile" data-type="${t.id}">${t.logo ? `<img class="px-logo" src="${pxEsc(t.logo)}" alt=""/>` : ''}<b>${pxEsc(t.name)}</b><small>From ${pxNaira(t.fromPrice)}</small></button>`).join('');
       box.querySelectorAll('.px-tile').forEach(b => b.onclick = () => pickPxType(Number(b.dataset.type), b));
     } catch (e) {
       box.innerHTML = `<div class="px-empty px-bad">${pxEsc(e.message)}</div>`;
@@ -468,8 +477,11 @@
   async function pickPxType(id, btn) {
     pxMarkSel(btn);
     PX.type = id; PX.pkg = null;
+    $px('pxTypeSec').hidden = true;
     $px('pxBuySec').hidden = true; $px('pxResult').hidden = true;
     $px('pxPkgSec').hidden = false;
+    $px('pxPkgTitle').textContent = '2 · Package: ' + (btn.querySelector('b') ? btn.querySelector('b').textContent : '');
+    pxGo('pxPkgSec');
     const box = $px('pxPkgs');
     box.innerHTML = pxSpin;
     try {
@@ -487,9 +499,11 @@
     PX.pkg = Number(btn.dataset.pkg);
     PX.unit = Number(btn.dataset.price) || 0;
     try { PX.ipTypes = JSON.parse(btn.dataset.ips || '[]'); } catch (e) { PX.ipTypes = []; }
+    $px('pxPkgSec').hidden = true;
     $px('pxBuySec').hidden = false;
     $px('pxResult').hidden = true;
     $px('pxMsg').textContent = '';
+    pxGo('pxBuySec');
     pxFill('pxIpType', 'pxIpTypeWrap', PX.ipTypes.map(v => [v, v]));
     $px('pxCountry').innerHTML = '';
     $px('pxCountryWrap').hidden = true;

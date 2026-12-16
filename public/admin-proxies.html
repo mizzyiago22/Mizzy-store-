@@ -36,6 +36,8 @@ td input[type=number]{width:96px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 @media (max-width:600px){#apiKey,#maintMsg,#baseUrl{width:100%!important;flex:1 1 100%!important}}
 .mk{width:120px}
+.cat-logo{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#8881;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 44px}
+.cat-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .tb{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
 .tb-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .tb-head b{font-size:15px}
@@ -198,7 +200,8 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
             '<td><button class="small save-pkg">Save</button></td></tr>';
         }).join('');
         return '<div class="tb" data-type="' + t.id + '">' +
-          '<div class="tb-head"><div><b>' + esc(t.name) + '</b> <span class="hint">ID ' + t.id + '</span> <span class="pill ' + (t.enabled ? 'on' : 'off') + '">' + (t.enabled ? 'ON' : 'OFF') + '</span> <span class="hint">' + t.live + ' live</span></div>' +
+          '<div class="tb-head"><div class="cat-head">' + (t.logo ? '<img class="cat-logo" src="' + t.logo + '" alt=""/>' : '<div class="cat-logo">' + esc((t.name || '?').charAt(0)) + '</div>') + '<div><b>' + esc(t.name) + '</b> <span class="hint">ID ' + t.id + '</span> <span class="pill ' + (t.enabled ? 'on' : 'off') + '">' + (t.enabled ? 'ON' : 'OFF') + '</span> <span class="hint">' + t.live + ' live</span>' +
+            '<div class="row" style="margin:6px 0 0"><label class="small ghost" style="cursor:pointer;padding:6px 10px;border:1px solid #8884;border-radius:8px">Upload logo<input type="file" class="logo-file" accept="image/png,image/jpeg,image/webp" style="display:none"/></label>' + (t.logo ? ' <button class="small ghost rm-logo">Remove logo</button>' : '') + '</div></div></div>' +
           '<div class="row" style="margin:0"><button class="small ghost tgl ' + (t.enabled ? 'tgl-on' : '') + '" data-on="' + (t.enabled ? 1 : 0) + '">' + (t.enabled ? 'Turn category OFF' : 'Turn category ON') + '</button></div></div>' +
           '<div class="row"><b>Category markup ₦</b> <input type="number" class="mk" min="0" step="1" value="' + (t.markupNgn == null ? '' : t.markupNgn) + '" placeholder="e.g. 1000"/>' +
           '<button class="small save-mk">Save markup</button></div>' +
@@ -210,6 +213,30 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
     }).catch(function (e) { say('catMsg', e.message, true); $('cat').innerHTML = ''; });
   }
   $('refreshBtn').onclick = function () { loadCatalogue(true); };
+  // Logo: shrink the picture to a 128px square in the browser, then save it on the category.
+  function shrinkImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var size = 128, c = document.createElement('canvas'); c.width = size; c.height = size;
+        var ctx = c.getContext('2d'), k = Math.min(size / img.width, size / img.height);
+        var w = img.width * k, h = img.height * k;
+        ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+        URL.revokeObjectURL(url); resolve(c.toDataURL('image/png'));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('That file is not a picture.')); };
+      img.src = url;
+    });
+  }
+  $('cat').addEventListener('change', function (ev) {
+    var inp = ev.target; if (!inp.classList || !inp.classList.contains('logo-file') || !inp.files[0]) return;
+    var tid = inp.closest('.tb').dataset.type;
+    say('catMsg', 'Uploading logo…');
+    shrinkImage(inp.files[0]).then(function (data) {
+      return api('/api/admin/proxies/types/' + tid, { method: 'PUT', body: { logo: data } });
+    }).then(function () { return loadCatalogue(false); }).then(function () { say('catMsg', 'Logo saved.'); })
+      .catch(function (e) { say('catMsg', e.message, true); });
+  });
   $('cat').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
     var box = b.closest('.tb'), tr = b.closest('tr'), tid = box && box.dataset.type;
@@ -222,6 +249,10 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
       return api('/api/admin/proxies/types/' + tid, { method: 'PUT', body: { markupNgn: v === '' ? null : Number(v) } })
         .then(function (r) { return loadCatalogue(false).then(function () { say('catMsg', 'Markup saved. ' + r.live + ' product(s) are live now.'); }); })
         .catch(function (e) { alert(e.message); });
+    }
+    if (b.classList.contains('rm-logo')) {
+      return api('/api/admin/proxies/types/' + tid, { method: 'PUT', body: { logo: '' } })
+        .then(function () { return loadCatalogue(false); }).catch(function (e) { alert(e.message); });
     }
     if (b.classList.contains('save-type')) {
       return api('/api/admin/proxies/types/' + tid, { method: 'PUT', body: { customName: box.querySelector('.tname').value } })
