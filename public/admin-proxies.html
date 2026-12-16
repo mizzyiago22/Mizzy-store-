@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Proxies · Admin</title>
 <style>
-<style>
 :root{--bg:#161616;--card:#202020;--line:#363636;--txt:#efeeee;--mut:#a0a0a0;--blue:#f53c4d;--green:#22c55e;--red:#ef4444;--amber:#f59e0b}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f8f8f8;--card:#fff;--line:#e8e7e7;--txt:#1c1c1c;--mut:#787878}}
 *{box-sizing:border-box}
@@ -35,6 +34,7 @@ th{text-align:left;color:var(--mut);font-weight:600;padding:6px 4px}
 td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:middle}
 td input[type=number]{width:96px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+@media (max-width:600px){#apiKey,#maintMsg,#baseUrl{width:100%!important;flex:1 1 100%!important}}
 .tb{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
 .tb-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .tb-head b{font-size:15px}
