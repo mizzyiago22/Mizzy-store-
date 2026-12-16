@@ -61,7 +61,7 @@
     ] },
     { title: 'More Services', items: [
       { href: '/games', label: 'Games', icon: 'game', color: '#f97316' },
-      { href: '/giveaways', label: 'Giveaways', icon: 'gift', color: '#84cc16' },
+      { href: '/proxies', label: 'Proxies', icon: 'cart', color: '#84cc16' },
       { href: '/tutorials', label: 'Tutorials', icon: 'book', color: '#a855f7' }
     ] },
     { title: 'Community', items: [

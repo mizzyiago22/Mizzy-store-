@@ -30,7 +30,7 @@ const FEATURES = [
   { key: 'vtu', label: 'Airtime, Data & Cable (VTU)', group: 'Services', apis: ['/api/vtu'], pages: ['/vtu', '/airtime', '/data', '/cable'] },
   { key: 'tools', label: 'Tools', group: 'Services', pages: ['/tools'] },
   { key: 'deposit', label: 'Deposit (fund wallet)', group: 'Wallet', apis: ['/api/deposit'], pages: ['/deposit'] },
-  { key: 'giveaways', label: 'Giveaways', group: 'Rewards', apis: ['/api/giveaways'], pages: ['/giveaways'] },
+  { key: 'proxies', label: 'Proxies', group: 'Store', apis: ['/api/proxies'], pages: ['/proxies'] },
   { key: 'games', label: 'Games', group: 'Rewards', apis: ['/api/games'], pages: ['/games'] },
   { key: 'referrals', label: 'Referrals', group: 'Rewards', apis: ['/api/referrals'], pages: ['/referrals'] },
   { key: 'tutorials', label: 'Tutorials', group: 'Help', apis: ['/api/tutorials', '/api/deposit-tutorials'], pages: ['/tutorials'] },

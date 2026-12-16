@@ -54,6 +54,7 @@ const PAGE_TO_PATH = {
   // Standalone pages that ship their own HTML file. These MUST be listed here, otherwise
   // pageForPath() returns null, the router falls back to 'home', #page-home does not exist
   // in that file and every .page div stays hidden -> completely blank page.
+  proxies: '/proxies',
   boost: '/boost', boost1: '/boost1', boost2: '/boost2', 'boost-history': '/boost-history'
 };
 const PATH_TO_PAGE = Object.fromEntries(Object.entries(PAGE_TO_PATH).map(([k,v]) => [v,k]));

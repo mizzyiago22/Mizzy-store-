@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head><style id="mzEarlyBlack">html,body{background:#000!important;color-scheme:dark}</style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Proxies · Admin</title>
+<style>
+<style>
+:root{--bg:#161616;--card:#202020;--line:#363636;--txt:#efeeee;--mut:#a0a0a0;--blue:#f53c4d;--green:#22c55e;--red:#ef4444;--amber:#f59e0b}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f8f8f8;--card:#fff;--line:#e8e7e7;--txt:#1c1c1c;--mut:#787878}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top h1{font-size:17px;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 4px}
+.hint{color:var(--mut);font-size:12.5px;margin:0 0 10px}
+input,select,textarea{background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;max-width:100%}
+input[type=number]{width:110px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+button.danger{background:transparent;color:var(--red);border:1px solid var(--red)}
+button.small{padding:5px 9px;font-size:12.5px}
+button:disabled{opacity:.5}
+.msg{font-size:13px;margin-left:6px}.ok{color:var(--green)}.bad{color:var(--red)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.pill.on{background:rgba(34,197,94,.15);color:var(--green)}.pill.off{background:rgba(239,68,68,.15);color:var(--red)}
+.gate{max-width:360px;margin:80px auto;text-align:center}.gate input{width:100%;margin:10px 0}
+#app{display:none}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+th{text-align:left;color:var(--mut);font-weight:600;padding:6px 4px}
+td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:middle}
+td input[type=number]{width:96px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.tb{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
+.tb-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tb-head b{font-size:15px}
+.cn{width:200px}
+.pk-name{min-width:200px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:pre-wrap;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;max-height:200px;overflow:auto}
+button.tgl-on{color:#22c55e;border-color:#22c55e}
+</style>
+<link rel="stylesheet" href="/admin-embed.css?v=2"/>
+<script src="/admin-embed.js?v=2"></script>
+</head>
+<body>
+<div class="top"><h1>Proxies: ShopVerify</h1><button class="ghost" id="lockBtn">Lock</button></div>
+
+<div id="gate" class="gate card">
+  <h2>Admin passcode</h2>
+  <input type="password" id="passIn" placeholder="Passcode"/>
+  <button id="passBtn">Open</button>
+  <p class="msg bad" id="gateMsg"></p>
+</div>
+
+<div id="app" class="wrap" style="display:none">
+  <div id="loadErr" class="attn" style="display:none;border-color:var(--red);background:rgba(239,68,68,.08)"><b id="loadErrTxt"></b><div class="row"><button class="small" id="loadErrBtn">Try again</button></div></div>
+
+  <div class="card">
+    <h2>Status <span id="stPill" class="pill on">…</span></h2>
+    <p class="hint">When off, customers see the maintenance message and cannot buy proxies. You can also switch the whole Proxies page off in Admin → Availability switches.</p>
+    <div class="row"><button id="toggleBtn">…</button></div>
+    <div class="row"><input id="maintMsg" style="flex:1;min-width:220px" maxlength="300" placeholder="Maintenance message"/><button class="ghost" id="saveMsg">Save message</button><span class="msg" id="msgMsg"></span></div>
+  </div>
+
+  <div class="card">
+    <h2>Connection (ShopVerify API key)</h2>
+    <p class="hint">Paste your ShopVerify API key. It is stored encrypted and never shown again. Your server's address must be on the ShopVerify allowed-addresses list, or every call is refused with ip_not_allowed.</p>
+    <div class="row"><span id="keyState" class="pill off">…</span>
+      <input type="password" id="apiKey" style="flex:1;min-width:220px" placeholder="Paste new API key" autocomplete="off"/>
+      <button id="saveKey">Save key</button><span class="msg" id="keyMsg"></span></div>
+    <div class="row">API address <input id="baseUrl" style="flex:1;min-width:260px" placeholder="https://shopverify2.com/api/v1"/></div>
+    <div class="row">Max proxies per order <input type="number" id="maxQty" min="1" max="1000" step="1" style="width:110px"/>
+      Price buffer % <input type="number" id="bufferPct" min="0" max="50" step="0.5" style="width:110px"/>
+      <button id="saveCfg">Save settings</button><span class="msg" id="cfgMsg"></span></div>
+    <p class="hint">Price buffer: how much ShopVerify's price may rise between the price check and the purchase before the purchase is refused.</p>
+    <div class="row"><button class="ghost" id="testBtn">Test connection</button><span class="msg" id="testMsg"></span></div>
+    <div id="testRaw"></div>
+  </div>
+
+  <div class="card">
+    <h2>Types and prices <span class="hint" id="catCount" style="display:inline"></span></h2>
+    <p class="hint">Turn a type or a package off to hide it from customers. Set <b>your price in ₦</b> for each package: a package with no price (or ₦0) is not sold. The "Their price" column is ShopVerify's own figure, for your reference only; customers never see it.</p>
+    <div class="row"><button class="ghost" id="refreshBtn">Refresh from ShopVerify</button><span class="msg" id="catMsg"></span></div>
+    <div id="cat"></div>
+  </div>
+
+  <div class="card">
+    <h2>Orders</h2>
+    <div class="stats" id="stats"></div>
+    <div id="attn"></div>
+    <div class="scroll"><table><thead><tr><th>When</th><th>Customer</th><th>Item</th><th>Qty</th><th>Paid</th><th>Status</th><th></th></tr></thead><tbody id="ordBody"></tbody></table></div>
+    <div class="row"><button class="ghost" id="ordRefresh">Refresh orders</button><span class="msg" id="ordMsg"></span></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var KEY = 'ksl_admin_pass', pass = '';
+  try { pass = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+  var CFG = null;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function n(v) { return '₦' + Number(v || 0).toLocaleString(); }
+  function say(id, text, bad) { var e = $(id); if (!e) return; e.className = 'msg ' + (bad ? 'bad' : 'ok'); e.textContent = text || ''; }
+  function curPass() { try { return sessionStorage.getItem(KEY) || pass; } catch (e) { return pass; } }
+  function api(path, opts) {
+    opts = opts || {};
+    var h = {}, p = curPass();
+    if (p) h['x-admin-passcode'] = p;   // the embed helper adds the staff login when there is no passcode
+    if (opts.body) h['Content-Type'] = 'application/json';
+    return fetch(path, { method: opts.method || 'GET', headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          if (!r.ok) { var er = new Error(d.error || ('Error ' + r.status)); er.status = r.status; throw er; }
+          return d;
+        });
+      });
+  }
+
+  // ── Gate ──
+  function showApp() { $('gate').style.display = 'none'; $('app').style.display = 'block'; loadAll(); }
+  function showGate(m) { $('gate').style.display = 'block'; $('app').style.display = 'none'; $('gateMsg').textContent = m || ''; }
+  $('passBtn').onclick = function () {
+    var v = $('passIn').value.trim(); if (!v) return;
+    try { sessionStorage.setItem(KEY, v); } catch (e) {}
+    pass = v;
+    api('/api/admin/proxies/config').then(showApp).catch(function (e) { showGate(e.status === 401 || e.status === 403 ? 'Wrong passcode.' : e.message); });
+  };
+  $('lockBtn').onclick = function () { try { sessionStorage.removeItem(KEY); } catch (e) {} pass = ''; showGate(''); };
+  $('loadErrBtn').onclick = function () { loadAll(); };
+
+  // ── Status and settings ──
+  function drawCfg() {
+    var on = CFG.enabled !== false;
+    $('stPill').className = 'pill ' + (on ? 'on' : 'off'); $('stPill').textContent = on ? 'ON' : 'OFF';
+    $('toggleBtn').textContent = on ? 'Turn Proxies OFF (maintenance)' : 'Turn Proxies ON';
+    $('maintMsg').value = CFG.maintenanceMessage || '';
+    $('keyState').className = 'pill ' + (CFG.apiKeyConfigured ? 'on' : 'off'); $('keyState').textContent = CFG.apiKeyConfigured ? 'Key saved' : 'No key yet';
+    $('baseUrl').value = CFG.baseUrl && CFG.baseUrl !== CFG.defaultBaseUrl ? CFG.baseUrl : '';
+    $('baseUrl').placeholder = CFG.defaultBaseUrl || 'https://shopverify2.com/api/v1';
+    $('maxQty').value = CFG.maxQuantity;
+    $('bufferPct').value = CFG.priceBufferPct;
+  }
+  function putCfg(body, msgId, okText) {
+    return api('/api/admin/proxies/config', { method: 'PUT', body: body })
+      .then(function () { say(msgId, okText || 'Saved'); return api('/api/admin/proxies/config'); })
+      .then(function (c) { CFG = c; drawCfg(); })
+      .catch(function (e) { say(msgId, e.message, true); });
+  }
+  $('toggleBtn').onclick = function () { putCfg({ enabled: !(CFG.enabled !== false) }, 'msgMsg', 'Updated'); };
+  $('saveMsg').onclick = function () { putCfg({ maintenanceMessage: $('maintMsg').value }, 'msgMsg'); };
+  $('saveKey').onclick = function () {
+    var k = $('apiKey').value.trim(); if (!k) return say('keyMsg', 'Paste the key first.', true);
+    putCfg({ apiKey: k }, 'keyMsg', 'Key saved').then(function () { $('apiKey').value = ''; loadCatalogue(true); });
+  };
+  $('saveCfg').onclick = function () {
+    var body = { maxQuantity: Number($('maxQty').value), priceBufferPct: Number($('bufferPct').value || 0) };
+    var b = $('baseUrl').value.trim(); body.baseUrl = b;
+    putCfg(body, 'cfgMsg', 'Settings saved');
+  };
+  $('testBtn').onclick = function () {
+    say('testMsg', 'Checking…'); $('testRaw').innerHTML = '';
+    api('/api/admin/proxies/test', { method: 'POST', body: {} })
+      .then(function (r) {
+        say('testMsg', 'Connected. ' + r.types + ' type(s) found.');
+        $('testRaw').innerHTML = '<p class="hint">Raw answer from ShopVerify (first part), for checking the shape:</p><div class="mono">' + esc(r.raw) + '</div>';
+      })
+      .catch(function (e) { say('testMsg', 'Failed: ' + e.message, true); });
+  };
+
+  // ── Types and packages ──
+  function loadCatalogue(refresh) {
+    say('catMsg', 'Loading…');
+    return api('/api/admin/proxies/catalogue' + (refresh ? '?refresh=1' : '')).then(function (list) {
+      say('catMsg', '');
+      var on = list.filter(function (t) { return t.enabled; }).length;
+      $('catCount').textContent = list.length ? '(' + on + ' on of ' + list.length + ')' : '';
+      if (!list.length) { $('cat').innerHTML = '<p class="hint">No types found. Check the API key and that this server’s address is allowed.</p>'; return; }
+      $('cat').innerHTML = list.map(function (t) {
+        var rows = (t.packages || []).map(function (p) {
+          return '<tr data-type="' + t.id + '" data-pkg="' + p.id + '">' +
+            '<td>' + p.id + '</td>' +
+            '<td><input class="cn pk-name" value="' + esc(p.customName) + '" placeholder="' + esc(p.supplierName) + '"/></td>' +
+            '<td>' + esc(p.supplierPrice) + '</td>' +
+            '<td><input type="number" class="sp" min="0" step="1" value="' + (p.sellPrice || '') + '" placeholder="0"/></td>' +
+            '<td><input type="checkbox" class="en"' + (p.enabled ? ' checked' : '') + '/></td>' +
+            '<td><button class="small save-pkg">Save</button> <span class="msg"></span></td></tr>';
+        }).join('');
+        return '<div class="tb" data-type="' + t.id + '">' +
+          '<div class="tb-head"><div><b>' + esc(t.name) + '</b> <span class="hint">ID ' + t.id + '</span> <span class="pill ' + (t.enabled ? 'on' : 'off') + '">' + (t.enabled ? 'ON' : 'OFF') + '</span></div>' +
+          '<div class="row" style="margin:0"><input class="cn tname" value="' + esc(t.customName) + '" placeholder="Name shown to customers"/>' +
+          '<button class="small save-type">Save name</button>' +
+          '<button class="small ghost tgl ' + (t.enabled ? 'tgl-on' : '') + '" data-on="' + (t.enabled ? 1 : 0) + '">' + (t.enabled ? 'Type is ON: tap for OFF' : 'Type is OFF: tap for ON') + '</button></div></div>' +
+          (t.error ? '<p class="msg bad">' + esc(t.error) + '</p>' : '') +
+          (rows ? '<div class="scroll"><table><thead><tr><th>Pkg ID</th><th>Shown as (optional)</th><th>Their price</th><th>Your price ₦</th><th>Show</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') +
+          '</div>';
+      }).join('');
+    }).catch(function (e) { say('catMsg', e.message, true); $('cat').innerHTML = ''; });
+  }
+  $('refreshBtn').onclick = function () { loadCatalogue(true); };
+  $('cat').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    var box = b.closest('.tb'), tr = b.closest('tr');
+    if (b.classList.contains('tgl')) {
+      var nowOn = b.dataset.on === '1';
+      return api('/api/admin/proxies/types/' + box.dataset.type, { method: 'PUT', body: { enabled: !nowOn } }).then(function () { return loadCatalogue(false); })
+        .catch(function (e) { alert(e.message); });
+    }
+    if (b.classList.contains('save-type')) {
+      return api('/api/admin/proxies/types/' + box.dataset.type, { method: 'PUT', body: { customName: box.querySelector('.tname').value } })
+        .then(function () { return loadCatalogue(false); }).catch(function (e) { alert(e.message); });
+    }
+    if (b.classList.contains('save-pkg') && tr) {
+      var msg = tr.querySelector('.msg'), sp = tr.querySelector('.sp').value;
+      if (sp === '' ) sp = '0';
+      msg.className = 'msg'; msg.textContent = 'Saving…';
+      api('/api/admin/proxies/packages/' + tr.dataset.type + '/' + tr.dataset.pkg, { method: 'PUT', body: { sellPrice: Number(sp), enabled: tr.querySelector('.en').checked, customName: tr.querySelector('.cn').value } })
+        .then(function () { msg.className = 'msg ok'; msg.textContent = 'Saved'; })
+        .catch(function (e) { msg.className = 'msg bad'; msg.textContent = e.message; });
+    }
+  });
+
+  // ── Orders ──
+  function stLabel(s) { return { delivered: 'Delivered', review: 'Being checked', failed: 'Not completed', pending: 'Processing' }[s] || s; }
+  function canRefund(o) { return o.debited && !o.refunded && o.status !== 'delivered'; }
+  function loadOrders() {
+    api('/api/admin/proxies/orders').then(function (d) {
+      var t = d.totals || {};
+      $('stats').innerHTML = [['Orders', t.count || 0], ['Delivered', t.delivered || 0], ['Sales', n(t.sales)]].map(function (x) { return '<div class="stat"><span class="hint">' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('');
+      $('attn').innerHTML = (d.attention || []).length ? '<h2 style="margin-top:12px">Needs attention</h2>' + d.attention.map(orderRow).join('') : '';
+      $('ordBody').innerHTML = (d.orders || []).map(orderTr).join('') || '<tr><td colspan="7" class="hint">No orders yet.</td></tr>';
+    }).catch(function (e) { $('attn').innerHTML = '<p class="msg bad">' + esc(e.message) + '</p>'; });
+  }
+  function orderRow(o) {
+    return '<div class="attn"><b>' + esc(o.title) + '</b> · qty ' + o.quantity + ' · ' + n(o.price) + ' · ' + esc(stLabel(o.status)) +
+      (o.lastError ? '<div class="hint">' + esc(o.lastError) + '</div>' : '') +
+      '<div class="row"><button class="small ghost" data-act="items" data-id="' + o.id + '">Show proxies</button>' +
+      (canRefund(o) ? '<button class="small danger" data-act="refund" data-id="' + o.id + '">Refund customer</button>' : '') + '</div></div>';
+  }
+  function orderTr(o) {
+    return '<tr><td>' + new Date(o.createdAt).toLocaleString() + '</td><td class="hint">' + esc(o.userId.slice(-6)) + '</td><td>' + esc(o.title) + '</td><td>' + o.quantity + '</td><td>' + n(o.price) + '</td><td>' + esc(stLabel(o.status)) + (o.refunded ? ' (refunded)' : '') + '</td>' +
+      '<td><button class="small ghost" data-act="items" data-id="' + o.id + '">Items</button> ' + (canRefund(o) ? '<button class="small danger" data-act="refund" data-id="' + o.id + '">Refund</button>' : '') + '</td></tr>';
+  }
+  function orderAction(ev) {
+    var b = ev.target.closest('button[data-act]'); if (!b) return;
+    var id = b.dataset.id;
+    if (b.dataset.act === 'items') {
+      return api('/api/admin/proxies/orders/' + id).then(function (r) { alert((r.items || []).join('\n') || '(no proxy lines stored)'); }).catch(function (e) { alert(e.message); });
+    }
+    if (b.dataset.act === 'refund') {
+      if (!confirm('Refund this customer? Only do this after checking with ShopVerify that nothing was delivered.')) return;
+      return api('/api/admin/proxies/orders/' + id + '/refund', { method: 'POST', body: {} }).then(function () { say('ordMsg', 'Refunded'); loadOrders(); })
+        .catch(function (e) { say('ordMsg', e.message, true); });
+    }
+  }
+  $('attn').addEventListener('click', orderAction); $('ordBody').addEventListener('click', orderAction);
+  $('ordRefresh').onclick = function () { loadOrders(); };
+
+  function loadAll() {
+    $('loadErr').style.display = 'none';
+    api('/api/admin/proxies/config').then(function (c) { CFG = c; drawCfg(); loadCatalogue(false); loadOrders(); })
+      .catch(function (e) { $('loadErrTxt').textContent = e.message || 'Something went wrong.'; $('loadErr').style.display = 'block'; });
+  }
+
+  // Start: the embed helper supplies the login inside the admin panel; on the bare page ask for the passcode.
+  api('/api/admin/proxies/config').then(showApp).catch(function (e) { if (e.status === 401 || e.status === 403) showGate(''); else showApp(); });
+})();
+</script>
+</body>
+</html>

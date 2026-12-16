@@ -2106,41 +2106,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
         <button class="btn-sm" type="button" style="margin-top:10px" onclick="nbAnalytics()">Refresh analytics</button>
       </div>
     </div>
-    <div id="tab-giveaways" class="tab-panel">
-      <div class="sec">
- <div class="sec-title"><svg class="icon i-gift" aria-hidden="true"><use href="#i-gift"/></svg> Post New Giveaway</div>
- <div class="info-box"><svg class="icon i-trophy" aria-hidden="true"><use href="#i-trophy"/></svg> Giveaways show up on the public Giveaways page for logged-in users. The first person to tap "Claim & Win" gets the credentials revealed immediately and is recorded as the winner — everyone else sees their name and profile picture as proof, but never the credentials.</div>
-        <div class="fg"><label>Title *</label><input type="text" id="gwTitle" placeholder="e.g. Free Premium Gmail Account"/></div>
-        <div class="fg"><label>Description (optional)</label><textarea id="gwDesc" rows="2" placeholder="e.g. Aged 2019 Gmail, fully verified, no recovery needed"></textarea></div>
-        <div class="fg"><label>Category (optional label)</label><input type="text" id="gwCategory" placeholder="e.g. Gmail, Netflix, VPN & Proxy"/></div>
-        <div class="fg"><label>Credentials * (only shown to the winner, once)</label><textarea id="gwCredentials" rows="3" placeholder="Login email / username / password / recovery info..."></textarea></div>
-        <div class="fg"><label>Starts Claiming In (optional — leave blank or 0 to open immediately)</label>
-          <select id="gwStartsIn">
-            <option value="0">Immediately</option>
-            <option value="1">In 1 minute</option>
-            <option value="5">In 5 minutes</option>
-            <option value="15">In 15 minutes</option>
-            <option value="30">In 30 minutes</option>
-            <option value="60">In 1 hour</option>
-            <option value="180">In 3 hours</option>
-            <option value="360">In 6 hours</option>
-            <option value="1440">In 24 hours</option>
-          </select>
-        </div>
-        <div class="fg"><label>Image (optional)</label><input type="file" id="gwImage" accept="image/*"/></div>
- <button class="btn-gold" onclick="addGiveaway()"><svg class="icon i-gift" aria-hidden="true"><use href="#i-gift"/></svg> Post Giveaway</button>
-        <div id="addGiveawayFb" class="fb"></div>
-      </div>
-      <div class="sec">
- <div class="sec-title"><svg class="icon i-clipboard" aria-hidden="true"><use href="#i-clipboard"/></svg> All Giveaways (<span id="giveawaysCount">0</span>)</div>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>Img</th><th>Title</th><th>Status</th><th>Winner</th><th>Posted</th><th>Actions</th></tr></thead>
-            <tbody id="giveawaysBody"><tr><td colspan="6" style="text-align:center;padding:24px"><div class="spin" style="margin:0 auto"></div></td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+<div id="tab-proxiesadm" class="tab-panel"><iframe class="adm-embed" src="/admin-proxies.html?v=1" title="Proxies"></iframe></div>
     <div id="tab-weeklyreward" class="tab-panel">
       <div class="sec">
  <div class="sec-title"><svg class="icon i-trophy" aria-hidden="true"><use href="#i-trophy"/></svg> Weekly Top Buyer Reward</div>
@@ -2454,7 +2420,7 @@ const ADMIN_NAV = [
     { tab:"emaildelivery", icon:"i-mail", label:"Email delivery", owner:true, keywords:"Email delivery" },
     { tab:"campaigns", icon:"i-megaphone", label:"Campaigns", owner:true, keywords:"Campaigns" },
     { tab:"ads", icon:"i-megaphone", label:"Ads", owner:true, keywords:"Ads" },
-    { tab:"giveaways", icon:"i-gift", label:"Giveaways", owner:true, keywords:"Giveaways" },
+    { tab:"proxiesadm", icon:"i-package", label:"Proxies (ShopVerify)", owner:true, keywords:"proxies proxy shopverify shop verify api key price prices on off ip buy packages types orders refund" },
     { tab:"weeklyreward", icon:"i-trophy", label:"Weekly reward", owner:true, keywords:"Weekly reward" },
   ]},
   { group:"Content & community", owner:true, items:[
@@ -2709,7 +2675,6 @@ function switchTab(name,el) {
   if(name==='badges')       loadBadgesAdmin();
   if(name==='fraud')        { loadSuspiciousEmails(); loadReferralClusters(); }
   if(name==='ads')          loadAds();
-  if(name==='giveaways')    loadGiveaways();
   if(name==='notifbar')     nbLoad();
   if(name==='weeklyreward') initWeeklyReward();
   if(name==='chatadmin')    loadChatGroups();
@@ -5073,62 +5038,6 @@ async function deleteCluster(idx) {
     alert(r.message);
     loadReferralClusters();
   } catch(e) { alert('Error: ' + e.message); }
-}
-// ── GIVEAWAYS (owner only) ────────────────────────────────────────
-async function loadGiveaways() {
-  const tbody=document.getElementById('giveawaysBody');
-  if(!tbody) return;
-  try {
-    const gws=await aFetch('/api/admin/giveaways');
-    document.getElementById('giveawaysCount').textContent=gws.length;
-    if(!gws.length){tbody.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--t2);padding:24px">No giveaways posted yet</td></tr>';return;}
-    tbody.innerHTML=gws.map(g=>{
-      const notYetOpen = g.status==='active' && new Date(g.startsAt) > new Date();
-      const statusBadge = notYetOpen
-        ? `<span class="badge b-gold">⏳ Opens ${new Date(g.startsAt).toLocaleString('en-NG',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span>`
-        : `<span class="badge ${g.status==='active'?'b-green':'b-red'}">${g.status==='active'?'<svg class="icon i-dot" aria-hidden="true"><use href="#i-dot"/></svg> Active':'<svg class="icon i-flag" aria-hidden="true"><use href="#i-flag"/></svg> Claimed'}</span>`;
-      return `<tr>
-      <td>${g.imageUrl?`<img src="${g.imageUrl}" class="thumb"/>`:`<div class="thumb"><svg class="icon i-gift" aria-hidden="true"><use href="#i-gift"/></svg></div>`}</td>
-      <td><strong>${esc(g.title)}</strong>${g.category?`<div style="font-size:11.5px;color:var(--t2)">${esc(g.category)}</div>`:''}</td>
-      <td>${statusBadge}</td>
-      <td>${g.winnerName?`<div style="display:flex;align-items:center;gap:6px">${g.winnerProfilePicture?`<img src="${g.winnerProfilePicture}" style="width:22px;height:22px;border-radius:50%;object-fit:cover"/>`:'<svg class="icon i-user" aria-hidden="true"><use href="#i-user"/></svg>'} ${esc(g.winnerName)}</div>`:'<span style="color:var(--t2)">—</span>'}</td>
-      <td style="color:var(--t2);font-size:12px">${new Date(g.createdAt).toLocaleDateString('en-NG')}</td>
-      <td><div class="act">
-        <button class="btn-del" onclick="deleteGiveaway('${g._id}')"><svg class="icon i-trash" aria-hidden="true"><use href="#i-trash"/></svg> Delete</button>
-      </div></td>
-    </tr>`;}).join('');
-  } catch(e){tbody.innerHTML=`<tr><td colspan="6" style="color:var(--red);padding:16px">${e.message}</td></tr>`;}
-}
-async function addGiveaway() {
-  const fb=document.getElementById('addGiveawayFb');
-  const title=gv('gwTitle'),description=gv('gwDesc'),category=gv('gwCategory'),credentials=gv('gwCredentials');
-  const startsInMinutes=gv('gwStartsIn')||'0';
-  const img=document.getElementById('gwImage').files[0];
-  if(!title) return setFb(fb,'Title is required','err');
-  if(!credentials) return setFb(fb,'Credentials are required','err');
-  const fd=new FormData();
-  fd.append('title',title);fd.append('description',description);fd.append('category',category);fd.append('credentials',credentials);fd.append('startsInMinutes',startsInMinutes);
-  if(img) fd.append('image',img);
-  const pbarGw = progressBarFor(fb);
-  setFb(fb,'Uploading... 0%','');
-  pbarGw.show();
-  try {
-    await aFetchUpload('/api/admin/giveaways','POST',fd,(pct)=>{ pbarGw.set(pct); setFb(fb, pct<100?`Uploading... ${pct}%`:'Processing...',''); });
-    pbarGw.hide();
- setFb(fb,' Giveaway posted! It will now show on the public Giveaways page.','ok');
-    document.getElementById('gwTitle').value='';
-    document.getElementById('gwDesc').value='';
-    document.getElementById('gwCategory').value='';
-    document.getElementById('gwCredentials').value='';
-    document.getElementById('gwStartsIn').value='0';
-    document.getElementById('gwImage').value='';
-    loadGiveaways();
- } catch(e){pbarGw.hide();setFb(fb,' '+e.message,'err');}
-}
-async function deleteGiveaway(id) {
-  if(!await mzAsk('Permanently delete this giveaway? This cannot be undone.')) return;
-  try { await aFetch(`/api/admin/giveaways/${id}`,'DELETE'); loadGiveaways(); }
-  catch(e){ alert('Error: '+e.message); }
 }
 // ── WEEKLY TOP-BUYER REWARD (owner only) ──────────────────────
 // Populates the week dropdown with recent Mondays (this week + the last 7), then loads whichever
