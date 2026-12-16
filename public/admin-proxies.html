@@ -56,7 +56,7 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
   <p class="msg bad" id="gateMsg"></p>
 </div>
 
-<div id="app" class="wrap" style="display:none">
+<div id="app" class="wrap">
   <div id="loadErr" class="attn" style="display:none;border-color:var(--red);background:rgba(239,68,68,.08)"><b id="loadErrTxt"></b><div class="row"><button class="small" id="loadErrBtn">Try again</button></div></div>
 
   <div class="card">
@@ -85,7 +85,7 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
     <h2>Types and prices <span class="hint" id="catCount" style="display:inline"></span></h2>
     <p class="hint">Turn a type or a package off to hide it from customers. Set <b>your price in ₦</b> for each package: a package with no price (or ₦0) is not sold. The "Their price" column is ShopVerify's own figure, for your reference only; customers never see it.</p>
     <div class="row"><button class="ghost" id="refreshBtn">Refresh from ShopVerify</button><span class="msg" id="catMsg"></span></div>
-    <div id="cat"></div>
+    <div id="cat"><p class="hint">Loading types…</p></div>
   </div>
 
   <div class="card">
@@ -112,7 +112,9 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
     var h = {}, p = curPass();
     if (p) h['x-admin-passcode'] = p;   // the embed helper adds the staff login when there is no passcode
     if (opts.body) h['Content-Type'] = 'application/json';
-    return fetch(path, { method: opts.method || 'GET', headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined })
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 20000);
+    return fetch(path, { method: opts.method || 'GET', headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined, signal: ctl.signal })
+      .finally(function () { clearTimeout(timer); })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (d) {
           if (!r.ok) { var er = new Error(d.error || ('Error ' + r.status)); er.status = r.status; throw er; }
@@ -263,11 +265,18 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
   function loadAll() {
     $('loadErr').style.display = 'none';
     api('/api/admin/proxies/config').then(function (c) { CFG = c; drawCfg(); loadCatalogue(false); loadOrders(); })
-      .catch(function (e) { $('loadErrTxt').textContent = e.message || 'Something went wrong.'; $('loadErr').style.display = 'block'; });
+      .catch(function (e) {
+        if (e.status === 401 || e.status === 403) {
+          var p = window.prompt('Admin passcode (to open Proxies settings):') || '';
+          if (p) { pass = p; try { sessionStorage.setItem(KEY, p); } catch (x) {} return loadAll(); }
+        }
+        $('loadErrTxt').textContent = e.name === 'AbortError' ? 'This is taking too long. Check the connection and try again.' : (e.message || 'Something went wrong.');
+        $('loadErr').style.display = 'block';
+      });
   }
 
-  // Start: the embed helper supplies the login inside the admin panel; on the bare page ask for the passcode.
-  api('/api/admin/proxies/config').then(showApp).catch(function (e) { if (e.status === 401 || e.status === 403) showGate(''); else showApp(); });
+  // Start: open the page straight away; loadAll() shows any problem on screen.
+  showApp();
 })();
 </script>
 </body>
