@@ -394,6 +394,17 @@
  <script src="/js/announcements.js"></script>
 
 <script>
+  /* Remove stray markup fragments (e.g. a leftover 'M"/>' string) that can leak
+     into the page near the navbar. Best-effort, runs once the page is parsed. */
+  (function () {
+    try {
+      var bad = /^\s*M"\s*\/?>\s*$/;
+      var nodes = [];
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) { if (bad.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode); }
+      nodes.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+    } catch (e) {}
+  })();
   // Proxies page: type → package → country/IP → stock check → pay from wallet.
   // Prices shown are the site's prices in ₦. The supplier's own prices are never shown.
   if (!localStorage.getItem('ksl_token')) { location.replace('/login'); }

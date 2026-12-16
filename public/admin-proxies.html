@@ -35,6 +35,7 @@ td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:middle}
 td input[type=number]{width:96px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 @media (max-width:600px){#apiKey,#maintMsg,#baseUrl{width:100%!important;flex:1 1 100%!important}}
+.mk{width:120px}
 .tb{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
 .tb-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .tb-head b{font-size:15px}
@@ -73,6 +74,8 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
       <input type="password" id="apiKey" style="flex:1;min-width:220px" placeholder="Paste new API key" autocomplete="off"/>
       <button id="saveKey">Save key</button><span class="msg" id="keyMsg"></span></div>
     <div class="row">API address <input id="baseUrl" style="flex:1;min-width:260px" placeholder="https://shopverify2.com/api/v1"/></div>
+    <div class="row">₦ per 1 unit of ShopVerify's price <input type="number" id="rate" min="0" step="0.01" style="width:120px"/></div>
+    <p class="hint">Prices are worked out as ShopVerify's price × this rate + the category markup. Set it to the naira value of one unit of their price. If their prices are in dollars, put today's naira rate per dollar here.</p>
     <div class="row">Max proxies per order <input type="number" id="maxQty" min="1" max="1000" step="1" style="width:110px"/>
       Price buffer % <input type="number" id="bufferPct" min="0" max="50" step="0.5" style="width:110px"/>
       <button id="saveCfg">Save settings</button><span class="msg" id="cfgMsg"></span></div>
@@ -83,7 +86,7 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
 
   <div class="card">
     <h2>Types and prices <span class="hint" id="catCount" style="display:inline"></span></h2>
-    <p class="hint">Turn a type or a package off to hide it from customers. Set <b>your price in ₦</b> for each package: a package with no price (or ₦0) is not sold. The "Their price" column is ShopVerify's own figure, for your reference only; customers never see it.</p>
+    <p class="hint">Turn a category or a package off to hide it from customers. "Their price" is ShopVerify's own figure, for reference only; customers never see it. "Your price" is optional: leave it empty to use the category markup.</p>
     <div class="row"><button class="ghost" id="refreshBtn">Refresh from ShopVerify</button><span class="msg" id="catMsg"></span></div>
     <div id="cat"><p class="hint">Loading types…</p></div>
   </div>
@@ -145,6 +148,7 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
     $('baseUrl').value = CFG.baseUrl && CFG.baseUrl !== CFG.defaultBaseUrl ? CFG.baseUrl : '';
     $('baseUrl').placeholder = CFG.defaultBaseUrl || 'https://shopverify2.com/api/v1';
     $('maxQty').value = CFG.maxQuantity;
+    $('rate').value = CFG.rateNgn == null ? 1 : CFG.rateNgn;
     $('bufferPct').value = CFG.priceBufferPct;
   }
   function putCfg(body, msgId, okText) {
@@ -160,7 +164,7 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
     putCfg({ apiKey: k }, 'keyMsg', 'Key saved').then(function () { $('apiKey').value = ''; loadCatalogue(true); });
   };
   $('saveCfg').onclick = function () {
-    var body = { maxQuantity: Number($('maxQty').value), priceBufferPct: Number($('bufferPct').value || 0) };
+    var body = { maxQuantity: Number($('maxQty').value), priceBufferPct: Number($('bufferPct').value || 0), rateNgn: Number($('rate').value || 1) };
     var b = $('baseUrl').value.trim(); body.baseUrl = b;
     putCfg(body, 'cfgMsg', 'Settings saved');
   };
@@ -181,24 +185,26 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
       say('catMsg', '');
       var on = list.filter(function (t) { return t.enabled; }).length;
       $('catCount').textContent = list.length ? '(' + on + ' on of ' + list.length + ')' : '';
-      if (!list.length) { $('cat').innerHTML = '<p class="hint">No types found. Check the API key and that this server’s address is allowed.</p>'; return; }
+      if (!list.length) { $('cat').innerHTML = '<p class="hint">No categories found. Check the API key and that this server\u2019s address is allowed.</p>'; return; }
       $('cat').innerHTML = list.map(function (t) {
         var rows = (t.packages || []).map(function (p) {
           return '<tr data-type="' + t.id + '" data-pkg="' + p.id + '">' +
             '<td>' + p.id + '</td>' +
             '<td><input class="cn pk-name" value="' + esc(p.customName) + '" placeholder="' + esc(p.supplierName) + '"/></td>' +
             '<td>' + esc(p.supplierPrice) + '</td>' +
-            '<td><input type="number" class="sp" min="0" step="1" value="' + (p.sellPrice || '') + '" placeholder="0"/></td>' +
+            '<td><input type="number" class="sp" min="0" step="1" value="' + (p.manualPrice || '') + '" placeholder="use markup"/></td>' +
+            '<td><b>' + (p.sellPrice ? n(p.sellPrice) : '—') + '</b></td>' +
             '<td><input type="checkbox" class="en"' + (p.enabled ? ' checked' : '') + '/></td>' +
-            '<td><button class="small save-pkg">Save</button> <span class="msg"></span></td></tr>';
+            '<td><button class="small save-pkg">Save</button></td></tr>';
         }).join('');
         return '<div class="tb" data-type="' + t.id + '">' +
-          '<div class="tb-head"><div><b>' + esc(t.name) + '</b> <span class="hint">ID ' + t.id + '</span> <span class="pill ' + (t.enabled ? 'on' : 'off') + '">' + (t.enabled ? 'ON' : 'OFF') + '</span></div>' +
-          '<div class="row" style="margin:0"><input class="cn tname" value="' + esc(t.customName) + '" placeholder="Name shown to customers"/>' +
-          '<button class="small save-type">Save name</button>' +
-          '<button class="small ghost tgl ' + (t.enabled ? 'tgl-on' : '') + '" data-on="' + (t.enabled ? 1 : 0) + '">' + (t.enabled ? 'Type is ON: tap for OFF' : 'Type is OFF: tap for ON') + '</button></div></div>' +
+          '<div class="tb-head"><div><b>' + esc(t.name) + '</b> <span class="hint">ID ' + t.id + '</span> <span class="pill ' + (t.enabled ? 'on' : 'off') + '">' + (t.enabled ? 'ON' : 'OFF') + '</span> <span class="hint">' + t.live + ' live</span></div>' +
+          '<div class="row" style="margin:0"><button class="small ghost tgl ' + (t.enabled ? 'tgl-on' : '') + '" data-on="' + (t.enabled ? 1 : 0) + '">' + (t.enabled ? 'Turn category OFF' : 'Turn category ON') + '</button></div></div>' +
+          '<div class="row"><b>Category markup ₦</b> <input type="number" class="mk" min="0" step="1" value="' + (t.markupNgn == null ? '' : t.markupNgn) + '" placeholder="e.g. 1000"/>' +
+          '<button class="small save-mk">Save markup</button></div>' +
+          '<div class="row"><input class="cn tname" value="' + esc(t.customName) + '" placeholder="Name shown to customers"/><button class="small save-type">Save name</button></div>' +
           (t.error ? '<p class="msg bad">' + esc(t.error) + '</p>' : '') +
-          (rows ? '<div class="scroll"><table><thead><tr><th>Pkg ID</th><th>Shown as (optional)</th><th>Their price</th><th>Your price ₦</th><th>Show</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') +
+          (rows ? '<div class="scroll"><table><thead><tr><th>Pkg ID</th><th>Shown as (optional)</th><th>Their price</th><th>Your price ₦ (optional)</th><th>Final ₦</th><th>Show</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') +
           '</div>';
       }).join('');
     }).catch(function (e) { say('catMsg', e.message, true); $('cat').innerHTML = ''; });
@@ -206,23 +212,26 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
   $('refreshBtn').onclick = function () { loadCatalogue(true); };
   $('cat').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
-    var box = b.closest('.tb'), tr = b.closest('tr');
+    var box = b.closest('.tb'), tr = b.closest('tr'), tid = box && box.dataset.type;
     if (b.classList.contains('tgl')) {
-      var nowOn = b.dataset.on === '1';
-      return api('/api/admin/proxies/types/' + box.dataset.type, { method: 'PUT', body: { enabled: !nowOn } }).then(function () { return loadCatalogue(false); })
+      return api('/api/admin/proxies/types/' + tid, { method: 'PUT', body: { enabled: b.dataset.on !== '1' } })
+        .then(function () { return loadCatalogue(false); }).catch(function (e) { alert(e.message); });
+    }
+    if (b.classList.contains('save-mk')) {
+      var v = box.querySelector('.mk').value;
+      return api('/api/admin/proxies/types/' + tid, { method: 'PUT', body: { markupNgn: v === '' ? null : Number(v) } })
+        .then(function (r) { return loadCatalogue(false).then(function () { say('catMsg', 'Markup saved. ' + r.live + ' product(s) are live now.'); }); })
         .catch(function (e) { alert(e.message); });
     }
     if (b.classList.contains('save-type')) {
-      return api('/api/admin/proxies/types/' + box.dataset.type, { method: 'PUT', body: { customName: box.querySelector('.tname').value } })
+      return api('/api/admin/proxies/types/' + tid, { method: 'PUT', body: { customName: box.querySelector('.tname').value } })
         .then(function () { return loadCatalogue(false); }).catch(function (e) { alert(e.message); });
     }
     if (b.classList.contains('save-pkg') && tr) {
-      var msg = tr.querySelector('.msg'), sp = tr.querySelector('.sp').value;
-      if (sp === '' ) sp = '0';
-      msg.className = 'msg'; msg.textContent = 'Saving…';
-      api('/api/admin/proxies/packages/' + tr.dataset.type + '/' + tr.dataset.pkg, { method: 'PUT', body: { sellPrice: Number(sp), enabled: tr.querySelector('.en').checked, customName: tr.querySelector('.cn').value } })
-        .then(function () { msg.className = 'msg ok'; msg.textContent = 'Saved'; })
-        .catch(function (e) { msg.className = 'msg bad'; msg.textContent = e.message; });
+      var sp = tr.querySelector('.sp').value;
+      return api('/api/admin/proxies/packages/' + tid + '/' + tr.dataset.pkg, { method: 'PUT', body: { sellPrice: sp === '' ? 0 : Number(sp), enabled: tr.querySelector('.en').checked, customName: tr.querySelector('.cn').value } })
+        .then(function (r) { return loadCatalogue(false).then(function () { say('catMsg', 'Saved. This category has ' + r.live + ' live product(s).'); }); })
+        .catch(function (e) { alert(e.message); });
     }
   });
 
