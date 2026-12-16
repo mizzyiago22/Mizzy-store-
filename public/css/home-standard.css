@@ -62,7 +62,7 @@
 @media(max-width:900px){#page-home .hs-grid-4{grid-template-columns:repeat(2,1fr)}#page-home .hs-grid-3{grid-template-columns:1fr}}
 @media(max-width:560px){#page-home .hs-sec{padding:56px 0}#page-home .hs-hero{padding:56px 0 40px}#page-home .hs-stats{grid-template-columns:repeat(2,1fr)}#page-home .hs-stat:nth-child(2){border-right:0}#page-home .hs-stat:nth-child(-n+2){border-bottom:1px solid var(--border)}#page-home .hs-actions .hero-cta,#page-home .hs-actions .hs-ghost{width:100%}#page-home .hs-foot-in{flex-direction:column}}
 /* guests don't see logged-in-only links in the top nav */
-html.mz-guest .nav-center a[onclick*="wallet"],html.mz-guest .nav-center a[href="/giveaways"],html.mz-guest .nav-center a[href="/groups"],html.mz-guest .nav-center a[href="/messages"]{display:none!important}
+html.mz-guest .nav-center a[onclick*="wallet"],html.mz-guest .nav-center a[href="/proxies"],html.mz-guest .nav-center a[href="/groups"],html.mz-guest .nav-center a[href="/messages"]{display:none!important}
 
 /* sharper typography across the page */
 #page-home .sec-h2{font-family:var(--mys-font-display,'Sora',sans-serif);font-weight:900;letter-spacing:-.025em;line-height:1.1;font-size:clamp(26px,4.6vw,42px);color:#fff;-webkit-font-smoothing:antialiased}
