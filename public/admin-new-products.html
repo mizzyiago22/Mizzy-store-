@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head><style id="mzEarlyBlack">html,body{background:#000!important;color-scheme:dark}</style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>New products · Admin</title>
+<style>
+:root{--bg:#161616;--card:#202020;--line:#363636;--txt:#efeeee;--mut:#a0a0a0;--blue:#f53c4d;--green:#22c55e;--red:#ef4444;--amber:#f59e0b}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f8f8f8;--card:#fff;--line:#e8e7e7;--txt:#1c1c1c;--mut:#787878}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{font-size:17px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 4px}
+.hint{color:var(--mut);font-size:12.5px;margin:0 0 10px}
+input,select{background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;max-width:100%}
+input[type=number]{width:120px}
+input[type=search]{width:260px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 13px;font:inherit;font-weight:600;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+button.save{background:var(--green)}
+button.norm{background:var(--amber);color:#111}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;background:rgba(245,158,11,.15);color:var(--amber);font-weight:600;white-space:nowrap}
+.pic{width:34px;height:34px;border-radius:8px;object-fit:cover;background:var(--bg);border:1px solid var(--line)}
+.msg{font-size:12.5px;color:var(--mut)}
+.msg.ok{color:var(--green)} .msg.bad{color:var(--red)}
+.bulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;padding:8px 10px;border:1px dashed var(--line);border-radius:10px}
+.chk{width:16px;height:16px}
+.empty{color:var(--mut);padding:18px 4px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 2px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--mut)}
+.stat b{color:var(--txt);font-size:16px;display:block}
+.more{text-align:center;padding:12px}
+.note{background:rgba(245,60,77,.1);border:1px solid var(--blue);border-radius:10px;padding:10px 12px;font-size:12.5px;margin-top:10px}
+@media (max-width:640px){.wrap{padding:12px}input[type=search]{width:100%}}
+</style>
+<link rel="stylesheet" href="/admin-embed.css?v=1"/>
+<script src="/admin-embed.js?v=2"></script>
+</head>
+<body>
+<div class="top"><h1>New products · waiting for a price</h1><button class="ghost" id="reload">Refresh</button></div>
+<div class="wrap">
+  <div class="card">
+    <h2>How this works</h2>
+    <p class="hint">Only products that are <b>brand new</b> from a provider and that you have <b>never priced</b> wait here, hidden from customers. A product you already priced stays on sale at your price, even if it goes out of stock and comes back later. For each product you can type your own price and press <b>Save</b>, or press <b>Use normal price</b> to put it on sale at the usual price (provider cost + your marketplace markup + category rule). Tick several, or filter and press <b>Select all shown</b>, to put many on sale at once.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <input type="search" id="q" placeholder="Search name or category"/>
+      <select id="mkt"><option value="">All marketplaces</option></select>
+      <select id="cat"><option value="">All categories</option></select>
+      <label class="msg"><input type="checkbox" id="stk" class="chk" checked/> In stock only</label>
+      <span class="msg" id="msg"></span>
+    </div>
+    <div class="bulk">
+      <label class="msg"><input type="checkbox" id="all" class="chk"/> Select all shown</label>
+      <span class="msg" id="selN">0 selected</span>
+      <button class="norm" id="bulkNorm" disabled>Use normal price for selected</button>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th></th><th></th><th>Marketplace</th><th>Product</th><th>Category</th><th>Your cost</th><th>Normal price</th><th>Stock</th><th>Selling price (₦)</th><th></th></tr></thead>
+      <tbody id="body"></tbody>
+    </table></div>
+    <div class="more" id="moreWrap" style="display:none"><button class="ghost" id="more">Show more</button></div>
+    <div class="empty" id="empty" style="display:none"></div>
+    <div class="note" id="outNote" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var KEY = 'ksl_admin_pass';
+  var PAGE = 200;
+  var $ = function (id) { return document.getElementById(id); };
+  var MARKETS = [
+    { key: 'm2', label: 'Marketplace 2', path: '/api/admin/market2' },
+    { key: 'm3', label: 'Marketplace 3', path: '/api/admin/market3' },
+    { key: 'm4', label: 'Marketplace 4', path: '/api/admin/market4' },
+    { key: 'm5', label: 'Marketplace 5', path: '/api/admin/market5' }
+  ];
+  var items = [], shown = [], sel = {}, limit = PAGE;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function n(v) { return '₦' + Math.round(Number(v) || 0).toLocaleString('en-NG'); }
+  function say(text, bad) { var e = $('msg'); e.className = 'msg ' + (bad ? 'bad' : 'ok'); e.textContent = text || ''; }
+  function api(path, opts) {
+    opts = opts || {};
+    var h = {}, p = '';
+    try { p = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+    if (p) h['x-admin-passcode'] = p;   // the embed helper adds the staff login when there is no passcode
+    if (opts.body) h['Content-Type'] = 'application/json';
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 60000);
+    return fetch(path, { method: opts.method || 'GET', headers: h, cache: 'no-store', body: opts.body ? JSON.stringify(opts.body) : undefined, signal: ctl.signal })
+      .finally(function () { clearTimeout(timer); })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          if (!r.ok) throw new Error(d.error || ('Error ' + r.status));
+          return d;
+        });
+      });
+  }
+
+  function filtered() {
+    var q = ($('q').value || '').trim().toLowerCase();
+    var mk = $('mkt').value, ct = $('cat').value, so = $('stk').checked;
+    return items.filter(function (it) {
+      if (mk && it.mk !== mk) return false;
+      if (ct && it.category !== ct) return false;
+      if (so && !it.inStock) return false;
+      return !q || (it.name + ' ' + it.category + ' ' + it.marketLabel).toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function render() {
+    var list = filtered();
+    shown = list;
+    var vis = list.slice(0, limit);
+    $('body').innerHTML = vis.map(function (it) {
+      var pic = it.picture ? '<img class="pic" src="' + esc(it.picture) + '" alt="" loading="lazy"/>' : '<div class="pic"></div>';
+      var can = it.normal > 0;
+      return '<tr data-k="' + esc(it.key) + '">' +
+        '<td><input type="checkbox" class="chk sel"' + (sel[it.key] ? ' checked' : '') + (can ? '' : ' disabled') + '/></td>' +
+        '<td>' + pic + '</td>' +
+        '<td><span class="tag">' + esc(it.marketLabel) + '</span></td>' +
+        '<td>' + esc(it.name) + '<div class="msg">#' + esc(it.id) + '</div></td>' +
+        '<td>' + esc(it.category) + '</td>' +
+        '<td>' + n(it.cost) + '</td>' +
+        '<td>' + (can ? n(it.normal) : '<span class="msg">none set</span>') + '</td>' +
+        '<td>' + (it.inStock ? '<span class="msg ok">' + esc(it.stock) + '</span>' : '<span class="msg bad">Out</span>') + '</td>' +
+        '<td><input type="number" min="0" step="1" class="pin" value="' + (can ? esc(it.normal) : '') + '"/></td>' +
+        '<td style="white-space:nowrap"><button class="save">Save</button> <button class="norm" ' + (can ? '' : 'disabled title="No normal price yet: set a default markup for this marketplace, or type a price"') + '>Use normal price</button></td>' +
+        '</tr>';
+    }).join('');
+    $('moreWrap').style.display = list.length > vis.length ? 'block' : 'none';
+    $('more').textContent = 'Show more (' + (list.length - vis.length) + ' left)';
+    var em = $('empty');
+    if (!list.length) {
+      em.style.display = 'block';
+      em.textContent = items.length ? 'No products match these filters.' : 'Nothing is waiting for a price. New products from any marketplace will appear here.';
+    } else em.style.display = 'none';
+    var hiddenOut = items.filter(function (i) { return !i.inStock; }).length;
+    var note = $('outNote');
+    if ($('stk').checked && hiddenOut) { note.style.display = 'block'; note.textContent = hiddenOut + ' new product(s) are out of stock and not listed above. They stay hidden from customers; untick "In stock only" to see them.'; }
+    else note.style.display = 'none';
+    updSel();
+    var counts = {};
+    items.forEach(function (it) { counts[it.mk] = (counts[it.mk] || 0) + 1; });
+    $('stats').innerHTML = '<div class="stat"><b>' + items.length + '</b>waiting in total</div>' + MARKETS.map(function (m) {
+      return '<div class="stat"><b>' + (counts[m.key] || 0) + '</b>' + esc(m.label) + '</div>';
+    }).join('');
+  }
+
+  function load() {
+    say('Loading…');
+    $('reload').disabled = true;
+    Promise.all(MARKETS.map(function (m) {
+      return api(m.path + '/products?refresh=1').catch(function () { return api(m.path + '/products'); }).then(function (rows) {
+        return (Array.isArray(rows) ? rows : []).filter(function (p) { return p.held === true; }).map(function (p) {
+          var stockNum = p.stock == null ? null : Number(p.stock);
+          return { key: m.key + ':' + p.id, mk: m.key, marketLabel: m.label, path: m.path, id: p.id, name: p.customTitle || p.name || 'Product',
+            category: p.category || '', cost: Number(p.cost) || 0, normal: Number(p.normalPrice) || 0, picture: p.picture || '',
+            inStock: p.inStock !== false && stockNum !== 0, stock: stockNum == null ? '∞' : stockNum };
+        });
+      }).catch(function (e) { return { error: m.label + ': ' + e.message }; });
+    })).then(function (groups) {
+      var errs = [];
+      items = [];
+      groups.forEach(function (g) { if (g && g.error) errs.push(g.error); else items = items.concat(g); });
+      items.sort(function (a, b) { return a.marketLabel.localeCompare(b.marketLabel) || a.category.localeCompare(b.category) || a.name.localeCompare(b.name); });
+      var cur = $('cat').value, cats = {};
+      items.forEach(function (it) { if (it.category) cats[it.category] = 1; });
+      $('cat').innerHTML = '<option value="">All categories</option>' + Object.keys(cats).sort().map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
+      if (cats[cur]) $('cat').value = cur;
+      sel = {}; limit = PAGE; $('all').checked = false;
+      render();
+      say(errs.length ? 'Some marketplaces could not load: ' + errs.join(' · ') : '', !!errs.length);
+    }).finally(function () { $('reload').disabled = false; });
+  }
+
+  function updSel() {
+    var k = Object.keys(sel).filter(function (x) { return sel[x] && items.some(function (i) { return i.key === x; }); });
+    $('selN').textContent = k.length + ' selected';
+    $('bulkNorm').disabled = !k.length;
+  }
+  function drop(list) {
+    var gone = {}; list.forEach(function (i) { gone[i.key] = 1; delete sel[i.key]; });
+    items = items.filter(function (x) { return !gone[x.key]; });
+    render();
+  }
+  function release(list, label) {
+    return api('/api/admin/holds/release', { method: 'POST', body: { items: list.map(function (i) { return { mk: i.mk, id: i.id }; }) } })
+      .then(function () { drop(list); say(label || (list.length + ' product(s) are now on sale at the normal price.')); });
+  }
+
+  $('body').addEventListener('change', function (e) {
+    if (!e.target.classList.contains('sel')) return;
+    sel[e.target.closest('tr').getAttribute('data-k')] = e.target.checked; updSel();
+  });
+  $('all').addEventListener('change', function () {
+    var on = $('all').checked;
+    shown.forEach(function (i) { if (i.normal > 0) sel[i.key] = on; });
+    render();
+  });
+  $('bulkNorm').addEventListener('click', function () {
+    var list = items.filter(function (i) { return sel[i.key] && i.normal > 0; });
+    if (!list.length) return;
+    if (!window.confirm('Put ' + list.length + ' product(s) on sale at the normal price?')) return;
+    $('bulkNorm').disabled = true; say('Saving…');
+    release(list).catch(function (err) { say(err.message, true); }).finally(updSel);
+  });
+  $('body').addEventListener('click', function (e) {
+    var nb = e.target.closest('button.norm');
+    if (nb) {
+      var it2 = items.find(function (x) { return x.key === nb.closest('tr').getAttribute('data-k'); }); if (!it2) return;
+      nb.disabled = true;
+      release([it2], it2.name + ' is now on sale at the normal price (' + n(it2.normal) + ').').catch(function (err) { nb.disabled = false; say(err.message, true); });
+      return;
+    }
+    var btn = e.target.closest('button.save'); if (!btn) return;
+    var tr = btn.closest('tr'); var key = tr.getAttribute('data-k');
+    var it = items.find(function (x) { return x.key === key; }); if (!it) return;
+    var val = Number(tr.querySelector('.pin').value);
+    if (!Number.isFinite(val) || val <= 0) { say('Type a selling price above ₦0 to put it on sale.', true); return; }
+    if (val < it.cost) { say('Price cannot be below your cost (' + n(it.cost) + ').', true); return; }
+    btn.disabled = true; btn.textContent = 'Saving…';
+    api(it.path + '/products/' + encodeURIComponent(it.id), { method: 'PUT', body: { sellPrice: val } })
+      .then(function () { drop([it]); say(it.name + ' is now on sale at ' + n(val) + '.'); })
+      .catch(function (err) { btn.disabled = false; btn.textContent = 'Save'; say(err.message, true); });
+  });
+  $('body').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.classList.contains('pin')) e.target.closest('tr').querySelector('button.save').click();
+  });
+  var onFilter = function () { limit = PAGE; $('all').checked = false; render(); };
+  $('q').addEventListener('input', onFilter);
+  $('mkt').addEventListener('change', onFilter);
+  $('cat').addEventListener('change', onFilter);
+  $('stk').addEventListener('change', onFilter);
+  $('more').addEventListener('click', function () { limit += PAGE; render(); });
+  $('reload').addEventListener('click', load);
+  MARKETS.forEach(function (m) { var o = document.createElement('option'); o.value = m.key; o.textContent = m.label; $('mkt').appendChild(o); });
+  load();
+})();
+</script>
+</body>
+</html>
