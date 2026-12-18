@@ -8087,6 +8087,12 @@ try {
 } catch (paErr) {
   console.error('[price-adjust] module failed to load:', paErr.message);
 }
+// New-product holds: put held products on sale at the normal markup - lib/product-holds.js
+try {
+  require('./lib/product-holds').register(app, { anyAdminAuth });
+} catch (hErr) {
+  console.error('[product-holds] routes failed to load:', hErr.message);
+}
 // Category price rules (add / subtract per marketplace category) + Marketplace 1 bulk edit - lib/price-rules.js
 try {
   require('./lib/price-rules').register(app, { mongoose, anyAdminAuth, Log });
