@@ -4190,8 +4190,9 @@ async function creditDonniePulseDeposit(ev) {
 // Customer asks for a one-time account for an exact amount. Gated by the Admin switch.
 // One-time accounts only work with the banks DonniePulse has enabled for them.
 // Confirmed by DonniePulse: safehaven and paga. Override with DONNIEPULSE_ONETIME_BANKS=code1,code2.
-const DP_ONETIME_BANKS = (process.env.DONNIEPULSE_ONETIME_BANKS || 'safehaven,paga')
- .split(',').map((c) => c.trim().toLowerCase()).filter(Boolean);
+// Bank used for one-time deposit accounts. Set DONNIEPULSE_BANK_CODE in Render (default: paga).
+const DP_BANK_CODE = String(process.env.DONNIEPULSE_BANK_CODE || 'paga').trim();
+const DP_ONETIME_BANKS = [DP_BANK_CODE];
 const DP_BANK_NAMES = { safehaven: 'SafeHaven MFB', paga: 'PAGA' };
 let dpBankCache = { at: 0, banks: [] };
 app.get('/api/deposit/donniepulse/banks', async (req, res) => {
@@ -4219,8 +4220,7 @@ app.post('/api/deposit/donniepulse/account', auth, express.json(), async (req, r
   const gate = await PaymentMethodSetting.findOne({ method: 'donniepulse' });
   if (gate && gate.enabled === false) return res.status(503).json({ error: gate.disabledMessage || 'DonniePulse is turned off — please use another payment option.' });
   const amount = Math.floor(Number(req.body?.amount));
-  const askedBank = String(req.body?.bankCode || '').trim().toLowerCase();
-  const bankCode = DP_ONETIME_BANKS.includes(askedBank) ? askedBank : (DP_ONETIME_BANKS.includes(String(process.env.DONNIEPULSE_BANK_CODE || '').toLowerCase()) ? String(process.env.DONNIEPULSE_BANK_CODE).toLowerCase() : DP_ONETIME_BANKS[0]);
+  const bankCode = DP_BANK_CODE; // always Paga (or whatever DONNIEPULSE_BANK_CODE is)
   if (!amount || amount < 100) return res.status(400).json({ error: 'Minimum deposit is ₦100' });
   const user = await User.findById(req.user._id);
   if (!user) return res.status(404).json({ error: 'User not found' });
