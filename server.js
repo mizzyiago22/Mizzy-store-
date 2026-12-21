@@ -120,7 +120,7 @@ const apiV1Limiter = rateLimit({
  trustProxy: true
 });
 app.use('/api/v1/', apiV1Limiter);
-app.use(express.json({ limit: '20mb', verify: (req, res, buf) => { if (req.originalUrl && (req.originalUrl.startsWith('/api/webhooks/paystack') || req.originalUrl.startsWith('/api/webhooks/tiger-sms'))) req.rawBody = buf; } }));
+app.use(express.json({ limit: '20mb', verify: (req, res, buf) => { if (req.originalUrl && (req.originalUrl.startsWith('/api/webhooks/paystack') || req.originalUrl.startsWith('/api/webhooks/tiger-sms') || req.originalUrl.startsWith('/api/webhooks/donniepulse'))) req.rawBody = buf; } }));
 // ── KLS request console log ──────────────────────────────────────────────────
 // Every API call is logged with method, path, status, duration and the caller,
 // so any "it works for me but not for him" report can be traced in the server
@@ -552,7 +552,7 @@ const depositTutorialSchema = new mongoose.Schema({
 });
 const DepositTutorial = mongoose.model('DepositTutorial', depositTutorialSchema);
 const paymentMethodSettingSchema = new mongoose.Schema({
- method: { type: String, enum: ['paymentlink', 'paystack', 'flutterwave'], required: true, unique: true },
+ method: { type: String, enum: ['paymentlink', 'paystack', 'flutterwave', 'donniepulse'], required: true, unique: true },
  enabled: { type: Boolean, default: true },
  disabledMessage: { type: String, default: '' }, // optional note shown to users, e.g. "Under maintenance"
  updatedAt: { type: Date, default: Date.now }
@@ -4051,6 +4051,7 @@ app.post('/api/admin/deposit/reverse', adminAuth, async (req, res) => {
 
 // ───────────── PAYSTACK (second payment-link gateway) ─────────────
 const klsPaystack = require('./lib/paystack');
+const klsDonniePulse = require('./lib/donniepulse');
 const isPaystackRef = (ref) => String(ref || '').includes('-PS-');
 async function paystackTxMatchesDeposit(tx, deposit) {
   if (!tx || String(tx.status || '').toLowerCase() !== 'success') return false;
@@ -4125,6 +4126,97 @@ app.get('/api/deposit/paystack/callback', async (req, res) => {
     console.error('Paystack callback error:', e.message);
     return res.redirect(`${siteUrl}/deposit?deposit=pending&txRef=${encodeURIComponent(ref || '')}`);
   }
+});
+// ══════════════════════════════════════════════════════════════════════════
+// DonniePulse deposits (virtual account per user)
+// Webhook is signed: header x-signature = HMAC-SHA512(raw body, DONNIEPULSE_AUTH_KEY).
+// Credit only when the webhook says "successful" AND GET /transaction/{ref_id} agrees.
+// ══════════════════════════════════════════════════════════════════════════
+const donniePulseAccountSchema = new mongoose.Schema({
+ userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, unique: true },
+ accountNumber: { type: String, required: true, unique: true },
+ bankName: { type: String, default: '' },
+ accountName: { type: String, default: '' },
+ createdAt: { type: Date, default: Date.now }
+});
+const DonniePulseAccount = mongoose.model('DonniePulseAccount', donniePulseAccountSchema);
+
+async function creditDonniePulseDeposit(ev) {
+ const refId = String(ev.ref_id || '');
+ const sessionId = String(ev.session_id || '');
+ const acctNo = String(ev.receiver_details?.account_number || '');
+ const received = Number(ev.amount_paid || 0);
+ if (!refId || !sessionId) return { status: 'ignored', reason: 'missing ref_id or session_id' };
+ if (!(received > 0)) return { status: 'ignored', reason: 'amount is zero' };
+ const link = acctNo ? await DonniePulseAccount.findOne({ accountNumber: acctNo }) : null;
+ if (!link) return { status: 'unmatched', reason: 'no user for account ' + acctNo };
+ const fee = calcDepositFee(received);
+ const credit = received - fee;
+ if (credit <= 0) return { status: 'ignored', reason: 'credit after fee is zero' };
+
+ // Independent check. A throw here makes the webhook return 500, so DonniePulse retries later.
+ const check = await klsDonniePulse.getTransaction(refId);
+ if (String(check?.status || '').trim().toLowerCase() !== 'successful') return { status: 'not_successful' };
+
+ // Idempotency: Transaction.txRef is unique, so a repeat delivery cannot credit twice.
+ const txRef = `DP_${refId}_${sessionId}`;
+ try {
+  await Transaction.create({
+   userId: link.userId, type: 'deposit', amount: credit, txRef,
+   description: `DonniePulse deposit: ₦${credit.toLocaleString('en-NG')} credited (₦${received.toLocaleString('en-NG')} received, ₦${fee} fee)`,
+   status: 'success'
+  });
+ } catch (e) {
+  if (e && e.code === 11000) return { status: 'duplicate' };
+  throw e;
+ }
+ const updated = await User.findByIdAndUpdate(link.userId, { $inc: { balance: credit } }, { new: true }).select('balance');
+ if (updated) pushBalanceToUser(link.userId, updated.balance, credit);
+ return { status: 'credited', credit };
+}
+
+// Customer asks for their DonniePulse account. Reused if it already exists. Gated by Admin toggle.
+app.post('/api/deposit/donniepulse/account', auth, async (req, res) => {
+ try {
+  if (!klsDonniePulse.isConfigured()) return res.status(503).json({ error: 'DonniePulse is not configured yet — contact support.' });
+  const gate = await PaymentMethodSetting.findOne({ method: 'donniepulse' });
+  if (gate && gate.enabled === false) return res.status(503).json({ error: gate.disabledMessage || 'DonniePulse is turned off — please use another payment option.' });
+  const existing = await DonniePulseAccount.findOne({ userId: req.user._id });
+  if (existing) return res.json({ accountNumber: existing.accountNumber, bankName: existing.bankName, accountName: existing.accountName });
+  const user = await User.findById(req.user._id);
+  if (!user) return res.status(404).json({ error: 'User not found' });
+  // TODO confirm against docs.donniepulse.com: response field names below are assumed.
+  const out = await klsDonniePulse.createVirtualAccount({
+   requestRefId: `DPVA_${user._id}_${Date.now()}`,
+   customerEmail: user.email,
+   customerName: user.name || user.email
+  });
+  const d = out?.data || out || {};
+  const accountNumber = String(d.account_number || d.receiver_details?.account_number || '');
+  if (!accountNumber) return res.status(502).json({ error: 'DonniePulse did not return an account number' });
+  const saved = await DonniePulseAccount.create({
+   userId: user._id, accountNumber,
+   bankName: String(d.bank_name || d.receiver_details?.bank_name || ''),
+   accountName: String(d.account_name || d.receiver_details?.account_name || user.name || '')
+  });
+  res.json({ accountNumber: saved.accountNumber, bankName: saved.bankName, accountName: saved.accountName });
+ } catch (e) {
+  res.status(502).json({ error: e.message || 'Could not create DonniePulse account' });
+ }
+});
+
+app.post('/api/webhooks/donniepulse', async (req, res) => {
+ try {
+  if (!klsDonniePulse.verifyWebhookSignature(req.rawBody, req.headers['x-signature'])) return res.status(401).json({ error: 'Invalid signature' });
+  const ev = req.body || {};
+  if (String(ev.status || '').trim().toLowerCase() !== 'successful') return res.status(200).json({ ok: true, result: 'ignored: not successful' });
+  const r = await creditDonniePulseDeposit(ev);
+  console.log('DonniePulse webhook', ev.ref_id, '→', r.status, r.reason || '');
+  res.status(200).json({ ok: true, result: r.status });
+ } catch (e) {
+  console.error('DonniePulse webhook error:', e.message);
+  res.status(500).json({ error: 'Temporary failure, please retry' });
+ }
 });
 app.post('/api/webhooks/paystack', async (req, res) => {
   try {
@@ -7365,7 +7457,8 @@ app.get('/api/deposit/payment-methods', optionalAuth, async (req, res) => {
  };
  byMethod.gateways = {
  paystack: gwOf('paystack', klsPaystack.isConfigured()),
- flutterwave: gwOf('flutterwave', !!process.env.FLW_V3_SECRET_KEY)
+ flutterwave: gwOf('flutterwave', !!process.env.FLW_V3_SECRET_KEY),
+ donniepulse: gwOf('donniepulse', klsDonniePulse.isConfigured())
  };
  const flwDoc = docs.find(d => d.method === 'flutterwave');
  if (flwDoc && flwDoc.enabled === false) {
@@ -7549,7 +7642,7 @@ app.post('/api/admin/site-links', anyAdminAuth, async (req, res) => {
 app.get('/api/admin/payment-methods', anyAdminAuth, async (req, res) => {
  try {
  const docs = await PaymentMethodSetting.find({});
- const byMethod = { paymentlink: { enabled: true, disabledMessage: '' }, paystack: { enabled: true, disabledMessage: '' }, flutterwave: { enabled: true, disabledMessage: '' } };
+ const byMethod = { paymentlink: { enabled: true, disabledMessage: '' }, paystack: { enabled: true, disabledMessage: '' }, flutterwave: { enabled: true, disabledMessage: '' }, donniepulse: { enabled: true, disabledMessage: '' } };
  docs.forEach(d => { byMethod[d.method] = { enabled: d.enabled, disabledMessage: d.disabledMessage || '' }; });
  res.json(byMethod);
  } catch (e) { res.status(500).json({ error: 'Failed to load payment method settings' }); }
@@ -7557,7 +7650,7 @@ app.get('/api/admin/payment-methods', anyAdminAuth, async (req, res) => {
 app.post('/api/admin/payment-methods/:method', adminAuth, async (req, res) => {
  try {
  const { method } = req.params;
- if (!['paymentlink', 'paystack', 'flutterwave'].includes(method)) return res.status(400).json({ error: 'Invalid method' });
+ if (!['paymentlink', 'paystack', 'flutterwave', 'donniepulse'].includes(method)) return res.status(400).json({ error: 'Invalid method' });
  const { enabled, disabledMessage } = req.body;
  const update = { method, updatedAt: new Date() };
  if (enabled !== undefined) update.enabled = !!enabled;
