@@ -163,6 +163,41 @@
     });
   }
 
+  function showLinkStep() {
+    var amount = Math.floor(parseFloat($('dpmAmt').value));
+    if (!token()) return setMsg('Please log in to add funds.', true);
+    if (!amount || amount < 100) return setMsg('Enter an amount of at least ₦100.', true);
+    $('dpmPick').style.display = 'none';
+    $('dpmResult').style.display = 'block';
+    $('dpmResult').innerHTML =
+      '<div class="dpm-label">Card, OPay or USSD</div>' +
+      '<div class="dpm-result">' +
+        '<div class="dpm-row"><span>Amount</span><b>' + fmt(amount) + '</b></div>' +
+        '<div class="dpm-row"><span>Payment</span><b>Secure payment page</b></div>' +
+      '</div>' +
+      '<div class="dpm-msg" id="dpmLinkMsg"></div>' +
+      '<button class="dpm-btn" type="button" data-dpm="paylink">Continue to payment</button>' +
+      '<button class="dpm-btn ghost" type="button" data-dpm="back">Back</button>' +
+      '<p class="dpm-note">You will be taken to the secure payment page to complete your deposit.</p>';
+  }
+
+  function startPaymentLink() {
+    var amount = Math.floor(parseFloat($('dpmAmt').value));
+    var btn = ov.querySelector('[data-dpm="paylink"]');
+    var msg = $('dpmLinkMsg');
+    var gw = (methods && methods.gateways) || {};
+    var usePaystack = gw.paystack && gw.paystack.enabled;
+    var url = usePaystack ? '/api/deposit/paystack/create' : '/api/deposit/paymentlink/create';
+    if (btn) { btn.disabled = true; btn.textContent = 'Preparing payment…'; }
+    api(url, { method: 'POST', body: { amount: amount, method: 'banktransfer' } }).then(function (d) {
+      if (!d || !d.link) throw new Error('Payment page could not be opened. Please try again.');
+      location.href = d.link;
+    }).catch(function (e) {
+      if (btn) { btn.disabled = false; btn.textContent = 'Continue to payment'; }
+      if (msg) { msg.textContent = e.message; msg.className = 'dpm-msg err'; }
+    });
+  }
+
   ov.addEventListener('click', function (e) {
     if (e.target === ov) return close();
     var t = e.target.closest('[data-dpm], [data-method], [data-amt]');
@@ -179,7 +214,9 @@
       return;
     }
     if (t.dataset.method === 'donniepulse') return generateAccount();
-    if (t.dataset.method === 'link') { location.href = '/deposit'; }
+    if (t.dataset.method === 'link') return showLinkStep();
+    if (t.dataset.dpm === 'paylink') return startPaymentLink();
+    if (t.dataset.dpm === 'back') return showPick();
   });
 
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.classList.contains('open')) close(); });
