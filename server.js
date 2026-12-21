@@ -4215,7 +4215,7 @@ app.post('/api/deposit/donniepulse/account', auth, express.json(), async (req, r
 app.post('/api/webhooks/donniepulse', async (req, res) => {
  try {
   // Diagnostics: names and sizes only, never the secret or the signature value.
-  console.log('DonniePulse webhook arrived:', { contentType: req.headers['content-type'] || '(none)', rawBodyBytes: req.rawBody ? req.rawBody.length : 'MISSING', signatureHeader: req.headers['x-signature'] ? 'present' : 'MISSING', headerNames: Object.keys(req.headers).filter(h => /sign|hash|dp|pulse/i.test(h)) });
+  console.log('DonniePulse webhook arrived:', { contentType: req.headers['content-type'] || '(none)', rawBodyBytes: req.rawBody ? req.rawBody.length : 'MISSING', signatureHeader: req.headers['x-signature'] ? 'present' : 'MISSING', signatureMatches: klsDonniePulse.diagnoseSignature(req.rawBody, req.headers['x-signature']), headerNames: Object.keys(req.headers).filter(h => /sign|hash|dp|pulse/i.test(h)) });
   if (!klsDonniePulse.verifyWebhookSignature(req.rawBody, req.headers['x-signature'])) return res.status(401).json({ error: 'Invalid signature' });
   const ev = req.body || {};
   if (String(ev.status || '').trim().toLowerCase() !== 'successful') return res.status(200).json({ ok: true, result: 'ignored: not successful' });
