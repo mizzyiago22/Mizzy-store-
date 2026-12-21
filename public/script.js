@@ -3561,18 +3561,26 @@ async function checkPaymentMethodSettings() {
     }
   } catch (e) { /* silent — server enforces on its own */ }
 }
-// DonniePulse: asks the server for this user's dedicated account number and shows it.
-async function depGoDP() {
+// DonniePulse: opens the amount panel. The account is created only when the user asks for it.
+function depGoDP() {
   const panel = document.getElementById('depDpPanel');
-  const fb = document.getElementById('depDpFeedback');
   if (!panel) return;
   panel.style.display = 'block';
+  const amt = document.getElementById('depDpAmount');
+  if (amt) amt.focus();
+}
+async function depGenerateDP() {
+  const fb = document.getElementById('depDpFeedback');
+  const amount = Math.floor(parseFloat((document.getElementById('depDpAmount') || {}).value));
+  if (!amount || amount < 100) return setFb(fb, 'Enter an amount of at least ₦100', 'err');
   setFb(fb, 'Generating your account number…', '');
   try {
-    const d = await req('/api/deposit/donniepulse/account', 'POST', {}, true);
+    const d = await req('/api/deposit/donniepulse/account', 'POST', { amount }, true);
+    document.getElementById('depDpAmtShow').textContent = '₦' + Number(d.amount || amount).toLocaleString('en-NG');
     document.getElementById('depDpAccNo').textContent = d.accountNumber || '—';
     document.getElementById('depDpBank').textContent = d.bankName || '—';
     document.getElementById('depDpName').textContent = d.accountName || '—';
+    document.getElementById('depDpResult').style.display = 'block';
     setFb(fb, '', '');
   } catch (e) {
     setFb(fb, (e && e.message) || 'DonniePulse is unavailable right now. Please try another option.', 'err');
