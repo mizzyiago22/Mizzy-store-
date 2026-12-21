@@ -3586,9 +3586,12 @@ async function depGenerateDP() {
     setFb(fb, (e && e.message) || 'DonniePulse is unavailable right now. Please try another option.', 'err');
   }
 }
-function depCopyDpAccount() {
+function depCopyDpAccount(btn) {
   const t = (document.getElementById('depDpAccNo') || {}).textContent || '';
-  if (t && navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {});
+  if (!t || !navigator.clipboard) return;
+  navigator.clipboard.writeText(t).then(() => {
+    if (btn) { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy account number'; }, 2000); }
+  }).catch(() => {});
 }
 // Fetches admin-uploaded tutorial video/pictures (if any) and renders them into the "How it
 // works" section. Silently does nothing if admin hasn't uploaded anything yet.
