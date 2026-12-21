@@ -4188,12 +4188,39 @@ async function creditDonniePulseDeposit(ev) {
 }
 
 // Customer asks for a one-time account for an exact amount. Gated by the Admin switch.
+// One-time accounts only work with the banks DonniePulse has enabled for them.
+// Confirmed by DonniePulse: safehaven and paga. Override with DONNIEPULSE_ONETIME_BANKS=code1,code2.
+const DP_ONETIME_BANKS = (process.env.DONNIEPULSE_ONETIME_BANKS || 'safehaven,paga')
+ .split(',').map((c) => c.trim().toLowerCase()).filter(Boolean);
+const DP_BANK_NAMES = { safehaven: 'SafeHaven MFB', paga: 'PAGA' };
+let dpBankCache = { at: 0, banks: [] };
+app.get('/api/deposit/donniepulse/banks', async (req, res) => {
+ let list = [];
+ try {
+  if (klsDonniePulse.isConfigured()) {
+   if (!dpBankCache.banks.length || Date.now() - dpBankCache.at > 3600000) {
+    dpBankCache = { at: Date.now(), banks: await klsDonniePulse.getBankList() };
+   }
+   list = dpBankCache.banks;
+  }
+ } catch (e) { list = dpBankCache.banks || []; }
+ // Show only the banks that work for one-time accounts; fall back to the confirmed names.
+ const allowed = DP_ONETIME_BANKS.map((code) => {
+  const hit = list.find((b) => b.code.toLowerCase() === code);
+  return { code, name: hit ? hit.name : (DP_BANK_NAMES[code] || code) };
+ });
+ res.set('Cache-Control', 'private, max-age=300');
+ res.json({ banks: allowed });
+});
+
 app.post('/api/deposit/donniepulse/account', auth, express.json(), async (req, res) => {
  try {
   if (!klsDonniePulse.isConfigured()) return res.status(503).json({ error: 'DonniePulse is not configured yet — contact support.' });
   const gate = await PaymentMethodSetting.findOne({ method: 'donniepulse' });
   if (gate && gate.enabled === false) return res.status(503).json({ error: gate.disabledMessage || 'DonniePulse is turned off — please use another payment option.' });
   const amount = Math.floor(Number(req.body?.amount));
+  const askedBank = String(req.body?.bankCode || '').trim().toLowerCase();
+  const bankCode = DP_ONETIME_BANKS.includes(askedBank) ? askedBank : (DP_ONETIME_BANKS.includes(String(process.env.DONNIEPULSE_BANK_CODE || '').toLowerCase()) ? String(process.env.DONNIEPULSE_BANK_CODE).toLowerCase() : DP_ONETIME_BANKS[0]);
   if (!amount || amount < 100) return res.status(400).json({ error: 'Minimum deposit is ₦100' });
   const user = await User.findById(req.user._id);
   if (!user) return res.status(404).json({ error: 'User not found' });
@@ -4202,7 +4229,7 @@ app.post('/api/deposit/donniepulse/account', auth, express.json(), async (req, r
   const out = await klsDonniePulse.createVirtualAccount({
    amount, requestRefId, email: user.email,
    customerName: user.name || '', phone: user.contactPhone || '',
-   redirectUrl, bankCode: process.env.DONNIEPULSE_BANK_CODE || 'safehaven', expireSeconds: 1800
+   redirectUrl, bankCode, expireSeconds: 1800
   });
   const d = out?.response_data || {};
   if (!d.account_number) return res.status(502).json({ error: 'DonniePulse did not return an account number' });
