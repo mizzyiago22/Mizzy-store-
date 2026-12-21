@@ -4241,6 +4241,7 @@ app.post('/api/deposit/donniepulse/account', auth, express.json(), async (req, r
   });
   res.json({ accountNumber: String(d.account_number), bankName: String(d.bank_name || ''), accountName: String(d.account_name || ''), amount, expiresAt });
  } catch (e) {
+  console.error('[donniepulse] account failed | bank_code sent:', JSON.stringify(DP_BANK_CODE), '| reason:', e.message);
   res.status(502).json({ error: e.message || 'Could not create DonniePulse account' });
  }
 });
