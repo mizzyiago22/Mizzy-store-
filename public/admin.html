@@ -1050,6 +1050,22 @@ tr:hover td{background:rgba(255,255,255,.025)}
           <button class="btn-secondary" onclick="savePaymentMethodMessage('flutterwave')">Save Message</button>
           <div id="pmFeedbackFlutterwave" class="form-feedback"></div>
         </div>
+        <div class="pm-row" id="pmRowDonniepulse" style="margin-top:14px">
+          <div class="pm-row-head">
+            <span class="pm-row-title"><svg class="icon i-link" aria-hidden="true"><use href="#i-link"/></svg> DonniePulse</span>
+            <label class="pm-switch">
+              <input type="checkbox" id="pmToggleDonniepulse" onchange="togglePaymentMethod('donniepulse', this.checked)"/>
+              <span class="pm-slider"></span>
+            </label>
+          </div>
+          <p style="font-size:.8rem;color:var(--t2);margin:6px 0 8px">When OFF — DonniePulse is hidden from the Deposit page and blocked on the server.</p>
+          <div class="fg">
+            <label>Message shown to users when disabled</label>
+            <input type="text" id="pmMsgDonniepulse" placeholder="e.g. DonniePulse is under maintenance — please use another option."/>
+          </div>
+          <button class="btn-secondary" onclick="savePaymentMethodMessage('donniepulse')">Save Message</button>
+          <div id="pmFeedbackDonniepulse" class="form-feedback"></div>
+        </div>
       </div>
       <div class="sec">
  <div class="sec-title"><svg class="icon i-video" aria-hidden="true"><use href="#i-video"/></svg> Virtual Account Tutorial</div>
@@ -4433,7 +4449,7 @@ async function loadPaymentMethodsAdmin() {
     const plMsg    = document.getElementById('pmMsgPaymentlink');
     if (plToggle) plToggle.checked = !!plSettings.enabled;
     if (plMsg)    plMsg.value = plSettings.disabledMessage || '';
-    ['paystack','flutterwave'].forEach(k => {
+    ['paystack','flutterwave','donniepulse'].forEach(k => {
       const K = k.charAt(0).toUpperCase() + k.slice(1);
       const st = pmData[k] || { enabled: true, disabledMessage: '' };
       const t = document.getElementById('pmToggle' + K), m = document.getElementById('pmMsg' + K);

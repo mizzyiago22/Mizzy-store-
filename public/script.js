@@ -3543,7 +3543,44 @@ async function checkPaymentMethodSettings() {
         if (plNote) plNote.style.display = 'none';
       }
     }
+    // ── DonniePulse card (admin on/off + server-reported availability) ──────
+    const dpCard = document.getElementById('depChooseDP');
+    const dpNote = document.getElementById('depDpUnavailableNote');
+    const dpInfo = (data.gateways && data.gateways.donniepulse) || { enabled: false };
+    if (dpCard) {
+      if (dpInfo.enabled === false) {
+        dpCard.classList.add('dep-disabled');
+        dpCard.onclick = null; dpCard.onkeydown = null;
+        if (dpNote) { dpNote.textContent = ' ' + (dpInfo.disabledMessage || 'DonniePulse is temporarily unavailable — please use another option.'); dpNote.style.display = 'block'; }
+      } else {
+        dpCard.classList.remove('dep-disabled');
+        dpCard.onclick = function() { depGoDP(); };
+        dpCard.onkeydown = function(e) { if (e.key === 'Enter' || e.key === ' ') depGoDP(); };
+        if (dpNote) dpNote.style.display = 'none';
+      }
+    }
   } catch (e) { /* silent — server enforces on its own */ }
+}
+// DonniePulse: asks the server for this user's dedicated account number and shows it.
+async function depGoDP() {
+  const panel = document.getElementById('depDpPanel');
+  const fb = document.getElementById('depDpFeedback');
+  if (!panel) return;
+  panel.style.display = 'block';
+  setFb(fb, 'Generating your account number…', '');
+  try {
+    const d = await req('/api/deposit/donniepulse/account', 'POST', {}, true);
+    document.getElementById('depDpAccNo').textContent = d.accountNumber || '—';
+    document.getElementById('depDpBank').textContent = d.bankName || '—';
+    document.getElementById('depDpName').textContent = d.accountName || '—';
+    setFb(fb, '', '');
+  } catch (e) {
+    setFb(fb, (e && e.message) || 'DonniePulse is unavailable right now. Please try another option.', 'err');
+  }
+}
+function depCopyDpAccount() {
+  const t = (document.getElementById('depDpAccNo') || {}).textContent || '';
+  if (t && navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {});
 }
 // Fetches admin-uploaded tutorial video/pictures (if any) and renders them into the "How it
 // works" section. Silently does nothing if admin hasn't uploaded anything yet.
