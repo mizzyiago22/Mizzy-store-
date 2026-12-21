@@ -4178,6 +4178,12 @@ async function creditDonniePulseDeposit(ev) {
  await DonniePulseDeposit.updateOne({ _id: dep._id }, { $set: { status: 'success' } });
  const updated = await User.findByIdAndUpdate(dep.userId, { $inc: { balance: credit } }, { new: true }).select('balance');
  if (updated) pushBalanceToUser(dep.userId, updated.balance, credit);
+ // Live banner for the customer's open pages ("₦X received")
+ const dpClients = sseClients.get(String(dep.userId));
+ if (dpClients && dpClients.size) {
+  const dpMsg = `event: deposit_received\ndata: ${JSON.stringify({ creditAmount: credit, receivedAmount: received, balance: updated?.balance, ts: Date.now() })}\n\n`;
+  for (const r of dpClients) { try { r.write(dpMsg); } catch { dpClients.delete(r); } }
+ }
  return { status: 'credited', credit };
 }
 
