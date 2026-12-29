@@ -134,6 +134,11 @@ h2.sec{font-size:17px;font-weight:800;margin:26px 0 4px}
 @media (prefers-reduced-motion:reduce){.dots::after{animation:none;content:"..."}}
 </style>
 <link rel="stylesheet" href="/css/site-header.css?v=9"/>
+<style id="bn-soft-red">
+:root,:root[data-theme="light"]{--bg:#1b0f12;--surface:#3a1d22;--surface2:#4a272d;--line:#653841;--text:#f8ecee;--muted:#c49ca1;--red:#b4535d;--red-press:#98444d;--on-red:#fff;color-scheme:dark}
+html,html body{background:#1b0f12!important;color:#f8ecee!important}
+.ico{display:none!important}
+</style>
 </head>
 <body class="bn1">
 <header class="top">
@@ -145,9 +150,7 @@ h2.sec{font-size:17px;font-weight:800;margin:26px 0 4px}
 </header>
 
 <main class="wrap">
-  <p class="intro">Pick a country, then the app you need a code for, then a price, then buy. The code shows here when it arrives. If no code comes within 20 minutes you are refunded automatically.</p>
-
-  <section id="liveOrders" aria-live="polite"></section>
+  <p class="intro">Pick a country, then the app you need a code for, then a price, then buy. Your code shows in Number History. If no code comes within 20 minutes you are refunded automatically.</p>
 
   <section class="step active" id="step1">
     <div class="step-head"><span class="num">1</span><div class="step-title">Choose country<small id="s1sum"></small></div><button class="change" hidden onclick="openStep(1)">Change</button></div>
@@ -178,9 +181,7 @@ h2.sec{font-size:17px;font-weight:800;margin:26px 0 4px}
     </div>
   </section>
 
-  <h2 class="sec">Recent numbers</h2>
-  <ul class="hist" id="history"><li><span class="h-meta">Log in to see your numbers.</span></li></ul>
-  <a class="more" href="/history/number-1">See full history</a>
+  <a class="more" href="/number-history">View number history</a>
 </main>
 
 <div class="buybar">
@@ -264,7 +265,7 @@ window.renderCountries = function () {
   list = list.slice().sort(sortBy === 'price' ? (a, b) => a.price - b.price : (a, b) => a.name.localeCompare(b.name));
   if (!countries.length) { $('ctyList').innerHTML = '<li class="state">No numbers are in stock right now. Please check back soon.</li>'; return; }
   $('ctyList').innerHTML = list.length
-    ? list.map(c => '<li><button class="row" role="option" aria-selected="' + (sel.country && sel.country.id === c.id) + '" data-id="' + esc(c.id) + '"><span class="ico">' + esc(c.flag || '🌍') + '</span><span class="row-main"><span class="row-name">' + esc(c.name) + '</span><span class="row-sub">' + Number(c.count).toLocaleString() + ' in stock</span></span><span class="row-price">from ' + naira(c.price) + '</span></button></li>').join('')
+    ? list.map(c => '<li><button class="row" role="option" aria-selected="' + (sel.country && sel.country.id === c.id) + '" data-id="' + esc(c.id) + '"><span class="row-main"><span class="row-name">' + esc(c.name) + '</span><span class="row-sub">' + Number(c.count).toLocaleString() + ' in stock</span></span><span class="row-price">from ' + naira(c.price) + '</span></button></li>').join('')
     : '<li class="state">No country matches “' + esc(q) + '”.</li>';
 };
 $('ctyList').addEventListener('click', e => {
@@ -272,7 +273,7 @@ $('ctyList').addEventListener('click', e => {
   const c = countries.find(x => String(x.id) === b.dataset.id); if (!c) return;
   sel.country = c; sel.service = null; sel.pool = null;
   services = c.services || [];
-  $('s1sum').textContent = (c.flag || '') + ' ' + c.name; $('s2sum').textContent = ''; $('s3sum').textContent = '';
+  $('s1sum').textContent = c.name; $('s2sum').textContent = ''; $('s3sum').textContent = '';
   $('svcSearch').value = '';
   setStep(1, 'done'); setStep(2, 'active'); setStep(3, 'locked');
   renderServices(); updateBar();
@@ -280,17 +281,13 @@ $('ctyList').addEventListener('click', e => {
 });
 
 /* ---------- step 2: apps with stock in the chosen country ---------- */
-function svcIcon(s) {
-  const letter = esc((s.name || '?').trim().charAt(0).toUpperCase());
-  return s.icon ? '<span class="ico"><img src="' + esc(s.icon) + '" alt="" loading="lazy" onerror="this.parentNode.textContent=\'' + letter + '\'"></span>' : '<span class="ico">' + letter + '</span>';
-}
 window.renderServices = function () {
   if (!sel.country) { $('svcList').innerHTML = '<li class="state">Choose a country first.</li>'; return; }
   const q = $('svcSearch').value.trim().toLowerCase();
   let list = !q ? services : services.filter(s => (s.name || '').toLowerCase().includes(q) || String(s.code).toLowerCase() === q);
   const total = list.length; list = list.slice(0, 80);
   $('svcList').innerHTML = list.length
-    ? list.map(s => '<li><button class="row" role="option" aria-selected="' + (sel.service && sel.service.code === s.code) + '" data-code="' + esc(s.code) + '">' + svcIcon(s) + '<span class="row-main"><span class="row-name">' + esc(s.name) + (s.popular ? '<span class="tag">Popular</span>' : '') + '</span><span class="row-sub">' + Number(s.count).toLocaleString() + ' in stock</span></span><span class="row-price">' + naira(s.price) + '</span></button></li>').join('')
+    ? list.map(s => '<li><button class="row" role="option" aria-selected="' + (sel.service && sel.service.code === s.code) + '" data-code="' + esc(s.code) + '"><span class="row-main"><span class="row-name">' + esc(s.name) + (s.popular ? '<span class="tag">Popular</span>' : '') + '</span><span class="row-sub">' + Number(s.count).toLocaleString() + ' in stock</span></span><span class="row-price">' + naira(s.price) + '</span></button></li>').join('')
       + (total > list.length ? '<li class="hint">Showing 80 of ' + total + '. Type to find your app.</li>' : '')
     : '<li class="state">No app matches “' + esc(q) + '”. Try a shorter name.</li>';
 };
@@ -360,7 +357,7 @@ window.onBuyClick = async function () {
   if (balance != null && balance < sel.pool.price) { toast('Your wallet is short by ' + naira(sel.pool.price - balance) + '. Add funds, then come back.', true); setTimeout(() => { location.href = '/deposit'; }, 1200); return; }
   $('cfTable').innerHTML =
     '<tr><td>App</td><td>' + esc(sel.service.name) + '</td></tr>' +
-    '<tr><td>Country</td><td>' + esc((sel.country.flag || '') + ' ' + sel.country.name) + '</td></tr>' +
+    '<tr><td>Country</td><td>' + esc(sel.country.name) + '</td></tr>' +
     (sel.operator && sel.operator !== 'any' ? '<tr><td>Operator</td><td>' + esc(sel.operator) + '</td></tr>' : '') +
     '<tr><td>Price</td><td>' + naira(sel.pool.price) + '</td></tr>' +
     (balance != null ? '<tr><td>Balance after</td><td>' + naira(balance - sel.pool.price) + '</td></tr>' : '');
@@ -374,11 +371,7 @@ window.doBuy = async function () {
   try {
     const r = await api('/api/numbers/server2/buy', 'POST', { service: sel.service.code, country: sel.country.id, maxPrice: sel.pool.maxPrice, operator: sel.operator || 'any' });
     closeConfirm();
-    toast('Number ready: ' + r.phoneNumber);
-    if (typeof r.amountPaid === 'number' && balance != null) { balance -= r.amountPaid; $('walletBal').textContent = naira(balance); }
-    await loadOrders();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    loadBalance();
+    location.href = '/number-history';
   } catch (e) {
     closeConfirm();
     toast(e.message, true);
@@ -389,70 +382,11 @@ window.doBuy = async function () {
   }
 };
 
-/* ---------- orders ---------- */
-let orders = [], pollTimer = null, tickTimer = null;
-function left(o) { return Math.max(0, new Date(o.expiresAt).getTime() - Date.now()); }
-function mmss(ms) { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
-async function loadOrders() {
-  if (!tok()) return;
-  try { orders = (await api('/api/numbers/my-orders')).filter(o => (o.server || 'server2') === 'server2'); }
-  catch (e) { return; }
-  renderOrders(); schedulePoll();
-}
-function renderOrders() {
-  const live = orders.filter(o => o.status === 'pending' || (o.status === 'delivered' && Date.now() - new Date(o.codeAddedAt || o.createdAt).getTime() < 30 * 60 * 1000));
-  $('liveOrders').innerHTML = live.length ? '<h2 class="sec">Your active numbers</h2>' + live.map(o => {
-    const got = o.status === 'delivered' && o.code;
-    return '<article class="order' + (got ? '' : ' live') + '">' +
-      '<div class="o-top"><span>' + esc(o.provider) + ' · ' + esc(o.country) + '</span><span>' + naira(o.sellPrice) + '</span></div>' +
-      '<div class="o-number">' + esc(o.phoneNumber) + '</div>' +
-      '<div class="o-code' + (got ? ' got' : '') + '">' + (got
-        ? '<span>Your code</span><strong>' + esc(o.code) + '</strong>'
-        : '<span class="dots">Waiting for the code</span><br><span>Time left: <b data-left="' + esc(o.id) + '">' + mmss(left(o)) + '</b></span>' +
-          (o.providerError ? '<br><span>Still checking, the provider is slow to respond.</span>' : '')) + '</div>' +
-      '<div class="o-actions">' +
-        '<button class="btn small ghost" data-copy="' + esc(o.phoneNumber) + '">Copy number</button>' +
-        (got ? '<button class="btn small" data-copy="' + esc(o.code) + '">Copy code</button>' : '<button class="btn small ghost" data-cancel="' + esc(o.id) + '">Cancel and refund</button>') +
-      '</div></article>';
-  }).join('') : '';
-  const recent = orders.slice(0, 8);
-  $('history').innerHTML = recent.length ? recent.map(o => {
-    const pill = o.status === 'delivered' ? ['ok', 'Code received'] : o.status === 'pending' ? ['wait', 'Waiting'] : o.status === 'cancelled' ? ['bad', 'Cancelled, refunded'] : o.status === 'expired' ? ['bad', 'Expired, refunded'] : ['', o.status];
-    return '<li><div><div class="h-num">' + esc(o.phoneNumber) + '</div><div class="h-meta">' + esc(o.provider) + ' · ' + esc(o.country) + (o.code ? ' · code ' + esc(o.code) : '') + '</div></div><div style="text-align:right"><div class="h-num">' + naira(o.sellPrice) + '</div><span class="pill ' + pill[0] + '">' + esc(pill[1]) + '</span></div></li>';
-  }).join('') : '<li><span class="h-meta">No numbers yet. Your purchases will show here.</span></li>';
-}
-function schedulePoll() {
-  clearInterval(pollTimer); clearInterval(tickTimer);
-  const pending = orders.filter(o => o.status === 'pending');
-  if (!pending.length) return;
-  tickTimer = setInterval(() => document.querySelectorAll('[data-left]').forEach(el => { const o = orders.find(x => String(x.id) === el.dataset.left); if (o) el.textContent = mmss(left(o)); }), 1000);
-  pollTimer = setInterval(async () => {
-    let changed = false;
-    for (const o of orders.filter(x => x.status === 'pending')) {
-      try {
-        const s = await api('/api/numbers/status/' + encodeURIComponent(o.id));
-        if (s.status !== o.status || s.code !== o.code || s.providerError !== o.providerError) { Object.assign(o, s); changed = true; if (s.code) toast('Code received: ' + s.code); else if (s.refunded) { toast('No code came in time. ' + naira(s.refunded) + ' refunded.'); loadBalance(); } }
-      } catch (e) { /* retry next tick */ }
-    }
-    if (changed) { renderOrders(); schedulePoll(); }
-  }, 5000);
-}
-$('liveOrders').addEventListener('click', async e => {
-  const c = e.target.closest('[data-copy]');
-  if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast('Copied'); } catch (_) { toast('Copy failed. Press and hold to copy instead.', true); } return; }
-  const x = e.target.closest('[data-cancel]');
-  if (x) {
-    x.disabled = true; x.textContent = 'Cancelling…';
-    try { const r = await api('/api/numbers/cancel/' + encodeURIComponent(x.dataset.cancel), 'POST'); toast('Cancelled. ' + naira(r.refunded) + ' returned to your wallet.'); loadBalance(); loadOrders(); }
-    catch (err) { toast(err.message, true); x.disabled = false; x.textContent = 'Cancel and refund'; }
-  }
-});
-
 /* ---------- start ---------- */
 (async function init() {
-  try { const servers = await api('/api/numbers/servers'); const s2 = servers.find(s => s.id === 'server2'); if (s2) { providerMode = s2.providerMode || 'pools'; if (!s2.enabled) { $('svcList').innerHTML = '<li class="state">Number sales are paused right now. Please check back shortly.</li>'; updateBar(); loadBalance(); loadOrders(); return; } } } catch (e) {}
-  updateBar(); loadCatalog(); loadBalance(); loadOrders();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadBalance(); loadOrders(); } });
+  try { const servers = await api('/api/numbers/servers'); const s2 = servers.find(s => s.id === 'server2'); if (s2) { providerMode = s2.providerMode || 'pools'; if (!s2.enabled) { $('svcList').innerHTML = '<li class="state">Number sales are paused right now. Please check back shortly.</li>'; updateBar(); loadBalance(); return; } } } catch (e) {}
+  updateBar(); loadCatalog(); loadBalance();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadBalance(); } });
 })();
 })();
 </script>

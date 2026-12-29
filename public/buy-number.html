@@ -33,6 +33,14 @@ h1{font-size:28px;font-weight:800;margin:8px 0 4px}
 .note{color:var(--muted);font-size:13px;margin-top:20px}
 </style>
 <link rel="stylesheet" href="/css/site-header.css?v=9"/>
+<style id="bn-soft-red">
+:root,:root[data-theme="light"]{--bg:#1b0f12;--surface:#3a1d22;--surface2:#4a272d;--line:#653841;--text:#f8ecee;--muted:#c49ca1;--red:#b4535d;--red-press:#98444d;--on-red:#fff;color-scheme:dark}
+html,html body{background:#1b0f12!important;color:#f8ecee!important}
+.grid{grid-template-columns:1fr 1fr!important;gap:10px}
+.choice{border-color:#653841!important;padding:14px}
+.choice .go{display:none}
+.history{display:block;text-align:center;margin-top:12px;background:#b4535d;color:#fff;border-radius:14px;padding:14px;font-weight:800;text-decoration:none}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -46,6 +54,7 @@ h1{font-size:28px;font-weight:800;margin:8px 0 4px}
     <a class="choice" href="/temp-email"><h2>Temp email</h2><p>A temporary email address for verification mail.</p><span class="go">Open</span></a>
     <a class="choice" href="/rental"><h2>Rentals</h2><p>Keep a number longer to receive codes again and again.</p><span class="go">Open</span></a>
   </div>
+  <a class="history" href="/number-history">Number history</a>
   <p class="note">Availability depends on current stock.</p>
 </main>
 <script src="/js/site-header.js?v=11" defer></script>
