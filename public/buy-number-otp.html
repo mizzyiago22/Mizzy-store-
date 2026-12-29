@@ -54,19 +54,44 @@ details[open]>.how-sum::after{content:'–'}
 <script src="/js/smooth-nav.js?v=3" defer></script>
   <link rel="stylesheet" href="/css/site-header.css?v=9"/>
 <link rel="stylesheet" href="/css/mizzy-contrast-fix.css?v=1">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2"><link rel="icon" type="image/png" href="/favicon.png?v=2"><link rel="shortcut icon" href="/favicon.png?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="stylesheet" id="mzRedBlackCss" href="/css/mizzy-redblack.css?v=2"></head><body data-std-recommended><main class="wrap"><a href="/buy-number">← All number services</a>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2"><link rel="icon" type="image/png" href="/favicon.png?v=2"><link rel="shortcut icon" href="/favicon.png?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="stylesheet" id="mzRedBlackCss" href="/css/mizzy-redblack.css?v=2"><style id="bn-soft-red">
+html body #buyPanel{background:#3a1d22!important;border:1px solid #5c3038!important;color:#f8ecee!important;box-shadow:none!important}
+html body #buyPanel .bn-step{margin:0 0 18px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#buyPanel [hidden]{display:none!important}
+html body #buyPanel .bn-head{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;margin-bottom:10px;color:#f8ecee}
+#buyPanel .bn-head b{width:28px;height:28px;border-radius:50%;background:#b4535d;color:#fff;display:grid;place-items:center;font-size:14px}
+#buyPanel .srv-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html body #buyPanel .srv-tile,html body #buyPanel .bn-item{background:#4a272d!important;color:#f8ecee!important;border:1px solid #653841!important;border-radius:14px!important;box-shadow:none!important;font-weight:700!important}
+#buyPanel .srv-tile{min-height:60px;padding:12px 8px!important}
+html body #buyPanel .srv-tile[aria-pressed="true"],html body #buyPanel .bn-item[aria-pressed="true"]{background:#b4535d!important;border-color:#d58a92!important;color:#fff!important}
+html body #buyPanel input[type=search]{background:#2e161a!important;color:#f8ecee!important;border:1px solid #653841!important;margin-bottom:8px;-webkit-appearance:none}
+html body #buyPanel input::placeholder{color:#c49ca1!important}
+#buyPanel .bn-list{display:grid;gap:6px;max-height:300px;overflow-y:auto}
+html body #buyPanel .bn-item{display:flex;justify-content:space-between;gap:10px;text-align:left;padding:13px 14px!important}
+html body #buyPanel #price,html body #buyPanel .bn-list .muted,html body #buyPanel .srv-tiles .muted{color:#d9bcc0!important}
+html body #buyPanel #buy{background:#b4535d!important;color:#fff!important;box-shadow:none!important}
+html body #buyPanel .msg{background:#4a272d!important;color:#f8ecee!important;border-color:#653841!important}
+</style></head><body data-std-recommended><main class="wrap"><a href="/buy-number">← All number services</a>
 <h1>Buy Number 2</h1>
-<p class="muted">Pick a server, then a country and a service. Your number is paid from your NGN wallet.</p>
+<p class="muted">Select a server, then a country and a service. Your number is paid from your NGN wallet.</p>
 
 <div class="panel" id="buyPanel">
-  <div class="sub-label">Step 1 — Pick the server</div>
-  <select id="server" hidden><option value="">Loading servers…</option></select>
-  <div class="srv-tiles" id="srvTiles"><div class="muted">Loading servers…</div></div>
-  <div class="sub-label">Step 2 — Pick the country</div>
-  <select id="country" disabled><option value="">Choose a server first</option></select>
-  <div class="sub-label">Step 3 — Pick the service</div>
-  <select id="service" disabled><option value="">Choose a country first</option></select>
-  <div id="price" class="muted" style="margin:12px 0">Choose a service to see its price.</div>
+  <select id="server" hidden></select><select id="country" hidden></select><select id="service" hidden></select>
+  <section class="bn-step">
+    <div class="bn-head"><b>1</b><span>Select a server</span></div>
+    <div class="srv-tiles" id="srvTiles"><div class="muted">Loading servers…</div></div>
+  </section>
+  <section class="bn-step" id="countryStep" hidden>
+    <div class="bn-head"><b>2</b><span>Select a country</span></div>
+    <input type="search" id="countrySearch" placeholder="Search country" autocomplete="off">
+    <div class="bn-list" id="countryList"></div>
+  </section>
+  <section class="bn-step" id="serviceStep" hidden>
+    <div class="bn-head"><b>3</b><span>Select a service</span></div>
+    <input type="search" id="serviceSearch" placeholder="Search service" autocomplete="off">
+    <div class="bn-list" id="serviceList"></div>
+  </section>
+  <div id="price" class="muted" style="margin:14px 0">Select a service to see its price.</div>
   <button id="buy" disabled>Buy Number</button>
   <div id="notice" role="status" class="msg" style="display:none"></div>
 </div>
@@ -106,8 +131,18 @@ $('srvTiles').addEventListener('click',e=>{const b=e.target.closest('.srv-tile')
 function setSelect(sel,placeholder,items,label){
   sel.innerHTML='<option value="">'+esc(placeholder)+'</option>'+items.map(i=>`<option value="${esc(i.value)}">${esc(i.label)}</option>`).join('');
 }
-function resetCountry(msg){$('country').disabled=true;setSelect($('country'),msg,[]);countries=[];resetService('Choose a country first')}
-function resetService(msg){$('service').disabled=true;setSelect($('service'),msg,[]);services=[];updatePrice()}
+function renderList(kind){
+  const isC=kind==='country', q=$(kind+'Search').value.trim().toLowerCase(), cur=$(kind).value;
+  const rows=(isC?countries.map(c=>({v:String(c.country_code),n:c.country_name,p:''})):services.map(s=>({v:String(s.id),n:s.name,p:fmtPrice(s)}))).filter(r=>r.n.toLowerCase().includes(q));
+  $(kind+'List').innerHTML=rows.map(r=>`<button type="button" class="bn-item" data-v="${esc(r.v)}" aria-pressed="${r.v===cur}"><span>${esc(r.n)}</span>${r.p?`<span>${r.p}</span>`:''}</button>`).join('')||'<div class="muted">Nothing found.</div>';
+}
+function listMessage(kind,msg){$(kind+'List').innerHTML='<div class="muted">'+esc(msg)+'</div>'}
+['country','service'].forEach(kind=>{
+  $(kind+'Search').addEventListener('input',()=>renderList(kind));
+  $(kind+'List').addEventListener('click',e=>{const b=e.target.closest('.bn-item');if(!b)return;$(kind).value=b.dataset.v;renderList(kind);$(kind).dispatchEvent(new Event('change'))});
+});
+function resetCountry(){countries=[];setSelect($('country'),'',[]);$('countrySearch').value='';$('countryStep').hidden=true;resetService()}
+function resetService(){services=[];setSelect($('service'),'',[]);$('serviceSearch').value='';$('serviceStep').hidden=true;updatePrice()}
 
 async function loadServers(){
   try{
@@ -115,34 +150,36 @@ async function loadServers(){
     setSelect($('server'),'Choose server',servers.map(s=>({value:s.server_number,label:s.name})));
     if(servers.length===1){$('server').value=String(servers[0].server_number);renderServerTiles();await loadCountries()}
     else renderServerTiles();
-  }catch(e){setSelect($('server'),'Could not load servers',[]);$('srvTiles').innerHTML='<div class="muted">Could not load servers.</div>';notice(e.message)}
+  }catch(e){$('srvTiles').innerHTML='<div class="muted">Could not load servers.</div>';notice(e.message)}
 }
 async function loadCountries(){
-  resetCountry('Loading countries…');
-  const srv=$('server').value;
-  if(!srv){resetCountry('Choose a server first');return}
+  resetCountry();
+  const srv=$('server').value; if(!srv)return;
+  $('countryStep').hidden=false;listMessage('country','Loading countries…');
   try{
-    countries=await api(OTP+'/countries?server='+encodeURIComponent(srv));
+    const list=await api(OTP+'/countries?server='+encodeURIComponent(srv));
+    if(srv!==$('server').value)return;
+    countries=list;
     setSelect($('country'),'Choose country',countries.map(c=>({value:c.country_code,label:c.country_name})));
-    $('country').disabled=false;
-    if(!countries.length)notice('No countries are available on this server right now.');
-  }catch(e){resetCountry('Could not load countries');notice(e.message)}
+    renderList('country');
+  }catch(e){listMessage('country','Could not load countries. Tap the server again.');$('server').value='';renderServerTiles();notice(e.message)}
 }
 async function loadServices(){
-  resetService('Loading services…');
-  const srv=$('server').value, c=$('country').value;
-  if(!c){resetService('Choose a country first');return}
+  resetService();
+  const srv=$('server').value, c=$('country').value; if(!c)return;
+  $('serviceStep').hidden=false;listMessage('service','Loading services…');
   try{
-    services=await api(OTP+'/services?server='+encodeURIComponent(srv)+'&country='+encodeURIComponent(c));
-    setSelect($('service'),'Choose service',services.map(s=>({value:s.id,label:s.name+' — '+fmtPrice(s)})));
-    $('service').disabled=!services.length;
-    if(!services.length)notice('No services are available for this country right now.');
-  }catch(e){resetService('Could not load services');notice(e.message)}
+    const list=await api(OTP+'/services?server='+encodeURIComponent(srv)+'&country='+encodeURIComponent(c));
+    if(srv!==$('server').value||c!==$('country').value)return;
+    services=list;
+    setSelect($('service'),'Choose service',services.map(s=>({value:s.id,label:s.name})));
+    renderList('service');
+  }catch(e){listMessage('service','Could not load services. Tap the country again.');notice(e.message)}
   updatePrice();
 }
 function updatePrice(){
   const s=selectedService();
-  $('price').textContent=s?'Price: '+fmtPrice(s)+' (NGN).':'Choose a service to see its price.';
+  $('price').textContent=s?'Price: '+fmtPrice(s)+' (NGN).':'Select a service to see its price.';
   $('buy').disabled=!s;
 }
 
@@ -232,7 +269,6 @@ async function cancelOrder(id){
 if(!token())location.href='/login?next=/buy-number-2';
 else{loadServers();loadOrders()}
 </script>
-<script src="/js/mizzy-select-sheet.js?v=1" defer></script>
 <script src="/js/app-shell.js?v=6" defer></script>
 <script src="/js/section-tabs.js?v=1" defer></script>
   <script src="/js/page-transitions.js?v=1" defer></script>
