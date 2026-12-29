@@ -1,7 +1,7 @@
 {
   "name": "nexasuite",
   "version": "1.0.0",
-  "description": "Nexa Suite - Social Media Marketplace",
+  "description": "Naxa Otp - Social Media Marketplace",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

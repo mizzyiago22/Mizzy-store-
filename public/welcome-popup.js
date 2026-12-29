@@ -136,10 +136,10 @@
 
   // "Nexa Suite" inside the heading is shown in the brand colour; everything is plain text.
   function fillHeading(h, text) {
-    var parts = String(text).split(/(Nexa Suite)/i);
+    var parts = String(text).split(/(Naxa Otp)/i);
     parts.forEach(function (part) {
       if (!part) return;
-      if (/^Nexa Suite$/i.test(part)) h.appendChild(el('span', 'kshwp-brand', part));
+      if (/^Naxa Otp$/i.test(part)) h.appendChild(el('span', 'kshwp-brand', part));
       else h.appendChild(document.createTextNode(part));
     });
   }

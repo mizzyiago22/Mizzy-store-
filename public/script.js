@@ -206,7 +206,7 @@ function startBalanceSSE() {
           const bannerWrap = document.querySelector('.va-confirm-banner');
           if (bannerWrap) {
             const subEl = bannerWrap.querySelector('.va-confirm-sub');
-            if (subEl) subEl.textContent = `${P2(added)} credited to your Nexa Suite wallet automatically.`;
+            if (subEl) subEl.textContent = `${P2(added)} credited to your Naxa Otp wallet automatically.`;
             bannerWrap.style.display = 'flex';
             setTimeout(() => { if (bannerWrap) bannerWrap.style.display = 'none'; }, 12000);
           }
@@ -242,7 +242,7 @@ function startBalanceSSE() {
         const bannerWrap = document.querySelector('.va-confirm-banner');
         if (bannerWrap && creditAmount) {
           const subEl = bannerWrap.querySelector('.va-confirm-sub');
-          if (subEl) subEl.textContent = `${P2(creditAmount)} credited to your Nexa Suite wallet automatically.`;
+          if (subEl) subEl.textContent = `${P2(creditAmount)} credited to your Naxa Otp wallet automatically.`;
           bannerWrap.style.display = 'flex';
           setTimeout(() => { if (bannerWrap) bannerWrap.style.display = 'none'; }, 12000);
         }
@@ -1090,7 +1090,7 @@ function showPageReal(p, opts) {
   // Pages that require a logged-in account to view (browsing listings requires login/signup)
   const requiresAuth = ['home','market','market2','market3','market4','market5','tools','deposit','wallet','purchases','transactions','settings','chat','games','groups','dm','referrals','notifications','numberhistory'];
   if (requiresAuth.includes(p) && !token) {
-    showToast('Please login or create an account to browse Nexa Suite','err');
+    showToast('Please login or create an account to browse Naxa Otp','err');
     const welcomeEl = document.getElementById('page-welcome');
     if (welcomeEl) welcomeEl.classList.add('active');
     if (!opts.fromPopstate) updateUrl('welcome', opts.replace);
@@ -1477,7 +1477,7 @@ async function loadApiKeySection() {
     const d = await req('/api/user/api-key','GET',null,true);
     if (!d.hasSecret) {
       box.innerHTML = `
-        <p class="mgid-hint" style="margin:0 0 14px">Generate a personal API key to connect Nexa Suite to your own scripts or third-party apps — check your balance, list items, and buy programmatically.</p>
+        <p class="mgid-hint" style="margin:0 0 14px">Generate a personal API key to connect Naxa Otp to your own scripts or third-party apps — check your balance, list items, and buy programmatically.</p>
         <button class="btn-gold" onclick="generateApiKey()"><svg class="icon i-key" aria-hidden="true"><use href="#i-key"/></svg> Generate API Key</button>
         <div id="apiKeyFeedback" class="form-feedback"></div>
       `;
@@ -2312,7 +2312,7 @@ function copyHistory(idx,btn) {
   const detailEl=card.querySelector('.pc-details')||card.querySelector('.trb-input');
   const details=detailEl?.textContent||detailEl?.value||'';
   const text=`═══════════════════════════
-Nexa Suite — Nexa Suite
+Naxa Otp — Naxa Otp
 PURCHASE RECEIPT
 ═══════════════════════════
 ${pid.replace(' ','')}
@@ -2425,7 +2425,7 @@ function renderTxnList() {
 }
 function downloadApiDocs() {
   const base = document.getElementById('apiBaseUrlBlock')?.textContent.trim() || 'https://your-site.example.com/api/v1';
-  const text = `Nexa Suite API DOCUMENTATION
+  const text = `Naxa Otp API DOCUMENTATION
 ======================
 GETTING STARTED
 Generate a personal API Key + API Secret from Settings API Access.
@@ -2463,7 +2463,7 @@ ERRORS
   const blob = new Blob([text], { type: 'text/plain' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'Nexa Suite-API-Docs.txt';
+  a.download = 'Naxa Otp-API-Docs.txt';
   a.click();
 }
 function toggleFaq(btn) {
@@ -2474,12 +2474,12 @@ function toggleFaq(btn) {
 }
 function copyTxn(i,btn) {
   const t=window._txnList[i];
-  const text=`Nexa Suite Transaction\n─────────────────\nType:   ${t.type}\nAmount: ${t.type==='purchase'?'-':'+'}${P(t.amount)}\nDesc:   ${t.description||t.type}\nDate:   ${new Date(t.createdAt).toLocaleString('en-NG')}\nStatus: ${t.status}`;
+  const text=`Naxa Otp Transaction\n─────────────────\nType:   ${t.type}\nAmount: ${t.type==='purchase'?'-':'+'}${P(t.amount)}\nDesc:   ${t.description||t.type}\nDate:   ${new Date(t.createdAt).toLocaleString('en-NG')}\nStatus: ${t.status}`;
  copyRaw(text,btn,'');
 }
 function exportAllTxns(btn) {
   if (!window._txnList?.length) return;
-  const header=`Nexa Suite — Nexa Suite\nTRANSACTION HISTORY EXPORT\nGenerated: ${new Date().toLocaleString('en-NG')}\n${'═'.repeat(50)}\n`;
+  const header=`Naxa Otp — Naxa Otp\nTRANSACTION HISTORY EXPORT\nGenerated: ${new Date().toLocaleString('en-NG')}\n${'═'.repeat(50)}\n`;
   const rows=window._txnList.map((t,i)=>`${i+1}. ${new Date(t.createdAt).toLocaleString('en-NG')} | ${t.type.padEnd(14)} | ${t.type==='purchase'?'-':'+'}${P(t.amount)} | ${t.description||''}`).join('\n');
  copyRaw(header+rows,btn,' Copy All Transactions');
 }
@@ -2532,7 +2532,7 @@ function drawTxnReceipt(t) {
   // Brand header
   ctx.textAlign = 'center';
   ctx.fillStyle = textMuted; ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
- ctx.fillText(' Nexa Suite · Nexa Suite', W / 2, 30);
+ ctx.fillText(' Naxa Otp · Naxa Otp', W / 2, 30);
   // Status icon circle (check / clock / cross, OPay-style)
   const iconCy = 80;
   ctx.beginPath(); ctx.arc(W / 2, iconCy, 30, 0, Math.PI * 2);
@@ -2600,7 +2600,7 @@ function downloadTxnReceipt() {
   if (!txnReceiptDataUrl) return;
   const a = document.createElement('a');
   a.href = txnReceiptDataUrl;
-  a.download = `Nexa Suite-receipt-${Date.now()}.png`;
+  a.download = `Naxa Otp-receipt-${Date.now()}.png`;
   a.click();
 }
 async function shareTxnReceipt() {
@@ -2610,7 +2610,7 @@ async function shareTxnReceipt() {
     const blob = await res.blob();
     const file = new File([blob], 'ksl-receipt.png', { type: 'image/png' });
     if (navigator.share && navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], title: 'Nexa Suite Receipt' });
+      await navigator.share({ files: [file], title: 'Naxa Otp Receipt' });
     } else {
       downloadTxnReceipt();
       showToast('Sharing not supported on this device — downloaded instead');
@@ -2647,7 +2647,7 @@ function toggleAiChatFab() {
   renderAiChatQuickTopics();
   if (opening && !overlay.dataset.greeted) {
     overlay.dataset.greeted = '1';
-    appendAiChatFabBubble("Hi! I'm the Nexa Suite Assistant. Ask me about deposits, purchases, refunds, referrals, the API, or anything else basic — I'll do my best to help. Or tap a topic below to get started.", 'bot');
+    appendAiChatFabBubble("Hi! I'm the Naxa Otp Assistant. Ask me about deposits, purchases, refunds, referrals, the API, or anything else basic — I'll do my best to help. Or tap a topic below to get started.", 'bot');
   }
 }
 function appendAiChatFabBubble(text, who, isTyping) {
@@ -2779,7 +2779,7 @@ function reportClientError(message, url, status, contentType) {
 }
 async function req(url,method='GET',body=null,auth=false,_isRetry=false,silent=false) {
   const _klsStarted = Date.now();
-  console.log(`[Nexa Suite] → ${method} ${url}`);
+  console.log(`[Naxa Otp] → ${method} ${url}`);
   const headers={'Content-Type':'application/json'};
   if (auth&&token) headers['Authorization']=`Bearer ${token}`;
   const opts={method,headers,cache:'no-store'};
@@ -2796,7 +2796,7 @@ async function req(url,method='GET',body=null,auth=false,_isRetry=false,silent=f
           : 'Connection problem — check your internet and try again'
     );
   }
-  console.log(`[Nexa Suite] ← ${method} ${url} ${res.status} ${Date.now()-_klsStarted}ms`);
+  console.log(`[Naxa Otp] ← ${method} ${url} ${res.status} ${Date.now()-_klsStarted}ms`);
   const contentType = res.headers.get('content-type') || '';
   let parseFailed = false;
   const data=await res.json().catch(() => { parseFailed = true; return {error:'Invalid server response'}; });
@@ -3055,7 +3055,7 @@ async function loadVAInDeposit() {
     const token = localStorage.getItem('ksl_token');
     const res = await fetch('/api/user/virtual-account', { headers: { Authorization: 'Bearer ' + token } });
     const va  = await res.json();
-    console.log('[Nexa Suite] virtual-account response', res.status, va);
+    console.log('[Naxa Otp] virtual-account response', res.status, va);
     if (loadEl) loadEl.style.display = 'none';
     if (!res.ok) throw new Error(va.error || ('Server returned ' + res.status));
     if (va.available === false && va.reason === 'country') {
@@ -3073,7 +3073,7 @@ async function loadVAInDeposit() {
     // an old cached body) was treated as "disabled", which is why some people
     // saw "Temporarily Unavailable" while others did not.
     if (va.globalEnabled === false) {
-      console.warn('[Nexa Suite] Virtual accounts are globally disabled by admin');
+      console.warn('[Naxa Otp] Virtual accounts are globally disabled by admin');
       const disabledEl = document.getElementById('vaDisabledCard');
       if (disabledEl) disabledEl.style.display = 'block';
       return;
@@ -3098,7 +3098,7 @@ async function loadVAInDeposit() {
           <div>
             <div class="va-newuser-title">Welcome! Set up your virtual bank account</div>
             <div class="va-newuser-sub">
-              Generate your free permanent Nigerian bank account below. Transfer money to it anytime and your Nexa Suite wallet is credited automatically — no approval, no screenshots needed.
+              Generate your free permanent Nigerian bank account below. Transfer money to it anytime and your Naxa Otp wallet is credited automatically — no approval, no screenshots needed.
             </div>
           </div>`;
         genEl.insertBefore(banner, genEl.firstChild);
@@ -3108,7 +3108,7 @@ async function loadVAInDeposit() {
     // Populate account details
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
     // Account name format: "Nexa Suite {Username}" — clearly shows the bank name + Nexa Suite branding
-    const displayAccName = va.accountName || ('Nexa Suite ' + (currentUser?.name || 'User'));
+    const displayAccName = va.accountName || ('Naxa Otp ' + (currentUser?.name || 'User'));
     const displayBank = va.bankName || 'Wema Bank';
     set('vaDisplayAccNum', va.accountNumber);
     set('vaDisplayBank',   displayBank);
@@ -3127,7 +3127,7 @@ async function loadVAInDeposit() {
     // Start the live poller now that the account card is visible
     if (typeof startVAPoller === 'function') startVAPoller();
   } catch (e) {
-    console.error('[Nexa Suite] loadVAInDeposit failed:', e);
+    console.error('[Naxa Otp] loadVAInDeposit failed:', e);
     if (loadEl) loadEl.style.display = 'none';
     const genEl = document.getElementById('vaGenerateCard');
     if (genEl) genEl.style.display = 'block';
@@ -3147,7 +3147,7 @@ async function generateVirtualAccount() {
       headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }
     });
     const data = await res.json();
-    console.log('[Nexa Suite] virtual-account/create response', res.status, data);
+    console.log('[Naxa Otp] virtual-account/create response', res.status, data);
     if (!res.ok) throw new Error(data.error || 'Failed to create virtual account');
     if (fb) { fb.textContent = 'Account generated! Loading details…'; fb.style.color = 'var(--green)'; }
     setTimeout(() => loadVAInDeposit(), 800);
@@ -3254,7 +3254,7 @@ async function _vaPollTick() {
         const bannerWrap2 = document.querySelector('.va-confirm-banner');
         if (bannerWrap2) {
           const subEl2 = bannerWrap2.querySelector('.va-confirm-sub');
-          if (subEl2) subEl2.textContent = `${P2(displayAdded)} credited to your Nexa Suite wallet automatically.`;
+          if (subEl2) subEl2.textContent = `${P2(displayAdded)} credited to your Naxa Otp wallet automatically.`;
           bannerWrap2.style.display = 'flex';
           setTimeout(() => { if (bannerWrap2) bannerWrap2.style.display = 'none'; }, 12000);
         }
@@ -3268,7 +3268,7 @@ async function _vaPollTick() {
           const confirmBanner = document.getElementById('vaConfirmBanner');
           if (confirmBanner) {
             const subEl = confirmBanner.closest ? confirmBanner.closest('.va-confirm-banner')?.querySelector('.va-confirm-sub') : null;
-            if (subEl) subEl.textContent = `${P2(displayAdded)} credited to your Nexa Suite wallet automatically.`;
+            if (subEl) subEl.textContent = `${P2(displayAdded)} credited to your Naxa Otp wallet automatically.`;
           }
         }
  console.log(`[VA-poller] Balance ₦${_vaLastBalance} ₦${newBal} (+₦${displayAdded})`);
@@ -3765,7 +3765,7 @@ function showPhoneModal() {
       <div style="background:linear-gradient(135deg,#f43142 0%,#7c3aed 100%);padding:28px 24px 22px;text-align:center;color:#fff">
         <div style="font-size:3rem;margin-bottom:10px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))"><svg class="icon i-smartphone" aria-hidden="true"><use href="#i-smartphone"/></svg></div>
         <h3 style="margin:0 0 6px;font-size:1.2rem;font-weight:800;letter-spacing:-.02em">Phone Number Required</h3>
-        <p style="margin:0;font-size:.85rem;opacity:.9;line-height:1.5">To protect your account and help us reach you about orders — a valid Nigerian number is required before you can use Nexa Suite.</p>
+        <p style="margin:0;font-size:.85rem;opacity:.9;line-height:1.5">To protect your account and help us reach you about orders — a valid Nigerian number is required before you can use Naxa Otp.</p>
       </div>
       <!-- Body -->
       <div style="padding:22px 22px 24px">
@@ -3830,7 +3830,7 @@ async function submitPhonePrompt() {
     // Remove modal and restore scroll
     document.getElementById('phonePromptModal')?.remove();
     document.body.style.overflow = '';
-    showToast('Phone number saved — welcome to Nexa Suite!', 'ok');
+    showToast('Phone number saved — welcome to Naxa Otp!', 'ok');
     window.location.href = '/dashboard';
   } catch(e) {
  if(fb) fb.textContent = ' ' + (e.message || 'Failed — try again');
@@ -4251,8 +4251,8 @@ async function revokeOtherSessions() {
     if (!t || document.hidden) return;
     try {
       const r = await fetch('/api/heartbeat', { method: 'POST', headers: { Authorization: 'Bearer ' + t } });
-      console.log('[Nexa Suite] heartbeat', r.status);
-    } catch (e) { console.warn('[Nexa Suite] heartbeat failed', e.message); }
+      console.log('[Naxa Otp] heartbeat', r.status);
+    } catch (e) { console.warn('[Naxa Otp] heartbeat failed', e.message); }
   };
   ping();
   setInterval(ping, 60000);

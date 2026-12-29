@@ -115,7 +115,7 @@
       header.innerHTML =
         '<a class="std-brand" href="/buy-number">' +
           '<img src="/img/mizzy-logo.png" alt="" width="36" height="36"/>' +
-          '<span>Nexa Suite</span>' +
+          '<span>Naxa Otp</span>' +
         '</a>' +
         '<button type="button" class="std-burger" aria-label="Open menu" aria-expanded="false" aria-controls="stdDrawer">' +
           '<span></span><span></span><span></span>' +
@@ -169,7 +169,7 @@
     drawer.innerHTML =
       '<div class="std-drawer-head">' +
         '<img src="/img/mizzy-logo.png" alt="" width="40" height="40"/>' +
-        '<div><b>Nexa Suite</b><small>Menu</small></div>' +
+        '<div><b>Naxa Otp</b><small>Menu</small></div>' +
         '<button type="button" class="std-close" aria-label="Close menu">' + svg('close') + '</button>' +
       '</div>' +
       '<div class="std-drawer-body">' +

@@ -21,12 +21,12 @@ try{if(location.pathname==='/'&&localStorage.getItem('ksl_token'))location.repla
     if(!url)return;
     document.querySelectorAll('.kb-logo').forEach(function(el){
       el.style.backgroundImage='none';
-      var img=document.createElement('img');img.src=url;img.alt='Nexa Suite';img.decoding='async';
+      var img=document.createElement('img');img.src=url;img.alt='Naxa Otp';img.decoding='async';
       img.style.cssText='width:100%;height:100%;object-fit:contain;border-radius:inherit;position:relative;z-index:1';
       el.replaceChildren(img);
     });
     document.querySelectorAll('.footer-crown,.tb-logo,.dbfl-crown-svg').forEach(function(el){
-      var img=document.createElement('img');img.src=url;img.alt='Nexa Suite';img.decoding='async';
+      var img=document.createElement('img');img.src=url;img.alt='Naxa Otp';img.decoding='async';
       img.style.cssText='width:100%;height:100%;object-fit:contain;border-radius:inherit';
       el.replaceChildren(img);
     });
@@ -102,12 +102,12 @@ try{if(location.pathname==='/'&&localStorage.getItem('ksl_token'))location.repla
         row.style.setProperty('--kb-dur',(46+(i*7)%34)+'s');
         row.style.setProperty('--kb-dir',i%2?'reverse':'normal');
         var html='';
-        for(var k=0;k<24;k++) html+='<span>Nexa Suite</span>';   // list is longer than 2 screens; it slides by half its width
+        for(var k=0;k<24;k++) html+='<span>Naxa Otp</span>';   // list is longer than 2 screens; it slides by half its width
         row.innerHTML=html; wrap.appendChild(row);
       }
       var spots=small?3:5;
       for(var j=0;j<spots;j++){
-        var f=document.createElement('div'); f.className='kb-float'; f.textContent='Nexa Suite';
+        var f=document.createElement('div'); f.className='kb-float'; f.textContent='Naxa Otp';
         f.style.left=(6+(j*83)%80)+'%'; f.style.top=(10+(j*37)%75)+'%';
         f.style.fontSize=(small?20:30)+(j%3)*6+'px';
         f.style.setProperty('--kb-dur',(12+j*3)+'s'); f.style.setProperty('--kb-del',(-j*2.3)+'s');
