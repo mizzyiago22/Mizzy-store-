@@ -6908,6 +6908,40 @@ app.get('/api/numbers/server2/services', async (req, res) => {
 });
 
 // Countries that actually have stock for the chosen service, with our ₦ price and flag.
+// Country-first catalog for Buy Number 1: every country with stock, and the apps in stock in each one.
+// Cached for 2 minutes so the page does not hit Grizzly on every visit.
+let _catalogCache = null, _catalogAt = 0;
+app.get('/api/numbers/server2/catalog', async (req, res) => {
+ try {
+ const cfg = await requireServer2(res);
+ if (!cfg) return;
+ if (_catalogCache && Date.now() - _catalogAt < 2 * 60 * 1000) return res.json(_catalogCache);
+ const prices = await grizzlyRequest('getPrices', {});
+ const countries = await getGrizzlyCountries();
+ const services = await getGrizzlyServices();
+ const byId = new Map(countries.map(c => [c.id, c]));
+ const svcByCode = new Map(services.map(x => [x.code, x]));
+ const out = [];
+ for (const [countryId, svcMap] of Object.entries(prices || {})) {
+ const meta = byId.get(String(countryId));
+ const name = meta?.name || `Country ${countryId}`;
+ const apps = [];
+ for (const [code, info] of Object.entries(svcMap || {})) {
+ if (!info || !info.count) continue;
+ const sv = svcByCode.get(code);
+ const { price } = grizzlyPriceNgn(info.cost, cfg);
+ apps.push({ code, name: sv?.name || code, icon: sv?.icon || '', emoji: sv?.emoji || '', popular: !!sv?.popular, count: info.count, price });
+ }
+ if (!apps.length) continue;
+ apps.sort((a, b) => (b.popular ? 1 : 0) - (a.popular ? 1 : 0) || a.name.localeCompare(b.name));
+ out.push({ id: String(countryId), name, flag: meta?.flag || countryFlag(name), count: apps.reduce((n, a) => n + a.count, 0), price: Math.min(...apps.map(a => a.price)), services: apps });
+ }
+ out.sort((a, b) => a.name.localeCompare(b.name));
+ _catalogCache = out; _catalogAt = Date.now();
+ res.json(out);
+ } catch (e) { res.status(502).json({ error: e.message }); }
+});
+
 app.get('/api/numbers/server2/countries', async (req, res) => {
  try {
  const cfg = await requireServer2(res);
