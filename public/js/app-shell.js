@@ -231,7 +231,6 @@
           '<a href="/proxies"><span class="hm-g-ico">' + ico('i-package') + '</span>Proxies</a>' +
           '<a href="/temp-email"><span class="hm-g-ico">' + ico('i-mail') + '</span>Temp Mail</a>' +
           '<a href="/rental"><span class="hm-g-ico">' + ico('i-smartphone') + '</span>Rentals</a>' +
-          '<a href="/vtu"><span class="hm-g-ico">' + ico('i-smartphone') + '</span>Airtime &amp; Data</a>' +
           '<a href="/boost"><span class="hm-g-ico">' + ico('i-zap') + '</span>Boost</a>' +
           '<a href="/working-pics"><span class="hm-g-ico">' + ico('i-image') + '</span>Working Pics</a>' +
           '<a href="/tutorials"><span class="hm-g-ico">' + ico('i-video') + '</span>Tutorials</a>' +

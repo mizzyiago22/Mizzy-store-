@@ -73,7 +73,6 @@
       { href: '/boost-history', label: 'Boost history', icon: 'clock', color: '#ec4899' }
     ] },
     { title: 'More services', items: [
-      { href: '/vtu', label: 'Airtime & data', icon: 'zap', color: '#cf0b1d' },
       { href: '/games', label: 'Games', icon: 'game', color: '#f97316' },
       { href: '/groups', label: 'Groups', icon: 'users', color: '#f16370' },
       { href: '/messages', label: 'Messages', icon: 'chat', color: '#f16370' }
