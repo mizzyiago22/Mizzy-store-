@@ -96,20 +96,16 @@ html body #buyPanel .msg{background:#4a272d!important;color:#f8ecee!important;bo
   <div id="notice" role="status" class="msg" style="display:none"></div>
 </div>
 
-<div class="panel">
-  <h2>My Number Orders</h2>
-  <p class="muted">SMS updates refresh automatically while an order is waiting.</p>
-  <div id="orders">Loading orders…</div>
-</div>
+<p><a href="/number-history">View number history →</a></p>
 
-<details class="panel" id="howBuying"><summary class="how-sum">How buying works &amp; notifications</summary><div class="notice" style="margin-top:10px">Stock and prices change every few seconds, and the price is checked again right before your wallet is charged.</div><div class="sub-label">How buying works</div><ol class="guide-list"><li>Install and open the app you want to verify <i>before</i> buying.</li><li>Pick the <b>server</b>, then the <b>country</b>.</li><li>Pick the <b>service</b> — each one shows its price.</li><li>Tap <b>Buy Number</b> — your wallet is charged and the number is reserved for you.</li><li>Your code appears automatically on your <b>Active Number</b> page and in your orders below — no refresh needed.</li><li>No code in time? You are refunded automatically, or tap <b>Cancel &amp; Refund</b> when it is offered.</li></ol><div class="sub-label">Notifications you will get</div><ul class="guide-list"><li>Live countdown showing how long is left on your number</li><li>Instant on-page alert the moment your OTP code arrives</li><li>Automatic refund notice if no code arrives before time runs out</li><li>Wallet balance updates immediately after every charge or refund</li></ul></details>
+<details class="panel" id="howBuying"><summary class="how-sum">How buying works &amp; notifications</summary><div class="notice" style="margin-top:10px">Stock and prices change every few seconds, and the price is checked again right before your wallet is charged.</div><div class="sub-label">How buying works</div><ol class="guide-list"><li>Install and open the app you want to verify <i>before</i> buying.</li><li>Pick the <b>server</b>, then the <b>country</b>.</li><li>Pick the <b>service</b> — each one shows its price.</li><li>Tap <b>Buy Number</b> — your wallet is charged and the number is reserved for you.</li><li>Your code appears on your <b>Number History</b> page — no refresh needed.</li><li>No code in time? You are refunded automatically, or tap <b>Cancel</b> in Number History.</li></ol><div class="sub-label">Notifications you will get</div><ul class="guide-list"><li>Live countdown showing how long is left on your number</li><li>Instant on-page alert the moment your OTP code arrives</li><li>Automatic refund notice if no code arrives before time runs out</li><li>Wallet balance updates immediately after every charge or refund</li></ul></details>
 
-<div class="panel" id="refundRules"><h2>How It Works &amp; Refund Rules</h2><ul class="guide-list"><li>Your wallet is charged the moment you buy — this reserves a real, working number for you</li><li>You have about 20 minutes to receive your SMS/OTP code on that number</li><li>If a code arrives in time, the sale is final — you keep the code</li><li>If no code arrives before time runs out, you're refunded automatically — no action needed</li><li>Want your money back sooner? Tap "Cancel &amp; Refund" on your order when it is offered, before a code arrives</li><li>Once a code has been delivered, that number can no longer be cancelled or refunded</li></ul></div>
+<div class="panel" id="refundRules"><h2>How It Works &amp; Refund Rules</h2><ul class="guide-list"><li>Your wallet is charged the moment you buy — this reserves a real, working number for you</li><li>You have about 20 minutes to receive your SMS/OTP code on that number</li><li>If a code arrives in time, the sale is final — you keep the code</li><li>If no code arrives before time runs out, you're refunded automatically — no action needed</li><li>Want your money back sooner? Tap "Cancel" on your order in Number History, before a code arrives</li><li>Once a code has been delivered, that number can no longer be cancelled or refunded</li></ul></div>
 </main><script>
 const token=()=>{try{return localStorage.getItem('ksl_token')||localStorage.getItem('token')||''}catch(e){return ''}};
 const $=id=>document.getElementById(id);
 const OTP='/api/numbers/otp-suite';
-let servers=[],countries=[],services=[],orders=[],timer=null,countdownTimer=null;
+let servers=[],countries=[],services=[];
 function money(n){return '₦'+Number(n||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function api(url,opts={}){
@@ -194,80 +190,14 @@ $('buy').addEventListener('click',async()=>{
   btn.disabled=true;btn.textContent='Purchasing…';MizzyUI.loading(true,'Getting your number…');
   try{
     const d=await api(OTP+'/buy',{method:'POST',body:JSON.stringify({server:Number($('server').value),country:$('country').value,service:service.id,clientRef:crypto.randomUUID()})});
-    const nid=d.order?.id||d.orderId;
-    if(!d.pending&&nid){location.href='/active-number?s=2&id='+encodeURIComponent(nid);return}
-    notice(d.pending?d.message:'Number purchased.');
-    MizzyUI.banner(d.pending?d.message:'Number purchased successfully.',d.pending?'info':'success');
-    await loadOrders();
+    if(!d.pending){location.href='/number-history';return}
+    notice(d.message);MizzyUI.banner(d.message,'info');
   }catch(e){notice(e.message);MizzyUI.banner(e.message,'err')}
   finally{MizzyUI.loading(false);btn.textContent='Buy Number';btn.disabled=!selectedService()}
 });
 
-function renderOrders(){
-  if(!orders.length){$('orders').innerHTML='<p class="muted">No number orders yet.</p>';return}
-  $('orders').innerHTML=orders.map(o=>{
-    const st=String(o.status||'').toLowerCase();
-    const received=!!o.sms||['received','success','completed'].includes(st);
-    const closed=received||['cancelled','refunded','expired','failed'].includes(st);
-    const left=Math.max(0,Math.ceil((new Date(o.createdAt||Date.now()).getTime()+20*60*1000-Date.now())/1000));
-    const time=received?'✓ RECEIVED':String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
-    const numJs=String(o.number||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'");
-    return `<div class="order active-order" id="order-${esc(o.id)}">
-      <div class="order-light ${received||closed?'received':''}"><span class="led"></span><span>${received?'OTP RECEIVED':closed?esc(o.status).toUpperCase():'WAITING FOR OTP'}</span></div>
-      <div><b>${esc(o.service||'Number')} · ${esc(o.country||o.countryCode||'')}</b></div>
-      <div class="order-phone">${esc(o.number||'Waiting for provider')}</div>
-      <div>Price: <b>${money(o.price)}</b> · Status: <span class="status">${esc(o.status)}</span></div>
-      <div class="order-timer ${received||closed?'received':''}" data-countdown-id="${esc(o.id)}">${time}</div>
-      ${received?`<div class="msg" style="border:1px solid #f20e22;background:#0b7cf512"><div class="muted">Your OTP code</div><div class="code" id="sms-${esc(o.id)}">${esc(o.sms)}</div><button type="button" onclick="copyValue('sms-${esc(o.id)}')" style="width:auto;padding:8px 14px">Copy OTP</button></div>`:''}
-      <div class="order-actions">
-        <button type="button" onclick="copyLiteral('${numJs}')" ${o.number?'':'disabled'}>Copy number</button>
-        <button type="button" onclick="location.href='/active-number?s=2&id=${encodeURIComponent(o.id)}'">Open</button>
-        <button type="button" onclick="refreshOne('${esc(o.id)}')">Check SMS</button>
-        ${!closed&&o.canCancel?`<button class="danger" type="button" onclick="cancelOrder('${esc(o.id)}')">Cancel &amp; Refund</button>`:''}
-      </div>
-      <div class="muted" style="margin-top:10px">Order ID: ${esc(o.orderId||o.id)} · ${new Date(o.createdAt).toLocaleString('en-NG')}</div>
-    </div>`;
-  }).join('');
-  if(countdownTimer)clearInterval(countdownTimer);
-  countdownTimer=setInterval(()=>{
-    orders.forEach(o=>{
-      if(o.sms||!['waiting','pending'].includes(String(o.status||'').toLowerCase()))return;
-      const el=document.querySelector(`[data-countdown-id="${CSS.escape(o.id)}"]`); if(!el)return;
-      const left=Math.max(0,Math.ceil((new Date(o.createdAt||Date.now()).getTime()+20*60*1000-Date.now())/1000));
-      el.textContent=left<=0?'00:00':String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
-    });
-  },1000);
-}
-function copyLiteral(t){navigator.clipboard?.writeText(String(t||'')).then(()=>notice('Copied to clipboard.')).catch(()=>notice('Could not copy automatically.'))}
-function copyValue(id){copyLiteral(document.getElementById(id)?.textContent||'')}
-
-async function loadOrders(){
-  try{
-    orders=await api(OTP+'/orders');
-    renderOrders();
-    if(timer)clearInterval(timer);
-    if(orders.some(o=>['waiting','pending'].includes(String(o.status).toLowerCase())&&!o.sms))
-      timer=setInterval(()=>orders.filter(o=>['waiting','pending'].includes(String(o.status).toLowerCase())&&!o.sms).forEach(o=>refreshOne(o.id,true)),5000);
-  }catch(e){$('orders').textContent=e.message}
-}
-async function refreshOne(id,silent=false){
-  try{
-    const d=await api(OTP+'/sms/'+encodeURIComponent(id));
-    const idx=orders.findIndex(o=>o.id===id);
-    if(idx>=0)orders[idx]=d.order;else orders.unshift(d.order);
-    renderOrders();
-  }catch(e){if(!silent)notice(e.message)}
-}
-async function cancelOrder(id){
-  if(!(await MizzyUI.confirm('A refund is only issued after the provider confirms cancellation.',{title:'Cancel this number?',okText:'Yes, cancel',cancelText:'Keep number'})))return;
-  try{
-    const d=await api(OTP+'/cancel/'+encodeURIComponent(id),{method:'POST',body:'{}'});
-    const i=orders.findIndex(o=>o.id===id); if(i>=0&&d.order)orders[i]=d.order;
-    renderOrders(); notice('Cancellation confirmed and refund recorded.');
-  }catch(e){notice(e.message)}
-}
 if(!token())location.href='/login?next=/buy-number-2';
-else{loadServers();loadOrders()}
+else loadServers();
 </script>
 <script src="/js/app-shell.js?v=6" defer></script>
 <script src="/js/section-tabs.js?v=1" defer></script>
