@@ -57,7 +57,6 @@
       { href: '/boost', label: 'Social Boost', icon: 'rocket', color: '#ec4899' },
       { href: '/boost-services', label: 'Boost Services', icon: 'list', color: '#ec4899' },
       { href: '/tools', label: 'Tools & FMT', icon: 'tool', color: '#10b981' },
-      { href: '/vtu', label: 'Airtime & Data', icon: 'zap', color: '#cf0b1d' },
       { href: '/working-pics', label: 'Working Pics', icon: 'image', color: '#10b981' }
     ] },
     { title: 'More Services', items: [

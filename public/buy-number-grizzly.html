@@ -145,24 +145,24 @@ h2.sec{font-size:17px;font-weight:800;margin:26px 0 4px}
 </header>
 
 <main class="wrap">
-  <p class="intro">Pick the app you need a code for, choose a country and a price, then buy. The code shows here when it arrives. If no code comes within 20 minutes you are refunded automatically.</p>
+  <p class="intro">Pick a country, then the app you need a code for, then a price, then buy. The code shows here when it arrives. If no code comes within 20 minutes you are refunded automatically.</p>
 
   <section id="liveOrders" aria-live="polite"></section>
 
   <section class="step active" id="step1">
-    <div class="step-head"><span class="num">1</span><div class="step-title">Choose app<small id="s1sum"></small></div><button class="change" hidden onclick="openStep(1)">Change</button></div>
+    <div class="step-head"><span class="num">1</span><div class="step-title">Choose country<small id="s1sum"></small></div><button class="change" hidden onclick="openStep(1)">Change</button></div>
     <div class="step-body">
-      <input class="search" id="svcSearch" type="search" placeholder="Search WhatsApp, Telegram, Google…" autocomplete="off" oninput="renderServices()">
-      <ul class="list" id="svcList" role="listbox" aria-label="Apps"><li class="state">Loading apps…</li></ul>
+      <input class="search" id="ctySearch" type="search" placeholder="Search country" autocomplete="off" oninput="renderCountries()">
+      <div class="tools"><button class="seg" id="sortName" aria-pressed="true" onclick="setSort('name')">A to Z</button><button class="seg" id="sortPrice" aria-pressed="false" onclick="setSort('price')">Cheapest first</button></div>
+      <ul class="list" id="ctyList" role="listbox" aria-label="Countries"><li class="state">Loading countries…</li></ul>
     </div>
   </section>
 
   <section class="step locked" id="step2">
-    <div class="step-head"><span class="num">2</span><div class="step-title">Choose country<small id="s2sum"></small></div><button class="change" hidden onclick="openStep(2)">Change</button></div>
+    <div class="step-head"><span class="num">2</span><div class="step-title">Choose app<small id="s2sum"></small></div><button class="change" hidden onclick="openStep(2)">Change</button></div>
     <div class="step-body">
-      <input class="search" id="ctySearch" type="search" placeholder="Search country" autocomplete="off" oninput="renderCountries()">
-      <div class="tools"><button class="seg" id="sortName" aria-pressed="true" onclick="setSort('name')">A to Z</button><button class="seg" id="sortPrice" aria-pressed="false" onclick="setSort('price')">Cheapest first</button></div>
-      <ul class="list" id="ctyList" role="listbox" aria-label="Countries"></ul>
+      <input class="search" id="svcSearch" type="search" placeholder="Search WhatsApp, Telegram, Google…" autocomplete="off" oninput="renderServices()">
+      <ul class="list" id="svcList" role="listbox" aria-label="Apps"></ul>
     </div>
   </section>
 
@@ -242,63 +242,27 @@ async function loadBalance() {
 function setStep(n, state) { const s = $('step' + n); s.classList.remove('active', 'done', 'locked'); s.classList.add(state); s.querySelector('.change').hidden = state !== 'done'; }
 window.openStep = function (n) {
   for (let i = 1; i <= 3; i++) setStep(i, i < n ? 'done' : i === n ? 'active' : 'locked');
-  if (n === 1) { sel.country = null; sel.pool = null; $('s2sum').textContent = ''; $('s3sum').textContent = ''; setTimeout(() => $('svcSearch').focus(), 50); }
-  if (n === 2) { sel.pool = null; $('s3sum').textContent = ''; renderCountries(); }
+  if (n === 1) { sel.service = null; sel.pool = null; $('s2sum').textContent = ''; $('s3sum').textContent = ''; setTimeout(() => $('ctySearch').focus(), 50); renderCountries(); }
+  if (n === 2) { sel.pool = null; $('s3sum').textContent = ''; renderServices(); }
   if (n === 3) renderPools();
   updateBar();
 };
 
-/* ---------- step 1: services ---------- */
-async function loadServices() {
+/* ---------- step 1: countries (catalog: every country with stock) ---------- */
+async function loadCatalog() {
   try {
-    services = await api('/api/numbers/server2/services');
-    renderServices();
+    countries = await api('/api/numbers/server2/catalog');
+    renderCountries();
   } catch (e) {
-    $('svcList').innerHTML = '<li class="state">' + esc(e.message) + '<br><button class="btn small" onclick="location.reload()">Try again</button></li>';
+    $('ctyList').innerHTML = '<li class="state">' + esc(e.message) + '<br><button class="btn small" onclick="location.reload()">Try again</button></li>';
   }
 }
-function svcIcon(s) {
-  const letter = esc((s.name || '?').trim().charAt(0).toUpperCase());
-  return s.icon ? '<span class="ico"><img src="' + esc(s.icon) + '" alt="" loading="lazy" onerror="this.parentNode.textContent=\'' + letter + '\'"></span>' : '<span class="ico">' + letter + '</span>';
-}
-window.renderServices = function () {
-  const q = $('svcSearch').value.trim().toLowerCase(), nq = q.replace(/[^a-z0-9]/g, '');
-  let list = !q ? services : services.filter(s => (s.name || '').toLowerCase().includes(q) || String(s.code).toLowerCase() === q || (s.kw || []).some(k => String(k).includes(nq)));
-  const total = list.length; list = list.slice(0, 80);
-  $('svcList').innerHTML = list.length
-    ? list.map(s => '<li><button class="row" role="option" aria-selected="' + (sel.service && sel.service.code === s.code) + '" data-code="' + esc(s.code) + '">' + svcIcon(s) + '<span class="row-main"><span class="row-name">' + esc(s.name) + (s.popular ? '<span class="tag">Popular</span>' : '') + '</span></span></button></li>').join('')
-      + (total > list.length ? '<li class="hint">Showing 80 of ' + total + '. Type to find your app.</li>' : '')
-    : '<li class="state">No app matches “' + esc(q) + '”. Try a shorter name.</li>';
-};
-$('svcList').addEventListener('click', e => {
-  const b = e.target.closest('.row'); if (!b) return;
-  const s = services.find(x => String(x.code) === b.dataset.code); if (!s) return;
-  sel.service = s; sel.country = null; sel.pool = null;
-  $('s1sum').textContent = s.name; $('s2sum').textContent = ''; $('s3sum').textContent = '';
-  setStep(1, 'done'); setStep(2, 'active'); setStep(3, 'locked');
-  $('ctySearch').value = ''; loadCountries(); updateBar();
-  $('step2').scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
-
-/* ---------- step 2: countries ---------- */
-async function loadCountries() {
-  const svc = sel.service; countries = [];
-  $('ctyList').innerHTML = '<li class="state">Checking stock for ' + esc(svc.name) + '…</li>';
-  try {
-    const list = await api('/api/numbers/server2/countries?service=' + encodeURIComponent(svc.code));
-    if (sel.service !== svc) return;
-    countries = list; renderCountries();
-  } catch (e) {
-    $('ctyList').innerHTML = '<li class="state">' + esc(e.message) + '<br><button class="btn small" onclick="this.disabled=true;window._reloadCountries()">Try again</button></li>';
-  }
-}
-window._reloadCountries = loadCountries;
 window.setSort = function (by) { sortBy = by; $('sortName').setAttribute('aria-pressed', by === 'name'); $('sortPrice').setAttribute('aria-pressed', by === 'price'); renderCountries(); };
 window.renderCountries = function () {
   const q = $('ctySearch').value.trim().toLowerCase();
   let list = countries.filter(c => !q || (c.name || '').toLowerCase().includes(q));
   list = list.slice().sort(sortBy === 'price' ? (a, b) => a.price - b.price : (a, b) => a.name.localeCompare(b.name));
-  if (!countries.length) { $('ctyList').innerHTML = '<li class="state">No country has ' + esc(sel.service ? sel.service.name : 'this app') + ' numbers in stock right now. Try another app or check back soon.</li>'; return; }
+  if (!countries.length) { $('ctyList').innerHTML = '<li class="state">No numbers are in stock right now. Please check back soon.</li>'; return; }
   $('ctyList').innerHTML = list.length
     ? list.map(c => '<li><button class="row" role="option" aria-selected="' + (sel.country && sel.country.id === c.id) + '" data-id="' + esc(c.id) + '"><span class="ico">' + esc(c.flag || '🌍') + '</span><span class="row-main"><span class="row-name">' + esc(c.name) + '</span><span class="row-sub">' + Number(c.count).toLocaleString() + ' in stock</span></span><span class="row-price">from ' + naira(c.price) + '</span></button></li>').join('')
     : '<li class="state">No country matches “' + esc(q) + '”.</li>';
@@ -306,8 +270,35 @@ window.renderCountries = function () {
 $('ctyList').addEventListener('click', e => {
   const b = e.target.closest('.row'); if (!b) return;
   const c = countries.find(x => String(x.id) === b.dataset.id); if (!c) return;
-  sel.country = c; sel.pool = null;
-  $('s2sum').textContent = (c.flag || '') + ' ' + c.name; $('s3sum').textContent = '';
+  sel.country = c; sel.service = null; sel.pool = null;
+  services = c.services || [];
+  $('s1sum').textContent = (c.flag || '') + ' ' + c.name; $('s2sum').textContent = ''; $('s3sum').textContent = '';
+  $('svcSearch').value = '';
+  setStep(1, 'done'); setStep(2, 'active'); setStep(3, 'locked');
+  renderServices(); updateBar();
+  $('step2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+/* ---------- step 2: apps with stock in the chosen country ---------- */
+function svcIcon(s) {
+  const letter = esc((s.name || '?').trim().charAt(0).toUpperCase());
+  return s.icon ? '<span class="ico"><img src="' + esc(s.icon) + '" alt="" loading="lazy" onerror="this.parentNode.textContent=\'' + letter + '\'"></span>' : '<span class="ico">' + letter + '</span>';
+}
+window.renderServices = function () {
+  if (!sel.country) { $('svcList').innerHTML = '<li class="state">Choose a country first.</li>'; return; }
+  const q = $('svcSearch').value.trim().toLowerCase();
+  let list = !q ? services : services.filter(s => (s.name || '').toLowerCase().includes(q) || String(s.code).toLowerCase() === q);
+  const total = list.length; list = list.slice(0, 80);
+  $('svcList').innerHTML = list.length
+    ? list.map(s => '<li><button class="row" role="option" aria-selected="' + (sel.service && sel.service.code === s.code) + '" data-code="' + esc(s.code) + '">' + svcIcon(s) + '<span class="row-main"><span class="row-name">' + esc(s.name) + (s.popular ? '<span class="tag">Popular</span>' : '') + '</span><span class="row-sub">' + Number(s.count).toLocaleString() + ' in stock</span></span><span class="row-price">' + naira(s.price) + '</span></button></li>').join('')
+      + (total > list.length ? '<li class="hint">Showing 80 of ' + total + '. Type to find your app.</li>' : '')
+    : '<li class="state">No app matches “' + esc(q) + '”. Try a shorter name.</li>';
+};
+$('svcList').addEventListener('click', e => {
+  const b = e.target.closest('.row'); if (!b) return;
+  const s = services.find(x => String(x.code) === b.dataset.code); if (!s) return;
+  sel.service = s; sel.pool = null;
+  $('s2sum').textContent = s.name; $('s3sum').textContent = '';
   setStep(2, 'done'); setStep(3, 'active');
   loadPools(); updateBar();
   $('step3').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -352,8 +343,8 @@ async function loadOperators(cty) {
 function updateBar() {
   const btn = $('buyBtn'), price = sel.pool ? sel.pool.price : 0;
   $('barPrice').textContent = naira(price);
-  if (!sel.service) $('barText').textContent = 'Choose an app to start';
-  else if (!sel.country) $('barText').textContent = sel.service.name + ' · choose a country';
+  if (!sel.country) $('barText').textContent = 'Choose a country to start';
+  else if (!sel.service) $('barText').textContent = sel.country.name + ' · choose an app';
   else if (!sel.pool) $('barText').textContent = sel.service.name + ' · ' + sel.country.name + ' · choose a price';
   else $('barText').textContent = sel.service.name + ' · ' + sel.country.name;
   if (!tok()) { btn.disabled = false; btn.textContent = 'Log in to buy'; return; }
@@ -460,7 +451,7 @@ $('liveOrders').addEventListener('click', async e => {
 /* ---------- start ---------- */
 (async function init() {
   try { const servers = await api('/api/numbers/servers'); const s2 = servers.find(s => s.id === 'server2'); if (s2) { providerMode = s2.providerMode || 'pools'; if (!s2.enabled) { $('svcList').innerHTML = '<li class="state">Number sales are paused right now. Please check back shortly.</li>'; updateBar(); loadBalance(); loadOrders(); return; } } } catch (e) {}
-  updateBar(); loadServices(); loadBalance(); loadOrders();
+  updateBar(); loadCatalog(); loadBalance(); loadOrders();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadBalance(); loadOrders(); } });
 })();
 })();
