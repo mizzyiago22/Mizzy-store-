@@ -774,8 +774,10 @@
     pxRefreshBalance();
   }
 
+  let pxTimer = null;
   async function loadPxOrders() {
     const box = $px('pxOrders');
+    clearTimeout(pxTimer);
     try {
       const rows = await req('/api/proxies/orders', 'GET', null, true);
       if (!rows.length) { box.innerHTML = '<div class="px-empty">No proxy orders yet.</div>'; return; }
@@ -786,6 +788,10 @@
           <span class="px-pill ${pxEsc(o.status)}">${pxEsc(label[o.status] || o.status)}</span>
           ${o.items && o.items.length ? `<details style="width:100%"><summary>Show proxies</summary><pre>${pxEsc(o.items.join('\n'))}</pre></details>` : ''}
         </div>`).join('');
+      // keep checking while an order is still on the way
+      if (rows.some(o => (o.status === 'pending' || o.status === 'review') && Date.now() - new Date(o.createdAt) < 30 * 60 * 1000)) {
+        pxTimer = setTimeout(loadPxOrders, 20000);
+      }
     } catch (e) {
       box.innerHTML = `<div class="px-empty px-bad">${pxEsc(e.message)}</div>`;
     }
