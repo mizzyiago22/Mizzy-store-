@@ -701,6 +701,9 @@ const numberListingSchema = new mongoose.Schema({
  // Whether the provider (Grizzly/otpsuite) confirmed the cancellation on their side.
  providerCancelled: { type: Boolean, default: false },
  providerCancelDetail: { type: String, default: '' },
+  providerCancelPending: { type: Boolean, default: false },
+  providerCancelAttempts: { type: Number, default: 0 },
+  providerCancelLastAt: { type: Date },
 
 });
 const NumberListing = mongoose.model('NumberListing', numberListingSchema);
@@ -5198,15 +5201,9 @@ app.post('/api/v1/cancel-number', apiKeyAuth, async (req, res) => {
  const listing = await NumberListing.findOne({ _id: order_id, soldTo: req.apiUser._id });
  if (!listing) return res.status(404).json({ error: 'Order not found' });
  if (listing.status !== 'sold' || listing.code) return res.status(400).json({ error: 'This order can no longer be cancelled' });
- if (listing.otpsuiteOrderId) {
- try { await otpsuiteRequest('post', '/cancel-number', { data: { order_id: listing.otpsuiteOrderId } }); } catch (e) {}
- }
- listing.status = 'cancelled';
- await listing.save();
- const user = await User.findById(listing.soldTo);
- user.balance = (user.balance || 0) + listing.sellPrice;
- await user.save();
- await Transaction.create({ userId: user._id, type: 'admin_credit', amount: listing.sellPrice, description: `Refund: ${listing.provider} number (${listing.country}) — cancelled via API`, status: 'success' });
+ const code = await fetchCodeFromProvider(listing).catch(() => '');
+ if (code) { await saveNumberCode(listing, code); return res.status(400).json({ error: 'This order can no longer be cancelled' }); }
+ if (!(await closeNumberOrder(listing, 'cancelled', 'cancelled via API'))) return res.status(400).json({ error: 'This order can no longer be cancelled' });
  res.json({ order_id: listing._id, status: 'cancelled', refunded: listing.sellPrice });
  } catch (e) { res.status(500).json({ error: e.message }); }
 });
@@ -6242,29 +6239,68 @@ async function releaseNumberOnProvider(listing) {
  const raw = String(await grizzlyRequest('setStatus', { id: listing.grizzlyActivationId, status: 8 }) || '').trim();
  const ok = /ACCESS_CANCEL|ACCESS_ACTIVATION/i.test(raw);
  listing.providerCancelled = ok;
+ listing.providerCancelPending = !ok;
  listing.providerCancelDetail = raw.slice(0, 200);
  if (!ok) console.error('grizzly cancel returned unexpected response:', raw);
  return { ok, detail: raw };
  } catch (e) {
- console.error('grizzly cancel failed (our refund still proceeds):', e.message);
- listing.providerCancelled = false;
- listing.providerCancelDetail = String(e.message || e).slice(0, 200);
- return { ok: false, detail: listing.providerCancelDetail };
+ // NO_ACTIVATION = Grizzly no longer has it open, so there is nothing left to cancel.
+ const gone = e.grizzlyCode === 'NO_ACTIVATION';
+ console.error('grizzly cancel not accepted yet (will retry):', e.grizzlyCode || '', e.message);
+ listing.providerCancelled = gone;
+ listing.providerCancelPending = !gone;
+ listing.providerCancelDetail = String(e.grizzlyCode || e.message || e).slice(0, 200);
+ return { ok: gone, detail: listing.providerCancelDetail };
  }
  }
  if (listing.otpsuiteOrderId) {
  try {
  await otpsuiteRequest('post', '/cancel-number', { data: { order_id: listing.otpsuiteOrderId } });
  listing.providerCancelled = true;
+ listing.providerCancelPending = false;
  return { ok: true, detail: 'cancelled' };
  } catch (e) {
  console.error('otpsuite cancel failed (our refund still proceeds):', e.message);
  listing.providerCancelled = false;
+ listing.providerCancelPending = true;
  listing.providerCancelDetail = String(e.message || e).slice(0, 200);
  return { ok: false, detail: listing.providerCancelDetail };
  }
  }
+ listing.providerCancelPending = false;
  return { ok: false, detail: 'no provider order id' };
+}
+// One cancel attempt on the provider, with the result saved on the order.
+async function tryProviderCancel(listing) {
+  await releaseNumberOnProvider(listing);
+  await NumberListing.updateOne({ _id: listing._id }, {
+    $set: { providerCancelled: listing.providerCancelled, providerCancelPending: listing.providerCancelPending, providerCancelDetail: listing.providerCancelDetail, providerCancelLastAt: new Date() },
+    $inc: { providerCancelAttempts: 1 }
+  });
+}
+// Ends an order for the customer at once (cancelled or expired) and refunds exactly once.
+// The provider cancel runs in the background and is retried until accepted.
+async function closeNumberOrder(listing, status, reason) {
+  const closed = await NumberListing.findOneAndUpdate(
+    { _id: listing._id, status: 'sold', code: { $in: [null, ''] } },
+    { $set: { status, [status === 'expired' ? 'expiredAt' : 'cancelledAt']: new Date(), providerCancelPending: true, providerCancelLastAt: new Date() } },
+    { new: true }
+  );
+  if (!closed) return null;
+  const user = await User.findByIdAndUpdate(closed.soldTo, { $inc: { balance: closed.sellPrice } });
+  if (user) await Transaction.create({ userId: user._id, type: 'admin_credit', amount: closed.sellPrice, description: `Refund: ${closed.provider} number (${closed.country}) — ${reason}`, status: 'success' });
+  tryProviderCancel(closed).catch(e => console.error('provider cancel failed (will retry):', e.message));
+  return closed;
+}
+// Saves a code only while the order is still open, so a cancelled order never receives one.
+async function saveNumberCode(listing, code) {
+  const saved = await NumberListing.findOneAndUpdate(
+    { _id: listing._id, status: 'sold' },
+    { $set: { code, codeAddedAt: new Date(), providerError: '', providerErrorAt: null } },
+    { new: true }
+  );
+  if (saved && saved.grizzlyActivationId) grizzlyRequest('setStatus', { id: saved.grizzlyActivationId, status: 6 }).catch(() => {});
+  return saved;
 }
 // Reads the SMS code for an order from whichever provider it came from. Returns the code or ''.
 async function fetchCodeFromProvider(listing) {
@@ -6278,21 +6314,55 @@ async function fetchCodeFromProvider(listing) {
  return result.status === 'received' && result.sms ? result.sms : '';
 }
 async function expireStaleNumberOrder(listing) {
- if (listing.status === 'sold' && listing.expiresAt && listing.expiresAt.getTime() < Date.now() && !listing.code) {
- await releaseNumberOnProvider(listing);
-
- listing.status = 'expired';
- listing.expiredAt = new Date();
- await listing.save();
- const user = await User.findById(listing.soldTo);
- if (user) {
- user.balance = (user.balance || 0) + listing.sellPrice;
- await user.save();
- await Transaction.create({ userId: user._id, type: 'admin_credit', amount: listing.sellPrice, description: `Refund: ${listing.provider} number (${listing.country}) — no code received in time`, status: 'success' });
- }
- }
- return listing;
+  if (listing.status === 'sold' && listing.expiresAt && listing.expiresAt.getTime() < Date.now() && !listing.code) {
+    // One last look for a code before refunding.
+    const code = await fetchCodeFromProvider(listing).catch(() => '');
+    if (code) return (await saveNumberCode(listing, code)) || NumberListing.findById(listing._id);
+    const closed = await closeNumberOrder(listing, 'expired', 'no code received in time');
+    if (!closed) return NumberListing.findById(listing._id);
+    listing.status = 'expired';
+    listing.expiredAt = closed.expiredAt;
+  }
+  return listing;
 }
+// Expire and refund orders that never got a code, even if nobody reopens the page.
+let numberSweepRunning = false;
+setInterval(async () => {
+  if (numberSweepRunning) return; numberSweepRunning = true;
+  try {
+    const due = await NumberListing.find({ status: 'sold', server: 'server2', expiresAt: { $lte: new Date() }, code: { $in: [null, ''] } }).limit(50);
+    for (const l of due) await expireStaleNumberOrder(l).catch(e => console.error('number expiry sweep failed:', e.message));
+  } catch (e) { console.error('number expiry sweep failed:', e.message); }
+  finally { numberSweepRunning = false; }
+}, 60 * 1000).unref();
+// Retry the provider cancel every 90s until accepted (stops after 12 hours). Survives restarts.
+let numberCancelRetryRunning = false;
+setInterval(async () => {
+  if (numberCancelRetryRunning) return; numberCancelRetryRunning = true;
+  try {
+    const now = Date.now();
+    const recent = new Date(now - 12 * 60 * 60 * 1000);
+    const retryBefore = new Date(now - 90 * 1000);
+    const due = await NumberListing.find({
+      status: { $in: ['cancelled', 'expired'] },
+      providerCancelled: { $ne: true },
+      $and: [
+        // Second branch: orders cancelled recently by the old code, which never retried.
+        { $or: [{ providerCancelPending: true }, { providerCancelAttempts: { $in: [0, null] }, grizzlyActivationId: { $nin: ['', null] }, $or: [{ cancelledAt: { $gte: recent } }, { expiredAt: { $gte: recent } }] }] },
+        { $or: [{ providerCancelLastAt: null }, { providerCancelLastAt: { $lte: retryBefore } }] }
+      ]
+    }).sort({ providerCancelLastAt: 1 }).limit(30);
+    for (const l of due) {
+      try {
+        const endedAt = l.cancelledAt || l.expiredAt;
+        if (endedAt && endedAt < recent) { await NumberListing.updateOne({ _id: l._id }, { $set: { providerCancelPending: false } }); continue; }
+        await tryProviderCancel(l);
+      } catch (e) { console.error('number cancel retry failed:', e.message); }
+    }
+  } catch (e) { console.error('number cancel retry failed:', e.message); }
+  finally { numberCancelRetryRunning = false; }
+}, 30 * 1000).unref();
+
 app.get('/api/numbers/options', async (req, res) => {
  return res.json([]); // OTP Suit retired — Grizzly SMS is the only provider
  try {
@@ -6417,15 +6487,7 @@ app.get('/api/numbers/status/:orderId', auth, async (req, res) => {
  try {
  const code = await fetchCodeFromProvider(listing);
  if (code) {
- listing.code = code;
- listing.codeAddedAt = new Date();
- listing.providerError = '';
- listing.providerErrorAt = null;
- await listing.save();
- // Tell Grizzly the activation is finished so it closes cleanly on their side.
- if (listing.grizzlyActivationId) {
- grizzlyRequest('setStatus', { id: listing.grizzlyActivationId, status: 6 }).catch(() => {});
- }
+ listing = (await saveNumberCode(listing, code)) || (await NumberListing.findById(listing._id));
  } else if (listing.providerError) {
  listing.providerError = '';
  listing.providerErrorAt = null;
@@ -6452,27 +6514,16 @@ app.get('/api/numbers/status/:orderId', auth, async (req, res) => {
  } catch (e) { res.status(500).json({ error: 'Failed to check status' }); }
 });
 app.post('/api/numbers/cancel/:orderId', auth, async (req, res) => {
- try {
- const listing = await NumberListing.findOne({ _id: req.params.orderId, soldTo: req.user._id });
- if (!listing) return res.status(404).json({ error: 'Order not found' });
- if (listing.status !== 'sold' || listing.code) return res.status(400).json({ error: 'This order can no longer be cancelled' });
- const released = await releaseNumberOnProvider(listing);
-
- listing.status = 'cancelled';
- listing.cancelledAt = new Date();
- await listing.save();
- const user = await User.findById(listing.soldTo);
- user.balance = (user.balance || 0) + listing.sellPrice;
- await user.save();
- await Transaction.create({ userId: user._id, type: 'admin_credit', amount: listing.sellPrice, description: `Refund: ${listing.provider} number (${listing.country}) — cancelled by user`, status: 'success' });
- res.json({
- status: 'cancelled', refunded: listing.sellPrice,
- providerCancelled: !!released?.ok,
- providerMessage: released?.ok
- ? 'Cancelled on the provider too — the activation is closed on their side.'
- : 'You were refunded in full. The provider did not confirm the cancellation yet; it closes automatically when the number expires.'
- });
- } catch (e) { res.status(500).json({ error: 'Failed to cancel: ' + e.message }); }
+  try {
+    const listing = await NumberListing.findOne({ _id: req.params.orderId, soldTo: req.user._id });
+    if (!listing) return res.status(404).json({ error: 'Order not found' });
+    if (listing.status !== 'sold' || listing.code) return res.status(400).json({ error: 'This order can no longer be cancelled' });
+    const code = await fetchCodeFromProvider(listing).catch(() => '');
+    if (code) { await saveNumberCode(listing, code); return res.status(400).json({ error: 'Your code has already arrived, so this order can no longer be cancelled.' }); }
+    const closed = await closeNumberOrder(listing, 'cancelled', 'cancelled by user');
+    if (!closed) return res.status(400).json({ error: 'This order can no longer be cancelled' });
+    res.json({ status: 'cancelled', refunded: closed.sellPrice, providerCancelled: false, providerMessage: 'Cancelled and refunded in full.' });
+  } catch (e) { res.status(500).json({ error: 'Failed to cancel: ' + e.message }); }
 });
 app.get('/api/numbers/my-orders', auth, async (req, res) => {
  try {
