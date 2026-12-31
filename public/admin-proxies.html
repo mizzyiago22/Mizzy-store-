@@ -117,7 +117,7 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
     var h = {}, p = curPass();
     if (p) h['x-admin-passcode'] = p;   // the embed helper adds the staff login when there is no passcode
     if (opts.body) h['Content-Type'] = 'application/json';
-    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 20000);
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, opts.timeout || 20000);
     return fetch(path, { method: opts.method || 'GET', headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined, signal: ctl.signal })
       .finally(function () { clearTimeout(timer); })
       .then(function (r) {
@@ -183,7 +183,7 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
   // ── Types and packages ──
   function loadCatalogue(refresh) {
     say('catMsg', 'Loading…');
-    return api('/api/admin/proxies/catalogue' + (refresh ? '?refresh=1' : '')).then(function (list) {
+    return api('/api/admin/proxies/catalogue' + (refresh ? '?refresh=1' : ''), { timeout: 90000 }).then(function (list) {
       say('catMsg', '');
       var on = list.filter(function (t) { return t.enabled; }).length;
       $('catCount').textContent = list.length ? '(' + on + ' on of ' + list.length + ')' : '';
@@ -210,7 +210,7 @@ button.tgl-on{color:#22c55e;border-color:#22c55e}
           (rows ? '<div class="scroll"><table><thead><tr><th>Pkg ID</th><th>Shown as (optional)</th><th>Their price</th><th>Your price ₦ (optional)</th><th>Final ₦</th><th>Show</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') +
           '</div>';
       }).join('');
-    }).catch(function (e) { say('catMsg', e.message, true); $('cat').innerHTML = ''; });
+    }).catch(function (e) { say('catMsg', e.name === 'AbortError' ? 'The server took too long to answer. Please try again in a minute.' : e.message, true); });
   }
   $('refreshBtn').onclick = function () { loadCatalogue(true); };
   // Logo: shrink the picture to a 128px square in the browser, then save it on the category.
